@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>たび日本語 プラス — 어휘 1000 & 심화 문형 마스터</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="たび日本語+" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg-washi: #FAF8F5; --bg-card: #FFFFFF; --bg-subtle: #F3EFE8;
+      --border: #E6E1D6; --border-strong: #D5CEC0;
+      --ink: #1F242B; --ink-muted: #5F6672; --ink-light: #8A909B;
+      --ai: #1D3557; --ai-soft: #EEF2F7;
+      --shu: #D64531; --shu-soft: #FDF1EE;
+      --matcha: #4A7C59; --matcha-soft: #EFF5F0;
+      --amber: #B47B2B; --amber-soft: #FBF5E9;
+      --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Noto Sans JP', sans-serif;
+      --font-jp-serif: 'Shippori Mincho', 'Noto Sans JP', serif;
+      --font-jp-sans: 'Noto Sans JP', 'Pretendard', sans-serif;
+      --radius: 14px; --radius-sm: 10px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: var(--bg-washi); color: var(--ink); font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    body.hide-furigana rt { opacity: 0; pointer-events: none; }
+    ruby { ruby-align: center; }
+    rt { font-family: var(--font-jp-sans); font-size: 0.56em; color: var(--ink-muted); font-weight: 500; transition: opacity .18s; }
+    .jp-serif { font-family: var(--font-jp-serif); letter-spacing: 0.02em; }
+    .jp-sans { font-family: var(--font-jp-sans); }
+
+    .app-header { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .header-inner { max-width: 1140px; margin: 0 auto; padding: 11px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 11px; cursor: pointer; }
+    .brand-seal { width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid var(--ai); background: var(--bg-washi); color: var(--ai); font-family: var(--font-jp-serif); font-size: 1.2rem; font-weight: 700; display: grid; place-items: center; position: relative; }
+    .brand-seal::after { content: '+'; position: absolute; right: -4px; bottom: -4px; width: 15px; height: 15px; border-radius: 50%; background: var(--shu); color: #fff; font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; display: grid; place-items: center; border: 1.5px solid #fff; }
+    .brand-text h1 { font-family: var(--font-jp-serif); font-size: 1.08rem; font-weight: 700; color: var(--ai); display: flex; align-items: center; gap: 7px; }
+    .brand-badge { font-family: var(--font-sans); font-size: 0.68rem; font-weight: 700; color: var(--shu); background: var(--shu-soft); border: 1px solid #F0C7BF; padding: 2px 8px; border-radius: 999px; }
+    .brand-text p { font-size: 0.74rem; color: var(--ink-muted); }
+
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .tool-btn { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--ink); font-size: 0.79rem; font-weight: 600; cursor: pointer; transition: .15s; white-space: nowrap; }
+    .tool-btn:hover { border-color: var(--ai); color: var(--ai); background: var(--ai-soft); }
+    .tool-btn.active { background: var(--ai); color: #fff; border-color: var(--ai); }
+    .tool-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+    .count-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: var(--shu); color: #fff; font-size: 0.68rem; font-weight: 700; }
+
+    .container { max-width: 1140px; margin: 0 auto; padding: 18px 18px 64px; }
+    .stats-bar { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 13px 16px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; flex: 1; min-width: 260px; }
+    .stat-item { display: flex; align-items: center; gap: 10px; padding-right: 10px; border-right: 1px solid var(--border); }
+    .stat-item:last-child { border-right: none; }
+    .stat-icon { width: 32px; height: 32px; border-radius: 9px; background: var(--bg-washi); border: 1px solid var(--border); color: var(--ai); display: grid; place-items: center; flex-shrink: 0; font-size: 0.85rem; font-weight: 700; }
+    .stat-icon.matcha { color: var(--matcha); background: var(--matcha-soft); border-color: #D2E3D7; }
+    .stat-icon.amber { color: var(--amber); background: var(--amber-soft); border-color: #EEDEB9; }
+    .stat-label { font-size: 0.71rem; color: var(--ink-muted); }
+    .stat-value { font-size: 0.94rem; font-weight: 700; }
+
+    .stage-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .stage-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 14px; cursor: pointer; transition: .16s; position: relative; text-align: left; }
+    .stage-card:hover { border-color: var(--ai); }
+    .stage-card.active { border-color: var(--ai); box-shadow: 0 0 0 1px var(--ai); }
+    .stage-card.active::before { content: ''; position: absolute; left: 0; top: 11px; bottom: 11px; width: 3.5px; border-radius: 0 4px 4px 0; background: var(--ai); }
+    .stage-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .stage-code { font-size: 0.7rem; font-weight: 700; color: var(--ai); background: var(--ai-soft); padding: 2px 7px; border-radius: 6px; }
+    .stage-progress-txt { font-size: 0.73rem; color: var(--matcha); font-weight: 700; }
+    .stage-title { font-size: 0.9rem; font-weight: 700; margin-bottom: 2px; }
+    .stage-sub { font-size: 0.74rem; color: var(--ink-muted); }
+
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 16px; }
+    .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 11px; margin-bottom: 13px; border-bottom: 1px solid var(--border); }
+    .panel-title { font-family: var(--font-jp-serif); font-size: 1.04rem; font-weight: 700; color: var(--ai); }
+    .panel-hint { font-size: 0.77rem; color: var(--ink-muted); }
+
+    .lesson-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 9px; }
+    .lesson-btn { background: var(--bg-washi); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 11px; text-align: left; cursor: pointer; transition: .15s; display: flex; flex-direction: column; gap: 5px; min-height: 74px; }
+    .lesson-btn:hover { background: #fff; border-color: var(--ai); }
+    .lesson-btn.active { background: #fff; border-color: var(--ai); box-shadow: 0 0 0 1px var(--ai); }
+    .lesson-btn.upcoming { opacity: 0.58; }
+    .lesson-btn-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .lesson-num { font-family: var(--font-jp-serif); font-size: 0.75rem; font-weight: 700; color: var(--ai); background: #fff; border: 1px solid var(--border-strong); border-radius: 6px; padding: 1px 6px; }
+    .lesson-btn.active .lesson-num { background: var(--ai); color: #fff; border-color: var(--ai); }
+    .lesson-name { font-size: 0.8rem; font-weight: 600; color: var(--ink); line-height: 1.35; }
+
+    .hanko-stamp { display: inline-flex; align-items: center; justify-content: center; width: 31px; height: 31px; border-radius: 50%; border: 2px solid var(--shu); color: var(--shu); font-family: var(--font-jp-serif); font-size: 0.62rem; font-weight: 700; transform: rotate(-12deg); background: rgba(214,69,49,.05); flex-shrink: 0; line-height: 1; }
+    .hanko-stamp.lg { width: 56px; height: 56px; font-size: 1rem; border-width: 2.5px; }
+
+    /* 4-Step Equal Grid Tabs (Never Clips) */
+    .step-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 16px; }
+    .step-tab { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px; color: var(--ink-muted); font-size: 0.83rem; font-weight: 600; transition: .15s; min-width: 0; }
+    .step-tab:hover { border-color: var(--ai); color: var(--ai); }
+    .step-tab.active { background: var(--ai); border-color: var(--ai); color: #fff; }
+    .step-num { width: 21px; height: 21px; border-radius: 50%; background: var(--bg-subtle); color: var(--ai); font-size: 0.72rem; font-weight: 700; display: grid; place-items: center; flex-shrink: 0; }
+    .step-tab.active .step-num { background: rgba(255,255,255,.22); color: #fff; }
+    .step-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .lesson-intro { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 18px; background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--ai); border-radius: var(--radius); margin-bottom: 14px; }
+    .lesson-intro h2 { font-family: var(--font-jp-serif); font-size: 1.14rem; color: var(--ai); margin-bottom: 2px; }
+    .lesson-intro p { font-size: 0.83rem; color: var(--ink-muted); }
+
+    /* Vocab & Flashcard */
+    .sub-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .vocab-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
+    .vocab-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 15px; display: flex; flex-direction: column; gap: 7px; }
+    .vocab-card.memorized { border-color: #B7D3BF; background: #FCFDFC; }
+    .vocab-card.confused { border-color: #E8C794; background: #FFFDFA; }
+    .vocab-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .pos-tag { font-size: 0.69rem; font-weight: 600; color: var(--ai); background: var(--ai-soft); padding: 2px 7px; border-radius: 6px; }
+    .vocab-jp { font-family: var(--font-jp-serif); font-size: 1.38rem; font-weight: 600; line-height: 1.5; }
+    .vocab-kr { font-size: 0.92rem; font-weight: 700; color: var(--ai); }
+    .vocab-tip { font-size: 0.77rem; color: var(--ink-muted); background: var(--bg-washi); border-radius: 8px; padding: 6px 9px; }
+    .vocab-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .mini-btn { flex: 1; padding: 5px 8px; border-radius: 8px; border: 1px solid var(--border); background: #fff; color: var(--ink-muted); font-size: 0.75rem; font-weight: 600; cursor: pointer; }
+    .mini-btn.is-mem { background: var(--matcha); border-color: var(--matcha); color: #fff; }
+    .mini-btn.is-conf { background: var(--amber); border-color: var(--amber); color: #fff; }
+    .tts-btn { width: 31px; height: 31px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-washi); color: var(--ai); display: grid; place-items: center; cursor: pointer; flex-shrink: 0; }
+    .tts-btn:hover { background: var(--ai); color: #fff; border-color: var(--ai); }
+
+    .flashcard-wrap { max-width: 560px; margin: 12px auto; }
+    .flashcard { background: #fff; border: 1.5px solid var(--border-strong); border-radius: 18px; padding: 36px 24px; text-align: center; cursor: pointer; min-height: 250px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; transition: border-color .15s; }
+    .flashcard:hover { border-color: var(--ai); }
+    .fc-word { font-family: var(--font-jp-serif); font-size: 2.2rem; font-weight: 700; color: var(--ink); }
+    .fc-answer { width: 100%; border-top: 1px dashed var(--border); padding-top: 14px; }
+    .fc-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; gap: 8px; }
+
+    /* Grammar & Reading */
+    .stack { display: flex; flex-direction: column; gap: 12px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+    .grammar-title { font-family: var(--font-jp-serif); font-size: 1.08rem; font-weight: 700; color: var(--ai); margin-bottom: 9px; }
+    .formula-box { background: var(--bg-washi); border: 1px solid var(--border); border-left: 3.5px solid var(--shu); border-radius: 8px; padding: 9px 13px; font-family: var(--font-jp-sans); font-size: 0.89rem; font-weight: 700; margin-bottom: 10px; }
+    .compare-box { background: var(--ai-soft); border-radius: 10px; padding: 10px 13px; font-size: 0.83rem; color: var(--ai); margin-bottom: 12px; }
+    .ex-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px dashed var(--border); }
+    .ex-jp { font-family: var(--font-jp-serif); font-size: 1.08rem; font-weight: 600; }
+    .ex-kr { font-size: 0.86rem; color: var(--ink-muted); margin-top: 2px; }
+    .reg-pill { display: inline-block; font-size: 0.68rem; font-weight: 700; padding: 1px 7px; border-radius: 5px; margin-bottom: 3px; background: var(--ai-soft); color: var(--ai); }
+    .reg-pill.plain { background: var(--matcha-soft); color: var(--matcha); }
+    .chip { font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: var(--bg-subtle); color: var(--ink-muted); border: 1px solid var(--border); }
+
+    .reading-box { background: #FFFEFC; border: 1px solid var(--border-strong); border-top: 3.5px solid var(--ai); border-radius: var(--radius); padding: 20px 22px; }
+    .reading-jp { font-family: var(--font-jp-serif); font-size: 1.12rem; line-height: 2.05; margin: 12px 0; color: var(--ink); }
+    .reading-kr { background: var(--bg-washi); border-radius: 10px; padding: 12px 14px; font-size: 0.88rem; color: var(--ink-muted); margin-top: 10px; }
+
+    /* Quiz */
+    .quiz-q { font-size: 0.95rem; font-weight: 700; margin-bottom: 11px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .q-type { font-size: 0.68rem; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: var(--bg-subtle); color: var(--ai); border: 1px solid var(--border); }
+    .quiz-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .quiz-opt { padding: 10px 13px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-washi); text-align: left; font-size: 0.89rem; font-family: var(--font-jp-sans); cursor: pointer; }
+    .quiz-opt:hover { border-color: var(--ai); background: #fff; }
+    .quiz-opt.selected { border-color: var(--ai); background: var(--ai-soft); font-weight: 700; color: var(--ai); }
+    .quiz-opt.correct { border-color: var(--matcha); background: var(--matcha-soft); color: var(--matcha); font-weight: 700; }
+    .quiz-opt.wrong { border-color: var(--shu); background: var(--shu-soft); color: var(--shu); font-weight: 700; }
+    .quiz-explain { margin-top: 10px; padding: 9px 12px; border-radius: 8px; background: var(--bg-washi); font-size: 0.83rem; color: var(--ink-muted); }
+
+    .primary-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 18px; border-radius: 10px; border: none; background: var(--ai); color: #fff; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+    .result-banner { margin-top: 16px; padding: 16px 20px; border-radius: var(--radius); border: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .result-banner.passed { border-color: #B7D3BF; background: var(--matcha-soft); }
+    .result-banner.failed { border-color: #EBBDB5; background: var(--shu-soft); }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; background: #fff; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--bg-washi); color: var(--ai); font-weight: 700; white-space: nowrap; }
+    .step-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+    .err-banner { background: var(--shu-soft); border: 1px solid var(--shu); color: var(--shu); border-radius: 10px; padding: 11px 14px; margin-bottom: 14px; font-size: 0.84rem; font-weight: 600; }
+
+    @media (max-width: 960px) {
+      .stats-grid, .stage-strip, .lesson-grid, .vocab-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stat-item { border-right: none; padding-right: 0; }
+    }
+    @media (max-width: 640px) {
+      .container { padding: 12px 10px 48px; }
+      .step-tabs { gap: 5px; }
+      .step-tab { flex-direction: column; gap: 3px; padding: 8px 4px; font-size: 0.72rem; }
+      .vocab-grid, .quiz-options { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand" onclick="switchMainView('study')">
+        <div class="brand-seal">旅</div>
+        <div class="brand-text">
+          <h1>たび日本語 プラス <span class="brand-badge">JLPT N3 부교재</span></h1>
+          <p>어휘 1,000단어 (25개×40과) · 심화 문형 & 미니 독해 트레이너</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="tool-btn active" id="btnFurigana" onclick="toggleFurigana()">후리가나</button>
+        <button class="tool-btn" id="btnSpeed" onclick="toggleSpeed()"><span id="speedLabel">1.0x</span></button>
+        <button class="tool-btn" id="navRoadmap" onclick="switchMainView('roadmap')">40과 목차</button>
+        <button class="tool-btn" id="navDict" onclick="switchMainView('dict')">유사 문형 사전</button>
+        <button class="tool-btn" id="navVocab" onclick="switchMainView('vocab')">통합 1000단어장</button>
+        <button class="tool-btn" id="navWrong" onclick="switchMainView('wrong')">오답 노트 <span class="count-pill" id="wrongCountBadge">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="errorBox"></div>
+
+    <section class="stats-bar">
+      <div class="stats-grid">
+        <div class="stat-item"><div class="stat-icon">合</div><div><div class="stat-label">합격한 과 (合格)</div><div class="stat-value" id="statPassed">0 / 40 과</div></div></div>
+        <div class="stat-item"><div class="stat-icon matcha">語</div><div><div class="stat-label">암기 완료 어휘</div><div class="stat-value" id="statMemorized">0 / 1,000</div></div></div>
+        <div class="stat-item"><div class="stat-icon amber">!</div><div><div class="stat-label">헷갈리는 단어</div><div class="stat-value" id="statConfused">0 단어</div></div></div>
+        <div class="stat-item"><div class="stat-icon">文</div><div><div class="stat-label">현재 수록 분량</div><div class="stat-value" id="statLoaded">0과 (0단어)</div></div></div>
+      </div>
+      <button class="tool-btn" onclick="resetProgress()">기록 초기화</button>
+    </section>
+
+    <div id="studyView">
+      <section class="stage-strip" id="stageGrid"></section>
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title" id="lessonPanelTitle">Stage 1 · 세부 과(Lesson) 목차</div>
+          <div class="panel-hint">실전 자가진단 80점 이상 시 合格 도장 부여 · 후리가나를 끄고 한자 읽기 훈련 가능</div>
+        </div>
+        <div class="lesson-grid" id="lessonGrid"></div>
+      </section>
+      <nav class="step-tabs" id="stepTabs">
+        <button class="step-tab active" data-step="1" onclick="selectStep(1)"><span class="step-num">1</span><span class="step-label">확장 단어 (25)</span></button>
+        <button class="step-tab" data-step="2" onclick="selectStep(2)"><span class="step-num">2</span><span class="step-label">심화 문형</span></button>
+        <button class="step-tab" data-step="3" onclick="selectStep(3)"><span class="step-num">3</span><span class="step-label">예문·미니독해</span></button>
+        <button class="step-tab" data-step="4" onclick="selectStep(4)"><span class="step-num">4</span><span class="step-label">실전 진단 (10)</span></button>
+      </nav>
+      <section id="lessonStepContent"></section>
+    </div>
+
+    <div id="secondaryView" style="display:none;"></div>
+  </main>
+
+  <!-- 1. 부교재 핵심 엔진 -->
+  <script>
+    window.onerror = function(msg, src, line) {
+      var b = document.getElementById('errorBox');
+      if (b) b.innerHTML = '<div class="err-banner">스크립트 오류 (' + line + '행): ' + msg + '</div>';
+    };
+
+    const STORAGE_KEY = 'tabi_nihongo_plus_1000_v1';
+    const SVG_SPEAKER = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+
+    const STAGES_META = [
+      { id: 1, code: 'STAGE 1', level: 'N5 심화', title: '기초 조사·조수사·접속사', desc: '1~10과 (250단어)' },
+      { id: 2, code: 'STAGE 2', level: 'N4 기초', title: '동사 활용 확장·이유·역접', desc: '11~20과 (250단어)' },
+      { id: 3, code: 'STAGE 3', level: 'N4 완성', title: '자타동사·사역수동·경어', desc: '21~30과 (250단어)' },
+      { id: 4, code: 'STAGE 4', level: 'N3 합격', title: 'N3 필수 문형 총망라', desc: '31~40과 (250단어)' }
+    ];
+
+    const SYLLABUS_40 = [
+      { lessonNo: 1, stageId: 1, title: '기초 조사 심화 1 (まで·までに)', grammar: 'まで(계속) vs までに(기한) / から~まで' },
+      { lessonNo: 2, stageId: 1, title: '지시어·의문사 확장과 부정/전칭', grammar: 'こちら·どちら / 의문사+も·か·でも' },
+      { lessonNo: 3, stageId: 1, title: '필수 조수사와 수량·빈도 표현', grammar: '枚·本·個·人·階 / ~に~回(빈도)' },
+      { lessonNo: 4, stageId: 1, title: '위치·방향과 이동 조사 심화', grammar: 'を(통과·이탈) / に vs で 정밀 비교' },
+      { lessonNo: 5, stageId: 1, title: '접속사와 문장 연결 기초', grammar: 'それから·そして / しかし·でも / だから' },
+      { lessonNo: 6, stageId: 1, title: '형용사 부사화와 변화 표현', grammar: 'い→く / な→に + なる·する' },
+      { lessonNo: 7, stageId: 1, title: '한정·정도 조사 (だけ·しか·ほど)', grammar: 'だけ vs しか~ない / くらい·ごろ' },
+      { lessonNo: 8, stageId: 1, title: '명사 수식절과 ~の(명사화)', grammar: '보통체 + 명사 / ~のが好き·上手' },
+      { lessonNo: 9, stageId: 1, title: '시간 전후 관계 (前に·あとで·とき)', grammar: '사전형+前に / た형+あとで / ~とき' },
+      { lessonNo: 10, stageId: 1, title: '예정·의지 (~つもり / ~予定)', grammar: '사전형/ない형 + つもりだ / 予定だ' },
+      { lessonNo: 11, stageId: 2, title: '동시 동작과 순서 (~ながら / ~てからでないと)', grammar: 'ます어간+ながら / ~てからでないと' },
+      { lessonNo: 12, stageId: 2, title: '동사 복합어 1 (~やすい / ~にくい)', grammar: 'ます어간 + やすい(쉽다) / にくい(어렵다)' },
+      { lessonNo: 13, stageId: 2, title: '동사 복합어 2 (~すぎる / ~はじめる·おわる)', grammar: '어간+すぎる(지나치다) / ~はじめる·つづける' },
+      { lessonNo: 14, stageId: 2, title: '동작 방법과 수단 (~かた / ~ないで)', grammar: 'ます어간+方(하는 법) / ~ないで vs ~ずに' },
+      { lessonNo: 15, stageId: 2, title: '상태 변화와 유지 (~てある / ~まま)', grammar: '타동사 てある / た형+まま(그대로)' },
+      { lessonNo: 16, stageId: 2, title: '이유·원인 정밀 비교 (ので vs から vs ため)', grammar: '객관 ので vs 주관 から vs 격식 ため' },
+      { lessonNo: 17, stageId: 2, title: '역접 정밀 비교 (のに vs ても vs けれど)', grammar: '기정사실 のに vs 가정 역접 ても' },
+      { lessonNo: 18, stageId: 2, title: '추측과 가능성 (~かもしれない / ~でしょう)', grammar: '보통체 + かもしれない / でしょう' },
+      { lessonNo: 19, stageId: 2, title: '비교 심화 (~ほど~ない / ~と同じくらい)', grammar: 'AほどBない / ~に比べて' },
+      { lessonNo: 20, stageId: 2, title: '목적 표현 (~ために / ~ように)', grammar: '의지동사 ために vs 무의지·가능 ように' },
+      { lessonNo: 21, stageId: 3, title: '자타동사 짝꿍 완전 정복 1', grammar: '開く/開ける · 閉まる/閉める · つく/つける' },
+      { lessonNo: 22, stageId: 3, title: '자타동사 짝꿍 완전 정복 2', grammar: '始まる/始める · 変わる/変える · 落ちる/落とす' },
+      { lessonNo: 23, stageId: 3, title: '수동형 심화 (피해 수동·무생물 주어)', grammar: '간접 피해 수동 / ~によって(발명·작성)' },
+      { lessonNo: 24, stageId: 3, title: '사역형과 사역수동형 (~させられる)', grammar: '강제·허용 사역 / 어쩔 수 없이 ~하게 되다' },
+      { lessonNo: 25, stageId: 3, title: '수수 보조동사 경어 확장', grammar: '~てさしあげる / ~てくださる / ~ていただく' },
+      { lessonNo: 26, stageId: 3, title: '조건형 4종 실전 구별 (と·ば·たら·なら)', grammar: 'JLPT 단골 조건형 오답 함정 총정리' },
+      { lessonNo: 27, stageId: 3, title: '의지형 활용 (~ようと思う / ~ようとする)', grammar: '의지형+と思う / ~ようとする(하려 하다)' },
+      { lessonNo: 28, stageId: 3, title: '간접 의문문 (~かどうか / 의문사+か)', grammar: '~かどうか(인지 아닌지) / 의문사+보통체+か' },
+      { lessonNo: 29, stageId: 3, title: '전문·비유 심화 (~ということだ / ~ように)', grammar: '~ということだ / ~のように·~のような' },
+      { lessonNo: 30, stageId: 3, title: '명령·금지체와 표지판·안내문', grammar: '명령형 / 사전형+な(금지) / ~こと(규칙)' },
+      { lessonNo: 31, stageId: 4, title: 'N3 필수 문형 1: 강한 확신 (~に違いない)', grammar: '~に違いない / ~に決まっている' },
+      { lessonNo: 32, stageId: 4, title: 'N3 필수 문형 2: 당연·충고 (~ものだ / ~ことだ)', grammar: '~ものだ(본성·회상) / ~ことだ(충고)' },
+      { lessonNo: 33, stageId: 4, title: 'N3 필수 문형 3: 극심한 감정 (~てたまらない)', grammar: '~てたまらない / ~てしょうがない' },
+      { lessonNo: 34, stageId: 4, title: 'N3 필수 문형 4: 치우침·추가 (~ばかりか)', grammar: '~ばかりか~も / ~てばかりいる' },
+      { lessonNo: 35, stageId: 4, title: 'N3 필수 문형 5: 주제·자격 (~に関して / ~として)', grammar: '~に関して / ~について / ~として' },
+      { lessonNo: 36, stageId: 4, title: 'N3 필수 문형 6: 상태 지속 (~まま / ~きり)', grammar: '~たまま / ~たきり(~한 채 소식 없음)' },
+      { lessonNo: 37, stageId: 4, title: 'N3 필수 문형 7: 경향·느낌 (~がち / ~っぽい)', grammar: '~がち(부정 경향) / ~っぽい(~티가 나다)' },
+      { lessonNo: 38, stageId: 4, title: 'N3 필수 문형 8: 적합·대상 (~向き / ~向け)', grammar: '~向き(적합) vs ~向け(타깃 대상)' },
+      { lessonNo: 39, stageId: 4, title: 'N3 필수 문형 9: 감탄·불가피 (~ことか / ~ざるを得ない)', grammar: 'どんなに~ことか / ~ざるを得ない' },
+      { lessonNo: 40, stageId: 4, title: 'N3 필수 문형 10: 종합 실전 마무리', grammar: '~わけではない / ~どころではない / ~わけがない' }
+    ];
+
+    window.PLUS_LESSONS = [];
+    const R = s => String(s || '').replace(/([一-龥々ヶ]+)\[([ぁ-んァ-ンー]+)\]/g, '<ruby>$1<rt>$2</rt></ruby>');
+    const P = (no, st, title, gTitle, vocab, grammars, examples, reading, quiz) => ({
+      lessonNo: no, stageId: st, title, grammarTitle: gTitle,
+      vocab: vocab.map((s, i) => { const [pos, jp, kr, tip] = s.split('|'); return { id: `p${no}v${i+1}`, pos, ruby: R(jp), kr, tip: tip || '' }; }),
+      grammars: grammars.map(g => ({ title: g[0], formula: g[1], desc: g[2], compare: g[3], ex: g[4].map(e => ({ reg: e[0], jp: R(e[1]), kr: e[2] })) })),
+      examples: examples.map(e => ({ jp: R(e[0]), kr: e[1], note: e[2] || '' })),
+      reading: { title: reading[0], jp: R(reading[1]), kr: reading[2] },
+      quiz: quiz.map((q, i) => ({ id: `p${no}q${i+1}`, type: q[0], q: q[1], options: q[2].split('|'), answer: q[3], explain: q[4] }))
+    });
+
+    function registerPlusLessons(list) {
+      if (!Array.isArray(list)) return;
+      list.forEach(item => {
+        const idx = window.PLUS_LESSONS.findIndex(x => x.lessonNo === item.lessonNo);
+        if (idx >= 0) window.PLUS_LESSONS[idx] = item;
+        else window.PLUS_LESSONS.push(item);
+      });
+      window.PLUS_LESSONS.sort((a, b) => a.lessonNo - b.lessonNo);
+    }
+
+    const state = {
+      mainView: 'study', stageId: 1, lessonNo: 1, step: 1,
+      furigana: true, speed: 1.0, vocabMode: 'grid', fcIndex: 0, fcReveal: false,
+      showReadingKr: false, vocabFilter: 'all', quizAnswers: {}, quizSubmitted: {},
+      progress: loadProgress()
+    };
+
+    function loadProgress() {
+      try {
+        const p = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        return { passedLessons: p.passedLessons || [], memorizedIds: p.memorizedIds || [], confusedIds: p.confusedIds || [], wrongNotes: p.wrongNotes || [] };
+      } catch (e) { return { passedLessons: [], memorizedIds: [], confusedIds: [], wrongNotes: [] }; }
+    }
+    function saveProgress() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.progress)); updateStats(); }
+    function getLesson(no) { return window.PLUS_LESSONS.find(l => l.lessonNo === no); }
+    function stripRuby(html) { return String(html || '').replace(/<rt>.*?<\/rt>/g, '').replace(/<[^>]+>/g, '').replace(/"/g, '&quot;'); }
+    function speakText(t) { if (!('speechSynthesis' in window)) return; window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = 'ja-JP'; u.rate = state.speed; window.speechSynthesis.speak(u); }
+    function speakBtn(el) { speakText(el.getAttribute('data-tts') || ''); }
+
+    function toggleFurigana() {
+      state.furigana = !state.furigana;
+      document.body.classList.toggle('hide-furigana', !state.furigana);
+      document.getElementById('btnFurigana').classList.toggle('active', state.furigana);
+    }
+    function toggleSpeed() {
+      state.speed = state.speed === 1.0 ? 0.8 : 1.0;
+      document.getElementById('speedLabel').textContent = state.speed.toFixed(1) + 'x';
+    }
+    function resetProgress() {
+      if (!confirm('부교재(プラス)의 학습 기록을 모두 초기화할까요?')) return;
+      state.progress = { passedLessons: [], memorizedIds: [], confusedIds: [], wrongNotes: [] };
+      state.quizAnswers = {}; state.quizSubmitted = {};
+      saveProgress(); renderAll();
+    }
+
+    function switchMainView(v) {
+      state.mainView = v;
+      ['navRoadmap', 'navDict', 'navVocab', 'navWrong'].forEach(id => document.getElementById(id).classList.remove('active'));
+      const s = document.getElementById('studyView'), sec = document.getElementById('secondaryView');
+      if (v === 'study') { s.style.display = 'block'; sec.style.display = 'none'; renderAll(); }
+      else {
+        s.style.display = 'none'; sec.style.display = 'block';
+        if (v === 'roadmap') { document.getElementById('navRoadmap').classList.add('active'); renderRoadmapView(); }
+        if (v === 'dict') { document.getElementById('navDict').classList.add('active'); renderDictView(); }
+        if (v === 'vocab') { document.getElementById('navVocab').classList.add('active'); renderAllVocabView(); }
+        if (v === 'wrong') { document.getElementById('navWrong').classList.add('active'); renderWrongNoteView(); }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateStats() {
+      const p = state.progress;
+      const totalWords = window.PLUS_LESSONS.reduce((a, l) => a + l.vocab.length, 0);
+      document.getElementById('statPassed').textContent = p.passedLessons.length + ' / 40 과';
+      document.getElementById('statMemorized').textContent = p.memorizedIds.length + ' / 1,000';
+      document.getElementById('statConfused').textContent = p.confusedIds.length + ' 단어';
+      document.getElementById('statLoaded').textContent = window.PLUS_LESSONS.length + '과 (' + totalWords + '단어)';
+      document.getElementById('wrongCountBadge').textContent = p.wrongNotes.length;
+    }
+
+    function selectStage(id) { state.stageId = id; state.lessonNo = (id - 1) * 10 + 1; state.step = 1; state.fcIndex = 0; state.fcReveal = false; renderAll(); }
+    function selectLesson(no) {
+      const m = SYLLABUS_40.find(x => x.lessonNo === no);
+      if (m) state.stageId = m.stageId;
+      state.lessonNo = no; state.step = 1; state.fcIndex = 0; state.fcReveal = false; state.showReadingKr = false;
+      state.mainView = 'study';
+      document.getElementById('studyView').style.display = 'block';
+      document.getElementById('secondaryView').style.display = 'none';
+      renderAll();
+    }
+    function selectStep(step) {
+      state.step = step;
+      document.querySelectorAll('.step-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === step));
+      renderLessonStep();
+    }
+
+    function renderStageGrid() {
+      document.getElementById('stageGrid').innerHTML = STAGES_META.map(st => {
+        const s = (st.id - 1) * 10 + 1, e = st.id * 10;
+        const passed = state.progress.passedLessons.filter(n => n >= s && n <= e).length;
+        const loaded = window.PLUS_LESSONS.filter(l => l.lessonNo >= s && l.lessonNo <= e).length;
+        return '<button class="stage-card ' + (state.stageId === st.id ? 'active' : '') + '" onclick="selectStage(' + st.id + ')">'
+          + '<div class="stage-top"><span class="stage-code">' + st.code + ' · ' + st.level + '</span><span class="stage-progress-txt">' + passed + '/10</span></div>'
+          + '<div class="stage-title">' + st.title + '</div>'
+          + '<div class="stage-sub">' + st.desc + (loaded ? ' · 수록 ' + loaded + '과' : ' · 예정') + '</div></button>';
+      }).join('');
+    }
+
+    function renderLessonGrid() {
+      const st = STAGES_META.find(x => x.id === state.stageId);
+      document.getElementById('lessonPanelTitle').textContent = st.code + ' · ' + st.title + ' (' + st.level + ')';
+      document.getElementById('lessonGrid').innerHTML = SYLLABUS_40.filter(x => x.stageId === state.stageId).map(item => {
+        const has = !!getLesson(item.lessonNo), passed = state.progress.passedLessons.includes(item.lessonNo);
+        const num = String(item.lessonNo).padStart(2, '0');
+        return '<button class="lesson-btn ' + (state.lessonNo === item.lessonNo ? 'active' : '') + ' ' + (has ? '' : 'upcoming') + '" onclick="selectLesson(' + item.lessonNo + ')">'
+          + '<div class="lesson-btn-top"><span class="lesson-num">第' + num + '課</span>'
+          + (passed ? '<span class="hanko-stamp">合格</span>' : '<span style="font-size:0.69rem;color:var(--ink-light);">' + (has ? '25단어' : '예정') + '</span>')
+          + '</div><div class="lesson-name">' + item.title + '</div></button>';
+      }).join('');
+    }
+
+    function toggleVocabFlag(id, type) {
+      const a = type === 'mem' ? state.progress.memorizedIds : state.progress.confusedIds;
+      const b = type === 'mem' ? state.progress.confusedIds : state.progress.memorizedIds;
+      const i = a.indexOf(id);
+      if (i >= 0) a.splice(i, 1); else { a.push(id); const j = b.indexOf(id); if (j >= 0) b.splice(j, 1); }
+      saveProgress();
+      if (state.mainView === 'vocab') renderAllVocabView(); else renderLessonStep();
+    }
+
+    function renderLessonStep() {
+      const box = document.getElementById('lessonStepContent');
+      const lesson = getLesson(state.lessonNo), syl = SYLLABUS_40.find(s => s.lessonNo === state.lessonNo);
+      if (!lesson) {
+        box.innerHTML = '<div class="panel" style="text-align:center;padding:38px 20px;">'
+          + '<div class="jp-serif" style="font-size:1.18rem;color:var(--ai);font-weight:700;margin-bottom:8px;">第' + state.lessonNo + '課 · ' + (syl ? syl.title : '') + '</div>'
+          + '<p style="font-size:0.86rem;color:var(--ink-muted);margin-bottom:6px;">예정 문형: ' + (syl ? syl.grammar : '-') + '</p>'
+          + '<p style="font-size:0.81rem;color:var(--ink-light);">다음 턴에서 해당 과 데이터 블록을 받아 <code>registerPlusLessons([...])</code>에 붙여넣으면 즉시 활성화됩니다.</p></div>';
+        return;
+      }
+
+      const passed = state.progress.passedLessons.includes(lesson.lessonNo);
+      let html = '<div class="lesson-intro"><div><h2>第' + lesson.lessonNo + '課 · ' + lesson.title + '</h2>'
+        + '<p>' + lesson.grammarTitle + '</p></div>'
+        + (passed ? '<span class="hanko-stamp lg">合格</span>' : '<span class="chip">확장 어휘 ' + lesson.vocab.length + '개 · 문형 ' + lesson.grammars.length + '개</span>') + '</div>';
+
+      if (state.step === 1) {
+        html += '<div class="sub-toolbar"><span class="panel-hint">상단 [후리가나] 버튼을 끄면 순수 한자 읽기 훈련이 가능합니다.</span>'
+          + '<div style="display:flex;gap:6px;">'
+          + '<button class="tool-btn ' + (state.vocabMode === 'grid' ? 'active' : '') + '" onclick="state.vocabMode=\'grid\';renderLessonStep()">카드 목록 (25)</button>'
+          + '<button class="tool-btn ' + (state.vocabMode === 'flashcard' ? 'active' : '') + '" onclick="state.vocabMode=\'flashcard\';state.fcReveal=false;renderLessonStep()">플래시카드 암기</button></div></div>';
+
+        if (state.vocabMode === 'grid') {
+          html += '<div class="vocab-grid">' + lesson.vocab.map(v => {
+            const isMem = state.progress.memorizedIds.includes(v.id), isConf = state.progress.confusedIds.includes(v.id);
+            return '<div class="vocab-card ' + (isMem ? 'memorized' : '') + ' ' + (isConf ? 'confused' : '') + '">'
+              + '<div class="vocab-top"><span class="pos-tag">' + v.pos + '</span><button class="tts-btn" data-tts="' + stripRuby(v.ruby) + '" onclick="speakBtn(this)">' + SVG_SPEAKER + '</button></div>'
+              + '<div class="vocab-jp">' + v.ruby + '</div><div class="vocab-kr">' + v.kr + '</div>'
+              + (v.tip ? '<div class="vocab-tip">' + v.tip + '</div>' : '')
+              + '<div class="vocab-actions">'
+              + '<button class="mini-btn ' + (isMem ? 'is-mem' : '') + '" onclick="toggleVocabFlag(\'' + v.id + '\',\'mem\')">암기 완료</button>'
+              + '<button class="mini-btn ' + (isConf ? 'is-conf' : '') + '" onclick="toggleVocabFlag(\'' + v.id + '\',\'conf\')">헷갈림</button></div></div>';
+          }).join('') + '</div>';
+        } else {
+          const v = lesson.vocab[state.fcIndex] || lesson.vocab[0];
+          const isMem = state.progress.memorizedIds.includes(v.id), isConf = state.progress.confusedIds.includes(v.id);
+          html += '<div class="flashcard-wrap"><div class="flashcard" onclick="state.fcReveal=!state.fcReveal;renderLessonStep()">'
+            + '<span class="pos-tag">' + (state.fcIndex + 1) + ' / ' + lesson.vocab.length + ' · ' + v.pos + '</span>'
+            + '<div class="fc-word">' + (state.fcReveal ? v.ruby : stripRuby(v.ruby)) + '</div>'
+            + (state.fcReveal
+              ? '<div class="fc-answer"><div class="vocab-kr" style="font-size:1.15rem;margin-bottom:6px;">' + v.kr + '</div><div style="font-size:0.84rem;color:var(--ink-muted);">' + v.tip + '</div></div>'
+              : '<div style="font-size:0.82rem;color:var(--ink-light);">카드를 클릭하여 읽기(후리가나)와 뜻을 확인하세요</div>')
+            + '</div><div class="fc-nav">'
+            + '<button class="tool-btn" onclick="state.fcIndex=(state.fcIndex-1+' + lesson.vocab.length + ')%' + lesson.vocab.length + ';state.fcReveal=false;renderLessonStep()">← 이전</button>'
+            + '<div style="display:flex;gap:6px;">'
+            + '<button class="tool-btn" data-tts="' + stripRuby(v.ruby) + '" onclick="speakBtn(this)">발음 듣기</button>'
+            + '<button class="tool-btn ' + (isMem ? 'active' : '') + '" onclick="toggleVocabFlag(\'' + v.id + '\',\'mem\')">암기</button>'
+            + '<button class="tool-btn" onclick="toggleVocabFlag(\'' + v.id + '\',\'conf\')">' + (isConf ? '헷갈림 해제' : '헷갈림') + '</button></div>'
+            + '<button class="tool-btn" onclick="state.fcIndex=(state.fcIndex+1)%' + lesson.vocab.length + ';state.fcReveal=false;renderLessonStep()">다음 →</button></div></div>';
+        }
+      } else if (state.step === 2) {
+        html += '<div class="stack">' + lesson.grammars.map(g => '<div class="card">'
+          + '<div class="grammar-title">' + g.title + '</div>'
+          + '<div class="formula-box">[접속 공식] ' + g.formula + '</div>'
+          + '<p style="font-size:0.9rem;margin-bottom:10px;">' + g.desc + '</p>'
+          + '<div class="compare-box"><strong>유사 표현 구별 포인트:</strong> ' + g.compare + '</div>'
+          + g.ex.map(e => '<div class="ex-row"><div><span class="reg-pill ' + (e.reg === '정중체' ? '' : 'plain') + '">' + e.reg + '</span><div class="ex-jp">' + e.jp + '</div><div class="ex-kr">' + e.kr + '</div></div>'
+            + '<button class="tts-btn" data-tts="' + stripRuby(e.jp) + '" onclick="speakBtn(this)">' + SVG_SPEAKER + '</button></div>').join('')
+          + '</div>').join('') + '</div>';
+      } else if (state.step === 3) {
+        html += '<div class="stack"><div class="card"><div class="panel-title" style="margin-bottom:10px;">N3 실전 문맥 예문</div>'
+          + lesson.examples.map((e, i) => '<div class="ex-row" style="' + (i === 0 ? 'border-top:none;' : '') + '"><div><div class="ex-jp">' + (i + 1) + '. ' + e.jp + '</div><div class="ex-kr">' + e.kr + (e.note ? ' <span class="chip">' + e.note + '</span>' : '') + '</div></div>'
+            + '<button class="tts-btn" data-tts="' + stripRuby(e.jp) + '" onclick="speakBtn(this)">' + SVG_SPEAKER + '</button></div>').join('')
+          + '</div><div class="reading-box"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">'
+          + '<div class="panel-title">미니 독해 · ' + lesson.reading.title + '</div>'
+          + '<div style="display:flex;gap:6px;"><button class="tool-btn" data-tts="' + stripRuby(lesson.reading.jp) + '" onclick="speakBtn(this)">지문 전체 듣기</button>'
+          + '<button class="tool-btn ' + (state.showReadingKr ? 'active' : '') + '" onclick="state.showReadingKr=!state.showReadingKr;renderLessonStep()">' + (state.showReadingKr ? '해석 숨기기' : '해석 보기') + '</button></div></div>'
+          + '<div class="reading-jp">' + lesson.reading.jp + '</div>'
+          + (state.showReadingKr ? '<div class="reading-kr"><strong>한국어 해석:</strong> ' + lesson.reading.kr + '</div>' : '<div class="panel-hint">먼저 [후리가나]를 끄고 직독직해한 뒤 해석을 확인해 보세요.</div>')
+          + '</div></div>';
+      } else if (state.step === 4) {
+        const ans = state.quizAnswers[lesson.lessonNo] || {}, sub = state.quizSubmitted[lesson.lessonNo];
+        html += '<div class="stack">' + lesson.quiz.map((q, i) => '<div class="card"><div class="quiz-q"><span class="q-type">' + q.type + '</span><span>Q' + (i + 1) + '. ' + q.q + '</span></div><div class="quiz-options">'
+          + q.options.map((opt, oi) => {
+            let c = '';
+            if (sub) { if (oi === q.answer) c = 'correct'; else if (ans[q.id] === oi) c = 'wrong'; }
+            else if (ans[q.id] === oi) c = 'selected';
+            return '<button class="quiz-opt ' + c + '" onclick="selectQuizOpt(' + lesson.lessonNo + ',\'' + q.id + '\',' + oi + ')">' + (oi + 1) + '. ' + opt + '</button>';
+          }).join('') + '</div>' + (sub ? '<div class="quiz-explain"><strong>해설:</strong> ' + q.explain + '</div>' : '') + '</div>').join('') + '</div>'
+          + '<div style="margin-top:16px;">' + (!sub ? '<button class="primary-btn" onclick="submitQuiz(' + lesson.lessonNo + ')">채점하고 合格 도장 받기</button>' : '<button class="tool-btn" onclick="retryQuiz(' + lesson.lessonNo + ')">다시 풀기</button>') + '</div>'
+          + (sub ? '<div class="result-banner ' + (sub.score >= 80 ? 'passed' : 'failed') + '"><div><strong style="color:' + (sub.score >= 80 ? 'var(--matcha)' : 'var(--shu)') + ';">' + sub.score + '점 (' + sub.correct + '/' + sub.total + ')</strong> — ' + (sub.score >= 80 ? '합격 기준(80점) 통과!' : '오답 노트를 복습하고 다시 도전해 보세요.') + '</div>' + (sub.score >= 80 ? '<span class="hanko-stamp lg">合格</span>' : '') + '</div>' : '');
+      }
+
+      html += '<div class="step-footer">'
+        + (state.step > 1 ? '<button class="tool-btn" onclick="selectStep(' + (state.step - 1) + ')">← 이전 단계</button>' : '<span></span>')
+        + (state.step < 4 ? '<button class="primary-btn" onclick="selectStep(' + (state.step + 1) + ')">다음 단계 →</button>'
+          : (lesson.lessonNo < 40 ? '<button class="tool-btn" onclick="selectLesson(' + (lesson.lessonNo + 1) + ')">다음 과(第' + (lesson.lessonNo + 1) + '課) →</button>' : '<span class="chip">전 과정 마지막 과</span>'))
+        + '</div>';
+      box.innerHTML = html;
+    }
+
+    function selectQuizOpt(no, qid, oi) {
+      if (state.quizSubmitted[no]) return;
+      if (!state.quizAnswers[no]) state.quizAnswers[no] = {};
+      state.quizAnswers[no][qid] = oi;
+      renderLessonStep();
+    }
+    function submitQuiz(no) {
+      const l = getLesson(no), ans = state.quizAnswers[no] || {};
+      let ok = 0;
+      l.quiz.forEach(q => {
+        if (ans[q.id] === q.answer) ok++;
+        else if (!state.progress.wrongNotes.some(w => w.id === q.id)) {
+          state.progress.wrongNotes.unshift({ id: q.id, lessonNo: no, type: q.type, q: q.q, correctText: q.options[q.answer], explain: q.explain });
+        }
+      });
+      const score = Math.round((ok / l.quiz.length) * 100);
+      state.quizSubmitted[no] = { correct: ok, total: l.quiz.length, score };
+      if (score >= 80 && !state.progress.passedLessons.includes(no)) state.progress.passedLessons.push(no);
+      saveProgress(); renderAll();
+    }
+    function retryQuiz(no) { delete state.quizSubmitted[no]; state.quizAnswers[no] = {}; renderLessonStep(); }
+
+    function renderRoadmapView() {
+      document.getElementById('secondaryView').innerHTML = '<div class="panel"><div class="panel-head"><div class="panel-title">전체 40과 부교재 로드맵 (1,000단어)</div><button class="tool-btn" onclick="switchMainView(\'study\')">학습 화면</button></div><div class="table-wrap"><table><thead><tr><th>과</th><th>Stage</th><th>학습 주제</th><th>심화 문형</th><th>상태</th></tr></thead><tbody>'
+        + SYLLABUS_40.map(s => '<tr style="cursor:pointer;" onclick="selectLesson(' + s.lessonNo + ')"><td><strong>第' + s.lessonNo + '課</strong></td><td>Stage ' + s.stageId + '</td><td>' + s.title + '</td><td class="jp-sans">' + s.grammar + '</td><td>' + (state.progress.passedLessons.includes(s.lessonNo) ? '<span class="hanko-stamp">合格</span>' : (getLesson(s.lessonNo) ? '<span class="chip">학습 가능</span>' : '<span style="color:var(--ink-light);">예정</span>')) + '</td></tr>').join('')
+        + '</tbody></table></div></div>';
+    }
+
+    function renderDictView() {
+      const rows = [];
+      window.PLUS_LESSONS.forEach(l => l.grammars.forEach(g => rows.push({ no: l.lessonNo, title: g.title, formula: g.formula, compare: g.compare })));
+      document.getElementById('secondaryView').innerHTML = '<div class="panel"><div class="panel-head"><div class="panel-title">수록 심화 문형 & 유사 표현 사전 (' + rows.length + '개)</div><button class="tool-btn" onclick="switchMainView(\'study\')">학습 화면</button></div><div class="table-wrap"><table><thead><tr><th>과</th><th>문형</th><th>접속 공식</th><th>유사 표현 구별 포인트</th></tr></thead><tbody>'
+        + rows.map(r => '<tr style="cursor:pointer;" onclick="selectLesson(' + r.no + ')"><td><strong>第' + r.no + '課</strong></td><td class="jp-sans"><strong>' + r.title + '</strong></td><td class="jp-sans">' + r.formula + '</td><td>' + r.compare + '</td></tr>').join('')
+        + '</tbody></table></div></div>';
+    }
+
+    function renderAllVocabView() {
+      let all = [];
+      window.PLUS_LESSONS.forEach(l => l.vocab.forEach(v => all.push(Object.assign({}, v, { lessonNo: l.lessonNo }))));
+      if (state.vocabFilter === 'confused') all = all.filter(v => state.progress.confusedIds.includes(v.id));
+      if (state.vocabFilter === 'memorized') all = all.filter(v => state.progress.memorizedIds.includes(v.id));
+      document.getElementById('secondaryView').innerHTML = '<div class="panel"><div class="panel-head"><div class="panel-title">통합 1000단어장 (현재 ' + all.length + '단어 표시)</div><div style="display:flex;flex-wrap:wrap;gap:6px;">'
+        + '<button class="tool-btn ' + (state.vocabFilter === 'all' ? 'active' : '') + '" onclick="state.vocabFilter=\'all\';renderAllVocabView()">전체 수록</button>'
+        + '<button class="tool-btn ' + (state.vocabFilter === 'confused' ? 'active' : '') + '" onclick="state.vocabFilter=\'confused\';renderAllVocabView()">헷갈리는 단어</button>'
+        + '<button class="tool-btn ' + (state.vocabFilter === 'memorized' ? 'active' : '') + '" onclick="state.vocabFilter=\'memorized\';renderAllVocabView()">암기 완료</button>'
+        + '<button class="tool-btn" onclick="switchMainView(\'study\')">학습 화면</button></div></div><div class="vocab-grid">'
+        + (all.length ? all.map(v => {
+          const isMem = state.progress.memorizedIds.includes(v.id), isConf = state.progress.confusedIds.includes(v.id);
+          return '<div class="vocab-card ' + (isMem ? 'memorized' : '') + ' ' + (isConf ? 'confused' : '') + '"><div class="vocab-top"><span class="pos-tag">第' + v.lessonNo + '課 · ' + v.pos + '</span><button class="tts-btn" data-tts="' + stripRuby(v.ruby) + '" onclick="speakBtn(this)">' + SVG_SPEAKER + '</button></div><div class="vocab-jp">' + v.ruby + '</div><div class="vocab-kr">' + v.kr + '</div><div class="vocab-actions"><button class="mini-btn ' + (isMem ? 'is-mem' : '') + '" onclick="toggleVocabFlag(\'' + v.id + '\',\'mem\')">암기</button><button class="mini-btn ' + (isConf ? 'is-conf' : '') + '" onclick="toggleVocabFlag(\'' + v.id + '\',\'conf\')">헷갈림</button></div></div>';
+        }).join('') : '<p style="color:var(--ink-muted);">해당 조건의 단어가 없습니다.</p>') + '</div></div>';
+    }
+
+    function removeWrongNote(id) { state.progress.wrongNotes = state.progress.wrongNotes.filter(w => w.id !== id); saveProgress(); renderWrongNoteView(); }
+    function renderWrongNoteView() {
+      const notes = state.progress.wrongNotes;
+      document.getElementById('secondaryView').innerHTML = '<div class="panel"><div class="panel-head"><div class="panel-title">오답 노트 (' + notes.length + '문항)</div><button class="tool-btn" onclick="switchMainView(\'study\')">학습 화면</button></div>'
+        + (notes.length ? '<div class="stack">' + notes.map(w => '<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:6px;"><span class="pos-tag">第' + w.lessonNo + '課 · ' + w.type + '</span><button class="tool-btn" onclick="removeWrongNote(\'' + w.id + '\')">삭제</button></div><div class="quiz-q">' + w.q + '</div><div style="color:var(--matcha);font-weight:700;font-size:0.89rem;">정답: ' + w.correctText + '</div><div class="quiz-explain">' + w.explain + '</div></div>').join('') + '</div>' : '<p style="color:var(--ink-muted);padding:14px 0;">오답 노트가 비어 있습니다.</p>') + '</div>';
+    }
+
+    function renderAll() {
+      updateStats(); renderStageGrid(); renderLessonGrid();
+      document.querySelectorAll('.step-tab').forEach(b => b.classList.toggle('active', Number(b.dataset.step) === state.step));
+      renderLessonStep();
+    }
+    document.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+
+  <!-- 2. 과별 데이터 등록 영역 (1~5과 수록 완료 / 6~40과는 아래에 추가) -->
+  <script>
+    registerPlusLessons([
+      P(1, 1, '기초 조사 심화 1 (まで·までに)', 'まで(계속) vs までに(기한) & から~まで',
+        [
+          '명사|会社[かいしゃ]|회사|会社員(회사원)', '명사|仕事[しごと]|일/업무|仕事をする', '명사|学校[がっこう]|학교|小学校·中学校', '명사|授業[じゅぎょう]|수업|授業が始まる',
+          '명사|試験[しけん]|시험|JLPT試験', '명사|締[し]め切[き]り|마감/기한|までに와 단골 짝꿍', '명사|提出[ていしゅつ]|제출|レポート提出', '명사|会議[かいぎ]|회의|会議に出る',
+          '명사|残業[ざんぎょう]|야근|9時まで残業', '명사|休憩時間[きゅうけいじかん]|휴식 시간|점심 휴게 시간', '명사|営業[えいぎょう]|영업|営業時間', '명사|受付[うけつけ]|접수처/안내 데스크|受付に出す',
+          '명사|平日[へいじつ]|평일|월~금', '명사|週末[しゅうまつ]|주말|토·일', '명사|午前[ごぜん]|오전|오전 중: 午前中', '명사|午後[ごご]|오후|오후 3시',
+          '명사|毎日[まいにち]|매일|毎朝·毎晩', '명사|毎週[まいしゅう]|매주|毎週月曜日', '명사|毎月[まいつき]|매달|음독 まいつき 주의', '명사|毎年[まいとし]|매년|まいねん도 가능',
+          '1그룹 동사|終[お]わる|끝나다|5時に終わる', '2그룹 동사|届[とど]ける|전달하다/제출하다|受付に届ける', '3그룹 동사|連絡[れんらく]する|연락하다|메일·전화 연락', '3그룹 동사|出席[しゅっせき]する|출석하다|반대: 欠席する', '3그룹 동사|提出[ていしゅつ]する|제출하다|書類を提出する'
+        ],
+        [
+          ['1. ~まで (상태·동작의 계속 종료점)', '[시간·장소 명사] + まで', '어떤 상태나 동작이 그 시점까지 **계속 이어지다가 끝남**을 나타냅니다. (예: 5시까지 계속 일한다)', '「までに」는 한 번 완료하는 기한(마감), 「まで」는 계속 이어지는 끝점입니다. JLPT N5~N3 최다 빈출 구분 문제!', [
+            ['정중체', '毎日[まいにち]午後[ごご]6時[じ]まで会社[かいしゃ]で仕事[しごと]をします。', '매일 오후 6시까지 회사에서 일을 합니다.'],
+            ['보통체', '昨日[きのう]は夜[よる]10時[じ]まで残業[ざんぎょう]した。', '어제는 밤 10시까지 야근했다.']
+          ]],
+          ['2. ~までに (완료 기한·데드라인)', '[시간 명사 / 동사 사전형] + までに', '어떤 동작을 **그 시간 전까지 한 번 끝마쳐야 함(기한)**을 나타냅니다. 提出する(제출하다), 連絡する(연락하다), 返す(반납하다) 같은 일회성 동사와 짝을 이룹니다.', '「5時までに提出してください(5시 전까지 제출)」 vs 「5時まで待っています(5시까지 계속 기다림)」로 구분하세요!', [
+            ['정중체', 'この書類[しょるい]は金曜日[きんようび]の午前[ごぜん]までに提出[ていしゅつ]してください。', '이 서류는 금요일 오전까지 제출해 주세요.'],
+            ['보통체', '週末[しゅうまつ]までに連絡[れんらく]するよ。', '주말까지 연락할게.']
+          ]]
+        ],
+        [
+          ['この店[みせ]は午前[ごぜん]10時[じ]から午後[ごご]9時[じ]まで営業[えいぎょう]しています。', '이 가게는 오전 10시부터 오후 9시까지 영업합니다.', 'から~まで'],
+          ['締[し]め切[き]りは明日[あした]の午後[ごご]3時[じ]です。それまでに受付[うけつけ]に届[とど]けてください。', '마감은 내일 오후 3시입니다. 그때까지 접수처에 전달해 주세요.', 'までに(기한)'],
+          ['毎週[まいしゅう]月曜日[げつようび]に大事[だいじ]な会議[かいぎ]があります。', '매주 월요일에 중요한 회의가 있습니다.', '毎週'],
+          ['試験[しけん]が終[お]わるまで、静[しず]かにしてください。', '시험이 끝날 때까지 조용히 해 주세요.', '동사+まで']
+        ],
+        ['회사 안내 메일', 'みなさん、お疲[つか]れ様[さま]です。来週[らいしゅう]の会議[かいぎ]の資料[しりょう]について連絡[れんらく]します。締[し]め切[き]りは今週[こんしゅう]の木曜日[もくようび]の午後[ごご]5時[じ]です。必[かなら]ず時間[じかん]までに受付[うけつけ]へ提出[ていしゅつ]してください。会議[かいぎ]は午前[ごぜん]10時[じ]から12時[じ]まで行[おこな]います。', '여러분 수고하셨습니다. 다음 주 회의 자료에 대해 연락드립니다. 마감은 이번 주 목요일 오후 5시입니다. 반드시 시간까지 접수처로 제출해 주세요. 회의는 오전 10시부터 12시까지 진행합니다.'],
+        [
+          ['한자 읽기', '「試験」의 올바른 읽기는?', 'しけん|じゅぎょう|かいぎ|えいぎょう', 0, '試験(しけん)은 시험입니다.'],
+          ['한자 읽기', '「毎月」의 올바른 읽기는?', 'まいげつ|まいつき|まいしゅう|まいとし', 1, '毎月는 훈독이 섞여 まいつき라고 읽습니다.'],
+          ['한자 읽기', '「受付」의 올바른 읽기는?', 'しめきり|うけつけ|ていしゅつ|ざんぎょう', 1, '受付(うけつけ)는 접수처입니다.'],
+          ['문맥 어휘', '来週の( )に必ず出席してください。', '会議|週末|午前|営業', 0, '출석(出席)할 대상은 会議(회의)입니다.'],
+          ['문맥 어휘', 'レポートの( )は明日です。', '締め切り|残業|休憩|会社', 0, '리포트 마감은 締め切り입니다.'],
+          ['문형 구별', 'この本は金曜日( )返してください。(기한)', 'まで|までに|から|ので', 1, '반납 완료 기한이므로 までに가 맞습니다.'],
+          ['문형 구별', '毎日夜8時( )図書館で勉強します。(계속)', 'までに|まで|より|しか', 1, '8시까지 계속 공부하는 것이므로 まで입니다.'],
+          ['문형 구별', '午後5時( )にメールで連絡します。', 'まで|から|より|ほど', 0, '5시 전까지 연락 완료 → 5時までに입니다.'],
+          ['한자 읽기', '「残業」의 뜻과 읽기는?', 'ざんぎょう(야근)|じゅぎょう(수업)|しゅっせき(출석)|れんらく(연락)', 0, '残業(ざんぎょう)는 야근입니다.'],
+          ['문형 접속', '「시험이 끝날 때까지」의 올바른 표현은?', '試験が終わるまで|試験が終わったまでに|試験が終わりますまで|試験が終わってまで', 0, '동사 사전형 + まで입니다.']
+        ]
+      ),
+
+      P(2, 1, '지시어·의문사 확장과 부정/전칭', 'こちら·どちら / 의문사+も·か·でも',
+        [
+          '명사|家族[かぞく]|가족|家族全員', '명사|両親[りょうしん]|부모님|양친', '명사|兄[あに]|형/오빠(자신)|남의 형: お兄さん', '명사|姉[あね]|누나/언니(자신)|남의 언니: お姉さん',
+          '명사|弟[おとうと]|남동생|おとうと(장음)', '명사|妹[いもうと]|여동생|いもうと(장음)', '명사|先輩[せんぱい]|선배|학교·직장 선배', '명사|後輩[こうはい]|후배|先輩 반대말',
+          '명사|同僚[どうりょう]|직장 동료|会社の同僚', '명사|上司[じょうし]|상사|부서 상사', '명사|部下[ぶか]|부하 직원|上司 반대말', '명사|客[きゃく]|손님|정중: お客様',
+          '명사|意見[いけん]|의견|誰の意見', '명사|質問[しつもん]|질문|何か質問', '명사|相談[そうだん]|상담/의논|相談する', '명사|秘密[ひみつ]|비밀|誰にも言わない',
+          '의문사|誰[だれ]|누구|정중: どなた', '의문사|何[なに]|무엇|何か(무언가)', '의문사|いつ|언제|いつでも(언제든지)', '의문사|どうして|왜/어째서|なぜ(격식)',
+          '대명사|こちら|이쪽/이분|ここ·これ 정중', '대명사|そちら|그쪽/그분|そこ·それ 정중', '대명사|あちら|저쪽/저분|あそこ·あれ 정중', '대명사|どちら|어느 쪽/어느 분|どこ·どれ 정중', '부사|全部[ぜんぶ]|전부/모두|全部で'
+        ],
+        [
+          ['1. 의문사 + か (불특정: 누군가·무언가·어딘가)', '[誰/何/どこ/いつ] + か', '확실히 모르지만 막연한 대상을 가리킵니다. 誰か(누군가), 何か(무언가), どこか(어딘가), いつか(언젠가).', '뒤에 조사 は/が/を는 보통 생략합니다! (何かを食べます → 何か食べます)', [
+            ['정중체', '何[なに]か質問[しつもん]がありますか。', '무언가 질문이 있으신가요?'],
+            ['보통체', '誰[だれ]か部屋[へや]にいるみたいだよ。', '누군가 방에 있는 것 같아.']
+          ]],
+          ['2. 의문사 + も+부정 (전면 부정) vs 의문사 + でも (전면 긍정)', '[의문사 + も + 부정] (아무도/아무것도 ~않다)  |  [의문사 + でも + 긍정] (누구든지/무엇이든지)', '誰もいません(아무도 없어요) vs 誰でもできます(누구든지 할 수 있어요). 조사 に·へ가 붙으면 **誰にも / どこへも**처럼 も 앞에 옵니다!', '「아무에게도 말하지 마」는 誰にも言わないで(⭕), 誰もに(❌) 주의!', [
+            ['정중체', 'この秘密[ひみつ]は誰[だれ]にも言[い]いません。', '이 비밀은 아무에게도 말하지 않겠습니다.'],
+            ['보통체', '何[なん]でも相談[そうだん]してね。いつでもいいよ。', '무엇이든지 상담해. 언제든지 괜찮아.']
+          ]]
+        ],
+        [
+          ['こちらは会社[かいしゃ]の先輩[せんぱい]の田中[たなか]さんです。', '이분은 회사 선배인 다나카 씨입니다.', 'こちら(사람 소개)'],
+          ['上司[じょうし]にも同僚[どうりょう]にも相談[そうだん]しましたが、誰[だれ]もわかりませんでした。', '상사에게도 동료에게도 의논했지만 아무도 몰랐습니다.', '誰も~ない'],
+          ['週末[しゅうまつ]はどこへも行[い]きませんでした。家[いえ]にいました。', '주말에는 어디에도 가지 않았습니다. 집에 있었습니다.', 'どこへも~ない'],
+          ['何[なに]かお飲[の]み物[もの]はいかがですか。— 何[なん]でもいいです。', '무언가 마실 것은 어떠세요? — 아무거나 괜찮습니다.', '何か / 何でも']
+        ],
+        ['신입사원 환영 인사', 'はじめまして。今日[きょう]からこちらで働[はたら]くことになりました。わからないことが多[おお]いですが、何[なに]かあったら先輩[せんぱい]や上司[じょうし]にすぐ質問[しつもん]します。仕事[しごと]のことなら何[なん]でも頑張[がんば]りますので、どうぞよろしくお願[ねが]いします。', '처음 뵙겠습니다. 오늘부터 이곳에서 일하게 되었습니다. 모르는 것이 많지만, 무언가 있으면 선배나 상사분께 바로 질문하겠습니다. 일에 관한 것이라면 무엇이든 열심히 하겠으니 잘 부탁드립니다.'],
+        [
+          ['한자 읽기', '「両親」의 올바른 읽기는?', 'りょうしん|かぞく|どうりょう|じょうし', 0, '両親(りょうしん)은 부모님입니다.'],
+          ['한자 읽기', '「同僚」의 올바른 읽기는?', 'せんぱい|こうはい|どうりょう|ぶか', 2, '同僚(どうりょう)는 직장 동료입니다.'],
+          ['한자 읽기', '「秘密」의 올바른 읽기는?', 'そうだん|しつもん|いけん|ひみつ', 3, '秘密(ひみつ)는 비밀입니다.'],
+          ['문맥 어휘', '困ったことがあったら、いつでも( )してください。', '相談|秘密|両親|部下', 0, '어려운 일이 있으면 언제든 상담(相談)하세요.'],
+          ['문형 빈칸', '部屋に( )いません。(아무도 없습니다)', '誰か|誰も|誰でも|誰が', 1, '전면 부정은 [의문사 + も + 부정]입니다.'],
+          ['문형 빈칸', 'お腹がすきました。( )食べたいです。(무엇이든)', '何か|何も|何でも|何が', 2, '전면 긍정(무엇이든)은 何でも입니다.'],
+          ['문형 구별', '「아무에게도 말하지 않았습니다」의 올바른 조사 순서는?', '誰もに言いませんでした|誰にも言いませんでした|誰かにも言いませんでした|誰でも言いませんでした', 1, '조사 に는 も 앞에 와서 誰にも가 됩니다.'],
+          ['문형 빈칸', '「어디에도 가지 않았다」: どこ( )行きませんでした。', 'へも|にも|かも|でも', 0, '방향 조사 へ + も + 부정(どこへも)입니다.'],
+          ['한자 읽기', '「弟」와 「妹」의 올바른 읽기는?', 'おとうと / いもうと|あに / あね|せんぱい / こうはい|じょうし / ぶか', 0, '남동생 おとうと, 여동생 いもうと입니다.'],
+          ['유사 구별', '손님을 안내할 때 「이쪽입니다」의 가장 정중한 표현은?', 'ここです|こちらです|これです|そこです', 1, '장소·사람 정중 지시어는 こちら입니다.']
+        ]
+      ),
+
+      P(3, 1, '필수 조수사와 수량·빈도 표현', '枚·本·個·人·階 / ~に~回(빈도)',
+        [
+          '조수사|〜枚[まい]|~장(종이·접시·옷)|一枚·二枚', '조수사|〜本[ほん]|~자루/병/편(긴 것)|1本(いっぽん)·3本(さんぼん)', '조수사|〜個[こ]|~개(작은 물건)|1個(いっこ)·6個(ろっこ)', '조수사|〜人[にん]|~명(사람)|1人(ひとり)·2人(ふたり)',
+          '조수사|〜階[かい]|~층(건물)|3階(さんがい) 탁음 주의', '조수사|〜回[かい]|~번/회(횟수)|1回(いっかい)', '조수사|〜杯[はい]|~잔/그릇(음료·국)|1杯(いっぱい)·3杯(さんばい)', '조수사|〜冊[さつ]|~권(책·공책)|1冊(いっさつ)',
+          '조수사|〜台[だい]|~대(차·기계·PC)|1台(いちだい)', '조수사|〜分[ふん]|~분(시간)|1分(いっぷん)·3分(さんぷん)', '조수사|〜週間[しゅうかん]|~주간|一週間(いっしゅうかん)', '조수사|〜か月[げつ]|~개월|一か月(いっかげつ)',
+          '명사|本[ほん]|책|一冊の本', '명사|雑誌[ざっし]|잡지|二冊買う', '명사|傘[かさ]|우산|긴 물건 → 本으로 셈', '명사|シャツ|셔츠|얇은 것 → 枚로 셈',
+          '명사|皿[さら]|접시|一枚·二枚', '명사|パソコン|컴퓨터(PC)|기계 → 台로 셈', '명사|自転車[じてんしゃ]|자전거|기계 → 台로 셈', '명사|りんご|사과|작은 과일 → 個로 셈',
+          '명사|運動[うんどう]|운동|週に3回運動する', '명사|薬[くすり]|약|1日に3回飲む', '부사|約[やく]|약/대략|約30分', '부사|だいたい|대체로/대략|だいたい2時間', '명사|合計[ごうけい]|합계|合計5枚'
+        ],
+        [
+          ['1. 사물 모양별 조수사와 음편 규칙 (촉음·탁음)', '얇은 것: 枚(まい) / 긴 것: 本(ほん) / 기계: 台(だい) / 책: 冊(さつ) / 작은 것: 個(こ)', 'JLPT에서 가장 자주 틀리는 부분이 숫자 1·3·6·8 결합 음편입니다! 특히 **本(ほん): いっぽん(1), さんぼん(3), ろっぽん(6)**과 **人(にん): ひとり(1), ふたり(2), さんにん(3)**은 필수 암기입니다.', '「3층」은 さんかい가 아니라 **さんがい**, 「1잔」은 いちはい가 아니라 **いっぱい**입니다.', [
+            ['정중체', 'シャツを2枚[まい]と、傘[かさ]を1本[ぽん]買[か]いました。', '셔츠 2장과 우산 1개를 샀습니다.'],
+            ['보통체', '昨日[きのう]、雑誌[ざっし]を3冊[さつ]読[よ]んだよ。', '어제 잡지를 3권 읽었어.']
+          ]],
+          ['2. 빈도 표현 (~에 ~번)', '[기간 명사] + に + [횟수] + [동사]', '「일주일에 3번」, 「하루에 2번」처럼 일정 기간 안의 횟수를 말할 때 조사 **に**를 씁니다.', '조사 で(×)가 아니라 반드시 **に(⭕)**를 씁니다! (1週間に3回)', [
+            ['정중체', 'この薬[くすり]は1日[にち]に3回[かい]、食[た]べてから飲[の]んでください。', '이 약은 하루에 3번, 식후에 드세요.'],
+            ['보통체', '1週間[しゅうかん]に2回[かい]くらい運動[うんどう]してるよ。', '일주일에 2번 정도 운동하고 있어.']
+          ]]
+        ],
+        [
+          ['パソコンを1台[だい]と、本[ほん]を3冊[さつ]持[も]っています。', '컴퓨터 1대와 책 3권을 가지고 있습니다.', '台·冊'],
+          ['受付[うけつけ]は3階[がい]です。エレベーターで約[やく]1分[ぷん]かかります。', '접수처는 3층입니다. 엘리베이터로 약 1분 걸립니다.', '3階(さんがい)·1分(いっぷん)'],
+          ['友達[ともだち]と2人[ふたり]でコーヒーを2杯[はい]飲[の]みました。', '친구와 둘이서 커피를 2잔 마셨습니다.', '2人(ふたり)·2杯'],
+          ['毎月[まいつき]1回[かい]、両親[りょうしん]に電話[でんわ]します。', '매달 1번 부모님께 전화합니다.', '빈도 표현']
+        ],
+        ['건강한 생활 습관 메모', '最近[さいきん]、健康[けんこう]のために毎日[まいにち]の生活[せいかつ]を見直[みなお]しています。1週間[しゅうかん]に3回[かい]、公園[こうえん]の周[まわ]りを自転車[じてんしゃ]で走[はし]ります。水[みず]も1日[にち]に8杯[はい]くらい飲[の]んでいます。1か月[げつ]続[つづ]けたら、体[からだ]がとても軽[かる]くなりました。', '최근 건강을 위해 매일의 생활을 돌아보고 있습니다. 일주일에 3번 공원 주위를 자전거로 달립니다. 물도 하루에 8잔 정도 마시고 있습니다. 한 달 동안 계속했더니 몸이 아주 가벼워졌습니다.'],
+        [
+          ['한자 읽기', '「3本(긴 물건 3개)」의 올바른 읽기는?', 'さんほん|さんぼん|さんぽん|みほん', 1, '3 뒤의 本은 탁음이 되어 さんぼん입니다.'],
+          ['한자 읽기', '「1杯(한 잔)」의 올바른 읽기는?', 'いちはい|いっばい|いっぱい|ひとはい', 2, '1 뒤의 杯는 촉음+반탁음으로 いっぱい입니다.'],
+          ['한자 읽기', '「3階(3층)」의 올바른 읽기는?', 'さんかい|さんがい|さんっかい|みかい', 1, '3階는 탁음이 되어 さんがい입니다.'],
+          ['한자 읽기', '「2人(두 명)」의 올바른 읽기는?', 'ににん|ふたり|ひとり|ふたつ', 1, '1人(ひとり), 2人(ふたり)는 특수 읽기입니다.'],
+          ['문맥 어휘', 'シャツ(셔츠)를 세는 조수사는?', '〜枚|〜本|〜台|〜冊', 0, '얇고 납작한 옷·종이는 枚(まい)로 셉니다.'],
+          ['문맥 어휘', 'パソコン(컴퓨터)や自転車(자전거)를 세는 조수사는?', '〜枚|〜冊|〜台|〜杯', 2, '기계·탈것은 台(だい)로 셉니다.'],
+          ['문형 빈칸', '1週間( )3回運動します。(일주일에 3번)', 'で|に|を|へ', 1, '빈도 기준 기간 뒤에는 조사 に를 씁니다.'],
+          ['한자 읽기', '「雑誌」의 올바른 읽기와 뜻은?', 'ざっし(잡지)|じてんしゃ(자전거)|くすり(약)|うんどう(운동)', 0, '雑誌(ざっし)는 잡지입니다.'],
+          ['한자 읽기', '「1か月(한 달)」의 올바른 읽기는?', 'いちかげつ|いっかげつ|ひとかげつ|いっげつ', 1, '1か月는 いっかげつ라고 읽습니다.'],
+          ['문맥 어휘', '「대략 / 약」을 뜻하는 부사는?', '約|合計|全部|毎週', 0, '約(やく) + 숫자로 "약 ~"을 나타냅니다.']
+        ]
+      ),
+
+      P(4, 1, '위치·방향과 이동 조사 심화', 'を(통과·이탈) / に vs で 정밀 비교',
+        [
+          '명사|前[まえ]|앞|駅の前', '명사|後[うし]ろ|뒤|建物の後ろ', '명사|隣[となり]|옆(같은 종류)|隣の部屋', '명사|横[よこ]|옆(측면)|駅の横',
+          '명사|間[あいだ]|사이|AとBの間', '명사|上[うえ]|위|机の上', '명사|下[した]|아래/밑|椅子の下', '명사|外[そと]|밖|中의 반대',
+          '명사|橋[はし]|다리(교량)|橋を渡る', '명사|角[かど]|모퉁이|角を曲がる', '명사|交差点[こうさてん]|교차로|큰 사거리', '명사|横断歩道[おうだんほどう]|횡단보도|길 건너기',
+          '명사|建物[たてもの]|건물|白い建物', '명사|銀行[ぎんこう]|은행|銀行の前', '명사|郵便局[ゆうびんきょく]|우체국|郵便局の隣', '명사|病院[びょういん]|병원|病院へ行く',
+          '명사|図書館[としょかん]|도서관|図書館で勉強', '명사|駐車場[ちゅうしゃじょう]|주차장|차 주차', '명사|机[つくえ]|책상|机の上', '명사|椅子[いす]|의자|椅子に座る',
+          '1그룹 동사|通[とお]る|지나가다/통과하다|公園を通る', '1그룹 동사|渡[わた]る|건너다|橋を渡る', '1그룹 동사|曲[ま]がる|돌다/꺾다|右に曲がる', '2그룹 동사|出[で]る|나가다/떠나다|家を出る', '1그룹 동사|止[と]まる|멈추다/정차하다|バスが止まる'
+        ],
+        [
+          ['1. 통과·이탈의 조사 を (목적어가 아닌 장소!)', '[장소 명사] + を + [通る / 渡る / 歩く / 出る / 降りる]', '조사 を는 "~을/를" 외에, **어느 공간을 통과하거나(公園を歩く·橋を渡る) 그 장소에서 벗어날 때(家を出る·電車を降りる)** 반드시 쓰입니다.', '「공원을 산책하다」를 公園で歩く(△)보다 公園を歩く(⭕)로 쓰는 것이 일본어 자연스러운 표현입니다!', [
+            ['정중체', '毎朝[まいあさ]7時[じ]に家[いえ]を出[で]て、公園[こうえん]を通[とお]ります。', '매일 아침 7시에 집을 나와 공원을 지나갑니다.'],
+            ['보통체', 'あの橋[はし]を渡[わた]ると、すぐ図書館[としょかん]だよ。', '저 다리를 건너면 바로 도서관이야.']
+          ]],
+          ['2. 장소 조사 に vs で 완벽 구별', 'に: 존재(ある·いる)·도착·정착(住む·座る·止まる)  |  で: 동작·사건 발생(勉強する·働く·食べる)', '같은 장소라도 뒤에 오는 동사가 **정지·도착(に)**이냐 **활동·동작(で)**이냐에 따라 조사가 달라집니다.', '「주차장에 차가 멈춘다」 = 駐車場に止まる(정착 に) vs 「도서관에서 공부한다」 = 図書館で勉強する(동작 で)', [
+            ['정중체', '銀行[ぎんこう]と郵便局[ゆうびんきょく]の間[あいだ]に病院[びょういん]があります。', '은행과 우체국 사이에 병원이 있습니다.'],
+            ['보통체', '昨日[きのう]、図書館[としょかん]で3時間[じかん]勉強[べんきょう]した。', '어제 도서관에서 3시간 공부했어.']
+          ]]
+        ],
+        [
+          ['横断歩道[おうだんほどう]を渡[わた]って、次[つぎ]の交差点[こうさてん]を左[ひだり]に曲[ま]がってください。', '횡단보도를 건너서 다음 교차로에서 좌회전해 주세요.', '渡る·曲がる'],
+          ['机[つくえ]の上[うえ]に本[ほん]が2冊[さつ]あります。椅子[いす]の下[した]に傘[かさ]があります。', '책상 위에 책이 2권 있습니다. 의자 아래에 우산이 있습니다.', '위치 명사 + に'],
+          ['白い建物[たてもの]の隣[となり]に広[ひろ]い駐車場[ちゅうしゃじょう]があります。', '하얀 건물 옆에 넓은 주차장이 있습니다.', '隣(となり)'],
+          ['バスは郵便局[ゆうびんきょく]の前[まえ]に止[と]まります。', '버스는 우체국 앞에 정차합니다.', '정착 조사 に']
+        ],
+        ['우리 동네 지도 안내', '私[わたし]の家[いえ]は駅[えき]から歩[ある]いて10分[ぷん]です。駅[えき]を出[で]て、大[おお]きい交差点[こうさてん]を渡[わた]ります。銀行[ぎんこう]と郵便局[ゆうびんきょく]の間[あいだ]の道[みち]をまっすぐ通[とお]ると、左[ひだり]に図書館[としょかん]が見[み]えます。私[わたし]の家[いえ]はその図書館[としょかん]のすぐ隣[となり]です。', '우리 집은 역에서 걸어서 10분입니다. 역을 나와 큰 교차로를 건넙니다. 은행과 우체국 사이의 길을 똑바로 지나가면 왼쪽에 도서관이 보입니다. 우리 집은 그 도서관 바로 옆입니다.'],
+        [
+          ['한자 읽기', '「郵便局」의 올바른 읽기는?', 'ゆうびんきょく|ぎんこう|としょかん|びょういん', 0, '郵便局(ゆうびんきょく)는 우체국입니다.'],
+          ['한자 읽기', '「交差点」의 올바른 읽기는?', 'おうだんほどう|こうさてん|ちゅうしゃじょう|たてもの', 1, '交差点(こうさてん)은 교차로입니다.'],
+          ['한자 읽기', '「隣」의 올바른 읽기와 뜻은?', 'となり(옆)|うしろ(뒤)|あいだ(사이)|よこ(측면)', 0, '隣는 となり(옆)입니다.'],
+          ['문형 빈칸', '毎朝8時に家( )出ます。(이탈)', 'に|で|を|へ', 2, '장소에서 벗어날 때(出る)는 조사 を를 씁니다.'],
+          ['문형 빈칸', 'あの長い橋( )渡ります。(통과)', 'を|に|で|が', 0, '다리를 건너다(通過)는 橋を渡る입니다.'],
+          ['문형 구별', '椅子( )座ってください。(착석·정착)', 'で|を|に|へ', 2, '앉다(座る)는 정착 지점이므로 に를 씁니다.'],
+          ['문형 구별', '図書館( )日本語を勉強します。(동작 장소)', 'に|で|を|へ', 1, '공부하는 동작 장소는 で입니다.'],
+          ['한자 읽기', '「建物」의 올바른 읽기는?', 'たてもの|つくえ|いす|はし', 0, '建物(たてもの)는 건물입니다.'],
+          ['문맥 어휘', '銀行と病院の( )に公園があります。', '間|外|上|下', 0, 'AとBの間(A와 B 사이)입니다.'],
+          ['한자 읽기', '「通る(지나가다)」의 올바른 읽기는?', 'とおる|わたる|まがる|とまる', 0, '通る는 とおる입니다.']
+        ]
+      ),
+
+      P(5, 1, '접속사와 문장 연결 기초', 'それから·そして / しかし·でも / だから',
+        [
+          '접속사|そして|그리고(나열/결과)|문어·회화 모두 사용', '접속사|それから|그리고 나서(순서/추가)|시간 순서 연결', '접속사|それに|게다가(추가 강조)|장점·단점 덧붙이기', '접속사|でも|하지만/그러나(회화)|앞 문장 반전',
+          '접속사|しかし|그러나(격식/문어)|N3 독해 핵심 접속사', '접속사|けれど|그렇지만|でも와 유사', '접속사|だから|그래서(원인→결과)|회화체 인과', '접속사|ですから|그러므로(정중)|だから의 정중체',
+          '접속사|それで|그래서(자연 결과)|뒤에 명령·의지 불가', '접속사|それでは|그러면(화제 전환)|회화: じゃあ', '접속사|たとえば|예를 들면|구체적 예시 제시', '접속사|つまり|즉/요컨대|앞 내용 요약 정리',
+          '명사|理由[りゆう]|이유|이유 설명', '명사|結果[けっか]|결과|試験の結果', '명사|原因[げんいん]|원인|事故の原因', '명사|問題[もんだい]|문제|難しい問題',
+          '명사|方法[ほうほう]|방법|勉強の方法', '명사|計画[けいかく]|계획|旅行の計画', '명사|努力[どりょく]|노력|毎日努力する', '명사|成功[せいこう]|성공|반대: 失敗(しっぱい)',
+          '명사|失敗[しっぱい]|실패|失敗する', 'な형용사|大切[たいせつ]|소중하다/중요하다|大切な人', 'な형용사|必要[ひつよう]|필요하다|準備が必要だ', 'い형용사|正[ただ]しい|올바르다/맞다|正しい答え', '1그룹 동사|続[つづ]く|계속되다|雨が続く'
+        ],
+        [
+          ['1. 순접·추가 접속사 (そして vs それから vs それに)', '그리고: そして  |  그다음에: それから  |  게다가: それに', 'N3 독해에서 문장 사이의 논리를 묻는 빈칸 문제의 핵심입니다. 「それにな(게다가)」는 앞과 같은 방향(좋음+좋음, 나쁨+나쁨)의 정보를 덧붙입니다.', '「맛있다. 게다가 싸다」 = おいしい。それに安い(⭕). 반대 내용에는 でも/しかし를 씁니다.', [
+            ['정중체', 'この辞書[じしょ]は軽[かる]いです。それに、とてもわかりやすいです。', '이 사전은 가볍습니다. 게다가 아주 알기 쉽습니다.'],
+            ['보통체', '朝[あさ]ごはんを食[た]べた。それから学校[がっこう]へ行[い]った。', '아침을 먹었다. 그리고 나서 학교에 갔다.']
+          ]],
+          ['2. 인과·전환 접속사 (だから vs しかし vs たとえば · つまり)', '원인→결과: だから/ですから  |  역접: でも/しかし  |  예시: たとえば  |  요약: つまり', '글을 읽을 때 **しかし(그러나)** 뒤에는 필자의 진짜 주장이 오고, **つまり(즉)** 뒤에는 글 전체의 요약이 옵니다.', '「それで(그래서)」 뒤에는 명령·부탁(~てください)이 올 수 없지만, 「だから/ですから」 뒤에는 올 수 있습니다!', [
+            ['정중체', '日本語[にほんご]の勉強[べんきょう]は毎日[まいにち]の努力[どりょく]が必要[ひつよう]です。ですから、少[すこ]しずつ続[つづ]けましょう。', '일본어 공부는 매일의 노력이 필요합니다. 그러므로 조금씩 계속합시다.'],
+            ['보통체', '何回[なんかい]も失敗[しっぱい]した。しかし、最後[さいご]に成功[せいこう]した。', '몇 번이나 실패했다. 그러나 마지막에 성공했다.']
+          ]]
+        ],
+        [
+          ['計画[けいかく]は大切[たいせつ]です。しかし、実行[じっこう]するほうがもっと大切[たいせつ]です。', '계획은 중요합니다. 그러나 실행하는 편이 더 중요합니다.', '역접 しかし'],
+          ['毎日[まいにち]の習慣[しゅうかん]、たとえば朝[あさ]10分[ぷん]の単語[たんご]勉強[べんきょう]が効果的[こうかてき]です。', '매일의 습관, 예를 들면 아침 10분 단어 공부가 효과적입니다.', '예시 たとえば'],
+          ['雨[あめ]が続[つづ]きました。それで、試合[しあい]は中止[ちゅうし]になりました。', '비가 계속되었습니다. 그래서 시합은 중지되었습니다.', '자연 결과 それで'],
+          ['原因[げんいん]を調[しら]べて、正[ただ]しい方法[ほうほう]を見[み]つけましょう。つまり、準備[じゅんび]が必要[ひつよう]です。', '원인을 조사해서 올바른 방법을 찾읍시다. 즉, 준비가 필요합니다.', '요약 つまり']
+        ],
+        ['일본어 공부 방법 칼럼', '外国語[がいこくご]の勉強[べんきょう]には毎日[まいにち]の努力[どりょく]が必要[ひつよう]です。しかし、一度[いちど]にたくさん覚[おぼ]えようとすると、すぐ疲[つか]れてしまいます。ですから、正[ただ]しい方法[ほうほう]で続[つづ]けることが大切[たいせつ]です。たとえば、1日[にち]に15分[ふん]だけ声[こえ]を出[だ]して読[よ]みます。つまり、少[すこ]しずつ毎日[まいにち]続[つづ]けることが成功[せいこう]の秘訣[ひけつ]です。', '외국어 공부에는 매일의 노력이 필요합니다. 그러나 한 번에 많이 외우려 하면 금방 지쳐 버립니다. 그러므로 올바른 방법으로 계속하는 것이 중요합니다. 예를 들면 하루에 15분만 소리 내어 읽습니다. 즉, 조금씩 매일 계속하는 것이 성공의 비결입니다.'],
+        [
+          ['한자 읽기', '「努力」의 올바른 읽기는?', 'どりょく|けいかく|せいこう|しっぱい', 0, '努力(どりょく)는 노력입니다.'],
+          ['한자 읽기', '「原因」과 「結果」의 올바른 읽기는?', 'げんいん / けっか|りゆう / もんだい|ほうほう / けいかく|たいせつ / ひつよう', 0, '原因(げんいん), 結果(けっか)입니다.'],
+          ['한자 읽기', '「正しい」의 올바른 읽기와 뜻은?', 'ただしい(올바르다)|あたらしい(새롭다)|むずかしい(어렵다)|たのしい(즐겁다)', 0, '正しい는 ただしい입니다.'],
+          ['문맥 어휘', '「成功(성공)」의 반대말은?', '失敗|努力|計画|方法', 0, '失敗(しっぱい)가 실패입니다.'],
+          ['문형 빈칸', 'この店は安いです。( )、とてもおいしいです。(게다가)', 'しかし|それに|だから|つまり', 1, '같은 방향의 장점을 덧붙일 때는 それに입니다.'],
+          ['문형 빈칸', 'たくさん勉強しました。( )、試験は難しかったです。(그러나)', 'そして|しかし|それから|たとえば', 1, '앞 문장과 반대되는 역접은 しかし입니다.'],
+          ['문형 빈칸', '日本の食べ物はいろいろあります。( )、寿司やラーメンです。(예를 들면)', 'つまり|たとえば|しかし|それに', 1, '구체적 예시를 들 때는 たとえば입니다.'],
+          ['문형 빈칸', '「즉 / 요컨대」처럼 앞 내용을 요약하는 접속사는?', 'つまり|それから|でも|それで', 0, 'つまり가 요약·정리 접속사입니다.'],
+          ['유사 구별', '뒤에 부탁·권유(~ましょう / ~てください)가 올 수 있는 인과 접속사는?', 'ですから|それで|しかし|それに', 0, 'ですから/だから 뒤에는 의지·부탁·권유가 올 수 있습니다.'],
+          ['문맥 어휘', 'テストの前にしっかり準備することが( )です。', '大切|失敗|原因|結果', 0, '大切(たいせつ, 중요하다)가 문맥에 맞습니다.']
+        ]
+      )
+    ]);
+
+    // ▼ 다음 턴에 받을 6~10과, 11~15과... 데이터 블록은 바로 이 아래에 붙여넣으세요!
+        registerPlusLessons([
+      P(6, 1, '형용사 부사화와 변화 표현', 'い→く / な→に + なる·する',
+        [
+          'い형용사|明[あか]るい|밝다|部屋が明るくなる', 'い형용사|暗[くら]い|어둡다|明るい 반대', 'い형용사|暖[あたた]かい|따뜻하다(날씨)|春は暖かい', 'い형용사|涼[すず]しい|선선하다|秋は涼しい',
+          'い형용사|軽[かる]い|가볍다|荷物が軽い', 'い형용사|重[おも]い|무겁다|軽い 반대', 'い형용사|太[ふと]い|굵다/뚱뚱하다|細い 반대', 'い형용사|細[ほそ]い|가늘다/좁다|細い道',
+          'い형용사|強[つよ]い|강하다|風が強い', 'い형용사|弱[よわ]い|약하다|強い 반대', 'い형용사|長[なが]い|길다|時間が長い', 'い형용사|短[みじか]い|짧다|長い 반대',
+          'い형용사|忙[いそが]しい|바쁘다|仕事が忙しい', 'い형용사|眠[ねむ]い|졸리다|とても眠い', 'い형용사|危[あぶ]ない|위험하다|安全 반대', 'な형용사|元気[げんき]|건강하다/활기차다|元気になる',
+          'な형용사|上手[じょうず]|잘하다/능숙하다|日本語が上手', 'な형용사|下手[へた]|서투르다|上手 반대', 'な형용사|安全[あんぜん]|안전하다|安全な道', 'な형용사|自由[じゆう]|자유롭다|自由な時間',
+          '명사|気温[きおん]|기온|気温が下がる', '명사|音[おと]|소리|音を大きくする', '명사|声[こえ]|목소리|大きな声', '1그룹 동사|なる|되다(자연 변화)|~くなる/~になる', '3그룹 동사|する|만들다/하다(의지 변화)|~くする/~にする'
+        ],
+        [
+          ['1. 자연 변화 (~くなる / ~になる)', 'い형용사: い→く + なる  |  な형용사·명사: + に + なる', '저절로 상태가 바뀔 때 씁니다. (예: 暖かくなる 따뜻해지다, 上手になる 능숙해지다, 医者になる 의사가 되다)', '「좋아지다(いい)」는 예외적으로 **よくなる**입니다!', [
+            ['정중체', '毎日[まいにち]練習[れんしゅう]して、日本語[にほんご]が上手[じょうず]になりました。', '매일 연습해서 일본어가 능숙해졌습니다.'],
+            ['보통체', '3月[がつ]になって、だんだん暖[あたた]かくなったね。', '3월이 되면서 점점 따뜻해졌네.']
+          ]],
+          ['2. 의지적 변화 (~くする / ~にする)', 'い형용사: い→く + する  |  な형용사·명사: + に + する', '누군가 의도를 가지고 상태를 바꿀 때 씁니다. (예: 部屋を綺麗にする 방을 깨끗하게 하다, 音を小さくする 소리를 줄이다)', 'なる(자연 변화)는 조사 が, する(의지 변화)는 목적격 조사 を와 짝꿍입니다!', [
+            ['정중체', 'テレビの音[おと]を少[すこ]し小[ちい]さくしてください。', 'TV 소리를 조금 작게 해 주세요.'],
+            ['보통체', '部屋[へや]をいつも綺麗[きれい]にしてるよ。', '방을 항상 깨끗하게 해 두고 있어.']
+          ]]
+        ],
+        [
+          ['夕方[ゆうがた]になると、急[きゅう]に暗[くら]くて涼[すず]しくなります。', '저녁 무렵이 되면 갑자기 어둡고 선선해집니다.', 'い→く+なる'],
+          ['風[かぜ]が強[つよ]くなりましたから、窓[まど]を閉[し]めましょう。', '바람이 강해졌으니 창문을 닫읍시다.', '強くなる'],
+          ['病気[びょうき]が治[なお]って、すっかり元気[げんき]になりました。', '병이 나아서 완전히 건강해졌습니다.', 'な→に+なる'],
+          ['説明[せつめい]を短[みじか]くして、わかりやすくしました。', '설명을 짧게 해서 알기 쉽게 만들었습니다.', 'い→く+する']
+        ],
+        ['계절과 생활의 변화', '4月[がつ]になって、気温[きおん]がだんだん暖[あたた]かくなりました。冬[ふゆ]のコートがいらなくなって、毎日[まいにち]の荷物[にもつ]も軽[かる]くなりました。新[あたら]しい仕事[しごと]で少[すこ]し忙[いそが]しいですが、部屋[へや]を明[あか]るくして元気[げんき]に過[す]ごしています。', '4월이 되어 기온이 점점 따뜻해졌습니다. 겨울 코트가 필요 없어져 매일의 짐도 가벼워졌습니다. 새 일로 조금 바쁘지만 방을 밝게 꾸미고 활기차게 지내고 있습니다.'],
+        [
+          ['한자 읽기', '「涼しい」의 올바른 읽기와 뜻은?', 'すずしい(선선하다)|あたたかい(따뜻하다)|あかるい(밝다)|いそがしい(바쁘다)', 0, '涼しい(すずしい)는 선선하다입니다.'],
+          ['한자 읽기', '「重い」와 「軽い」의 뜻은?', '무겁다 / 가볍다|길다 / 짧다|강하다 / 약하다|밝다 / 어둡다', 0, '重い(おもい), 軽い(かるい)입니다.'],
+          ['한자 읽기', '「忙しい」의 올바른 읽기는?', 'ねむい|いそがしい|あぶない|みじかい', 1, '忙しい(いそがしい)는 바쁘다입니다.'],
+          ['문형 접속', '「능숙해지다(上手)」의 올바른 변화형은?', '上手くなる|上手になる|上手だなる|上手になるする', 1, 'な형용사는 に+なる → 上手になる입니다.'],
+          ['문형 접속', '「방을 밝게 하다(明るい)」의 올바른 표현은?', '部屋を明るくする|部屋を明るにする|部屋が明るくする|部屋を明るいする', 0, 'い형용사 い→く+する입니다.'],
+          ['문형 구별', '예외 형용사 「いい(좋다)」가 「좋아지다」로 바뀔 때는?', 'いくなる|よくなる|いいになる|よになる', 1, 'いい → よくなる입니다.'],
+          ['문맥 어휘', '「上手(능숙하다)」의 반대말은?', '下手|元気|安全|自由', 0, '下手(へた)가 서투르다입니다.'],
+          ['한자 읽기', '「声」와 「音」의 올바른 읽기는?', 'こえ / おと|おと / こえ|きおん / かぜ|あさ / よる', 0, '목소리 声(こえ), 소리 音(おと)입니다.'],
+          ['문맥 어휘', 'この道は暗いので夜は( )です。', '危ない|軽い|短い|眠い', 0, '어두워서 밤에는 위험(危ない)합니다.'],
+          ['유사 구별', '소리를 "내가 줄이다(의지)"에 알맞은 동사는? 音を小さく( )。', 'なります|します|あります|います', 1, '의지적 변화는 する(します)입니다.']
+        ]
+      ),
+
+      P(7, 1, '한정·정도 조사 (だけ·しか·ほど)', 'だけ vs しか~ない / くらい·ごろ',
+        [
+          '명사|給料[きゅうりょう]|급여/월급|給料日', '명사|貯金[ちょきん]|저축/저금|貯金する', '명사|財布[さいふ]|지갑|지갑 속 잔돈', '명사|小銭[こぜに]|잔돈/동전|小銭しかない',
+          '명사|時間[じかん]|시간|あと5分だけ', '명사|休み[やすみ]|휴일/휴가|夏休み', '명사|予定[よてい]|일정/예정|今週の予定', '명사|人数[にんずう]|인원수|参加人数',
+          '명사|半分[はんぶん]|절반/반|半分だけ食べる', '명사|一部[いちぶ]|일부|全部 반대', '명사|程度[ていど]|정도|30分程度', '명사|年齢[ねんれい]|연령/나이|年齢を聞く',
+          '부사|ほぼ|거의|ほぼ全員', '부사|およそ|대략/약|およそ1時間', '부사|わずか|겨우/불과|わずか3人', '부사|たった|단/겨우|たった10分',
+          '부사|ちょうど|딱/정확히|ちょうど3時', '부사|ほとんど|대부분/거의|부정과 함께 "거의 ~않다"', '1그룹 동사|残[のこ]る|남다|少し残る', '1그룹 동사|かかる|(시간·돈이) 걸리다|1時間かかる',
+          '조사|だけ|~만(중립 한정)|これだけ', '조사|しか|~밖에(+부정)|これしかない', '조사|くらい|~정도(수량·기간)|1時間くらい', '조사|ごろ|~경/~쯤(시점)|3時ごろ', '조사|ほど|~정도(격식)|10分ほど'
+        ],
+        [
+          ['1. だけ vs しか~ない (한정의 뉘앙스 차이)', 'だけ: 긍정·부정 모두 가능(중립)  |  しか: 반드시 뒤에 부정(~ない) (적음·부족 강조)', '「10분만 쉬어요」는 10分だけ休みます(긍정), 「10분밖에 안 남았어요」는 10分しか残っていません(부정)입니다.', 'しか 뒤에 긍정문을 쓰면 문법 오류! (× 100円しかあります → ⭕ 100円しかありません)', [
+            ['정중체', '小銭[こぜに]が500円[えん]しかありません。', '잔돈이 500엔밖에 없습니다.'],
+            ['보통체', '半分[はんぶん]だけ食[た]べて、あとで残[のこ]りを食[た]べるよ。', '절반만 먹고 나중에 나머지를 먹을게.']
+          ]],
+          ['2. くらい(ぐらい) vs ごろ (시간·수량의 대략)', '기간·수량(길이): [1時間 / 10人] + くらい(ほど)  |  특정 시점(포인트): [3時 / 5月] + ごろ', '「3시쯤(시점)」은 3時ごろ, 「3시간 정도(길이)」는 3時間くらい로 칼같이 나뉩니다! 시험 최빈출 함정입니다.', '× 3時間ごろ / × 3時くらい(시점엔 ごろ가 정석!)', [
+            ['정중체', '家[いえ]から会社[かいしゃ]まで電車[でんしゃ]で40分[ぷん]くらいかかります。', '집에서 회사까지 전철로 40분 정도 걸립니다.'],
+            ['보통체', '明日[あした]の午後[ごご]2時[じ]ごろ駅[えき]で会[あ]おう。', '내일 오후 2시쯤 역에서 만나자.']
+          ]]
+        ],
+        [
+          ['会議[かいぎ]の参加[さんか]人数[にんずう]はおよそ20人[にん]ほどです。', '회의 참가 인원은 대략 20명 정도입니다.', 'およそ~ほど'],
+          ['ほとんど準備[じゅんび]が終[お]わりましたが、一部[いちぶ]だけ残[のこ]っています。', '거의 준비가 끝났지만 일부만 남아 있습니다.', 'ほとんど·だけ'],
+          ['たった5分[ふん]しか寝[ね]ていないので、とても眠[ねむ]いです。', '단 5분밖에 못 자서 아주 졸립니다.', 'たった~しか~ない'],
+          ['ちょうど正午[しょうご]ごろに雨[あめ]が止[や]みました。', '딱 정오쯤에 비가 그쳤습니다.', 'ちょうど·ごろ']
+        ],
+        ['출근길 소요 시간', '私[わたし]は毎朝[まいあさ]7時[じ]ごろ家[いえ]を出[で]ます。会社[かいしゃ]までは地下鉄[ちかてつ]で35分[ふん]くらいかかります。最近[さいきん]は給料[きゅうりょう]の半分[はんぶん]ほどを貯金[ちょきん]しています。財布[さいふ]には小銭[こぜに]しか入[い]れていませんが、カードがあるのでほとんど困[こま]りません。', '저는 매일 아침 7시쯤 집을 나섭니다. 회사까지는 지하철로 35분 정도 걸립니다. 최근에는 월급의 절반 정도를 저축하고 있습니다. 지갑에는 잔돈밖에 안 넣고 다니지만 카드가 있어서 거의 곤란하지 않습니다.'],
+        [
+          ['한자 읽기', '「貯金」의 올바른 읽기는?', 'きゅうりょう|ちょきん|こぜに|にんずう', 1, '貯金(ちょきん)은 저축입니다.'],
+          ['한자 읽기', '「小銭」의 올바른 읽기와 뜻은?', 'こぜに(잔돈)|きゅうりょう(월급)|はんぶん(절반)|ていど(정도)', 0, '小銭는 こぜに(잔돈)입니다.'],
+          ['한자 읽기', '「給料」의 올바른 읽기는?', 'きゅうりょう|ちょきん|ねんれい|いちぶ', 0, '給料(きゅうりょう)는 급여/월급입니다.'],
+          ['문형 구별', '明日、午後3時( )電話します。(특정 시점)', 'くらい|ごろ|ほど|しか', 1, '특정 시각(3시쯤)에는 ごろ를 씁니다.'],
+          ['문형 구별', 'ここから駅まで15分( )かかります。(소요 기간)', 'ごろ|くらい|しか|に', 1, '기간·길이(15분 정도)에는 くらい/ほど를 씁니다.'],
+          ['문형 빈칸', '冷蔵庫に水が少し( )ありません。', 'だけ|しか|ごろ|くらい', 1, '뒤에 ありません(부정)이 오므로 しか입니다.'],
+          ['문형 빈칸', '時間がないので、名前( )書いてください。', 'しか|だけ|ごろ|ほど', 1, '긍정 요청문(~만 적어 주세요)이므로 だけ입니다.'],
+          ['문맥 어휘', '「딱 / 정확히」를 뜻하는 부사는?', 'ちょうど|およそ|ほぼ|わずか', 0, 'ちょうど가 "딱/정확히"입니다.'],
+          ['한자 읽기', '「年齢」의 올바른 읽기는?', 'にんずう|ねんれい|ていど|はんぶん', 1, '年齢(ねんれい)는 연령/나이입니다.'],
+          ['문맥 어휘', '空港まで電車で1時間( )。(걸리다)', '残ります|かかります|止まります|通ります', 1, '시간·돈이 걸리다는 かかる입니다.']
+        ]
+      ),
+
+      P(8, 1, '명사 수식절과 ~の(명사화)', '보통체 + 명사 / ~のが好き·上手',
+        [
+          '명사|趣味[しゅみ]|취미|趣味は読書', '명사|読書[どくしょ]|독서|本を読むこと', '명사|料理[りょうり]|요리|料理を作る', '명사|写真[しゃしん]|사진|写真を撮る',
+          '명사|漫画[まんが]|만화|日本の漫画', '명사|小説[しょうせつ]|소설|面白い小説', '명사|日記[にっき]|일기|日記を書く', '명사|手紙[てがみ]|편지|手紙を出す',
+          '명사|絵[え]|그림|絵を描く', '명사|歌[うた]|노래|歌を歌う', '명사|楽器[がっき]|악기|楽器を弾く', '명사|水泳[すいえい]|수영|수영 취미',
+          '명사|散歩[さんぽ]|산책|公園を散歩する', '명사|記憶[きおく]|기억|記憶に残る', '명사|約束[やくそく]|약속|約束を守る', 'な형용사|得意[とくい]|자신 있다/잘하다|料理が得意',
+          'な형용사|苦手[にがて]|서투르다/약하다|漢字が苦手', '1그룹 동사|描[か]く|(그림을) 그리다|絵を描く', '1그룹 동사|歌[うた]う|노래하다|歌を歌う', '1그룹 동사|弾[ひ]く|(현악기·피아노) 치다|ピアノを弾く',
+          '1그룹 동사|守[まも]る|지키다|約束を守る', '2그룹 동사|覚[おぼ]える|외우다/기억하다|単語を覚える', '2그룹 동사|忘[わす]れる|잊다|約束を忘れる', '3그룹 동사|練習[れんしゅう]する|연습하다|毎日練習する', '3그룹 동사|参加[さんか]する|참가하다|イベントに参加'
+        ],
+        [
+          ['1. 동사·문장의 명사 수식 (보통체 + 명사)', '[동사 보통체(사전형/た형/ない형/ている)] + 명사', '한국어「어제 산 책 / 지금 읽고 있는 소설」처럼 문장이 명사를 꾸밀 때는 정중체(× 買ったです本)를 쓰지 않고 반드시 **보통체**를 붙입니다!', '수식절 안의 주어는 は 대신 **が(또는 の)**로 바뀝니다! (× 私は作った料理 → ⭕ 私が作った料理)', [
+            ['정중체', 'これは昨日[きのう]私[わたし]が買[か]った小説[しょうせつ]です。', '이것은 어제 제가 산 소설입니다.'],
+            ['보통체', 'メガネをかけている人[ひと]が田中[たなか]さんだよ。', '안경을 쓰고 있는 사람이 다나카 씨야.']
+          ]],
+          ['2. 동사의 명사화 (~の / ~こと: ~하는 것)', '[동사 사전형] + のが好き / のが上手 / のを忘れる  |  趣味は + [사전형 + こと]です', '「노래하는 것을 좋아해요」는 歌う**のが**好きです, 「편지 부치는 걸 잊었어요」는 出す**のを**忘れました처럼 동사 뒤에 の를 붙여 명사처럼 씁니다.', '「내 취미는 ~하는 것입니다(술어 자리)」에는 の가 아니라 **こと**를 씁니다! (趣味は絵を描くことです)', [
+            ['정중체', '私[わたし]は絵[え]を描[か]くのが好[す]きですが、歌[うた]うのは苦手[にがて]です。', '저는 그림 그리는 것을 좋아하지만, 노래하는 것은 서툽니다.'],
+            ['보통체', '約束[やくそく]の時間[じかん]をメモするのを忘[わす]れちゃった。', '약속 시간을 메모하는 걸 깜빡했어.']
+          ]]
+        ],
+        [
+          ['私[わたし]の趣味[しゅみ]は週末[しゅうまつ]に公園[こうえん]を散歩[さんぽ]することです。', '제 취미는 주말에 공원을 산책하는 것입니다.', '趣味は~ことです'],
+          ['毎日[まいにち]日本語[にほんご]で日記[にっき]を書[か]くのはとてもいい練習[れんしゅう]になります。', '매일 일본어로 일기를 쓰는 것은 아주 좋은 연습이 됩니다.', '~のは(주어)'],
+          ['友達[ともだち]が送[おく]ってくれた手紙[てがみ]を大切[たいせつ]にしています。', '친구가 보내 준 편지를 소중히 간직하고 있습니다.', '수식절 + 명사'],
+          ['漢字[かんじ]を覚[おぼ]えるのが苦手[にがて]なので、毎日[まいにち]少しずつ勉強[べんきょう]しています。', '한자 외우는 데 약해서 매일 조금씩 공부하고 있습니다.', '~のが苦手']
+        ],
+        ['취미와 특기 소개', '私[わたし]の趣味[しゅみ]は読書[どくしょ]と音楽[おんがく]です。特[とく]に、日本[にほん]の小説[しょうせつ]を読[よ]んだり、ピアノを弾[ひ]いたりするのが好[す]きです。でも、人[ひと]の前[まえ]で歌[うた]うのは少[すこ]し苦手[にがて]です。今年[ことし]は毎日[まいにち]日本語[にほんご]で日記[にっき]を書[か]く約束[やくそく]を自分[じぶん]としました。', '제 취미는 독서와 음악입니다. 특히 일본 소설을 읽거나 피아노를 치는 것을 좋아합니다. 하지만 남 앞에서 노래하는 것은 조금 약합니다. 올해는 매일 일본어로 일기를 쓰기로 자신과 약속했습니다.'],
+        [
+          ['한자 읽기', '「趣味」의 올바른 읽기는?', 'しゅみ|どくしょ|しょうせつ|にっき', 0, '趣味(しゅみ)는 취미입니다.'],
+          ['한자 읽기', '「苦手」의 올바른 읽기와 뜻은?', 'にがて(약하다/서투르다)|とくい(잘하다)|じょうず(능숙하다)|へた(서투르다)', 0, '苦手는 にがて입니다.'],
+          ['한자 읽기', '「約束」의 올바른 읽기는?', 'きおく|やくそく|さんぽ|すいえい', 1, '約束(やくそく)은 약속입니다.'],
+          ['문형 접속', '「내가 만든 요리」의 올바른 수식 표현은?', '私は作った料理|私が作った料理|私を作った料理|私が作りました料理', 1, '수식절 주어는 が(또는 の), 동사는 보통체입니다.'],
+          ['문형 빈칸', '私は料理を作る( )好きです。', 'のが|のを|ことが|のに', 0, '好き 앞의 명사화는 ~のが好き입니다.'],
+          ['문형 구별', '「제 취미는 사진을 찍는 것입니다」: 私の趣味は写真を撮る( )です。', 'の|こと|もの|ため', 1, '~は~です 술어 자리 명사화는 こと를 씁니다.'],
+          ['문형 빈칸', '手紙を出す( )忘れました。(부치는 것을 잊었다)', 'のが|のを|のに|ので', 1, '忘れる의 목적어이므로 のを를 씁니다.'],
+          ['한자 읽기', '「弾く(피아노를 치다)」의 올바른 읽기는?', 'ひく|かく|うたう|まもる', 0, '악기를 연주하다 弾く는 ひく입니다.'],
+          ['문맥 어휘', '「得意(자신 있다)」의 반대말은?', '苦手|記憶|読書|楽器', 0, '得意(とくい)의 반대는 苦手(にがて)입니다.'],
+          ['문맥 어휘', '友達との約束をしっかり( )。(지키다)', '守ります|忘れます|描きます|弾きます', 0, '약속을 지키다는 約束を守る입니다.']
+        ]
+      ),
+
+      P(9, 1, '시간 전후 관계 (前に·あとで·とき)', '사전형+前に / た형+あとで / ~とき',
+        [
+          '명사|出発[しゅっぱつ]|출발|出発の前に', '명사|到着[とうちゃく]|도착|到着のあとで', '명사|入学[にゅうがく]|입학|大学入学', '명사|卒業[そつぎょう]|졸업|卒業のあとで',
+          '명사|就職[しゅうしょく]|취직|会社に就職', '명사|結婚[けっこん]|결혼|結婚する', '명사|引っ越し[ひっこし]|이사|引っ越しする', '명사|準備[じゅんび]|준비|出発の準備',
+          '명사|復習[ふくしゅう]|복습|授業の復習', '명사|予習[よしゅう]|예습|授業の予習', '명사|食事[しょくじ]|식사|食事の前に', '명사|風呂[ふろ]|목욕/욕조|お風呂に入る',
+          '명사|歯[は]|이/치아|歯を磨く', '명사|手[て]|손|手を洗う', '명사|顔[かお]|얼굴|顔を洗う', '명사|鍵[かぎ]|열쇠|鍵をかける',
+          '명사|電気[でんき]|전기/불|電気を消す', '명사|子供[こども]|어린이/아이|子供のとき', '명사|大人[おとな]|어른|大人になる', '1그룹 동사|洗[あら]う|씻다|手を洗う',
+          '1그룹 동사|磨[みが]く|닦다|歯を磨く', '1그룹 동사|消[け]す|(불을) 끄다/지우다|電気を消す', '2그룹 동사|かける|(잠금·안경·전화) 걸다|鍵をかける', '1그룹 동사|鳴[な]る|(소리·알람이) 울리다|電話が鳴る', '2그룹 동사|調べる[しらべる]|조사하다|出発前に調べる'
+        ],
+        [
+          ['1. 前に(~하기 전에) vs あとで(~한 후에)', '전: [동사 사전형 / 명사+の + 前に]  |  후: [동사 た형 / 명사+の + あとで]', 'JLPT 시제 접속 1순위 함정! 문장 전체가 과거라도 **前に 앞은 항상 사전형**, 미래라도 **あとで 앞은 항상 た형**입니다!', '× 食べた前に手を洗った → ⭕ 食べる前に手を洗った / × 食べるあとで歯を磨く → ⭕ 食べたあとで歯を磨く', [
+            ['정중체', '食事[しょくじ]の前[まえ]に手[て]を洗[あら]って、食[た]べたあとで歯[は]を磨[みが]きます。', '식사 전에 손을 씻고, 먹은 후에 이를 닦습니다.'],
+            ['보통체', '寝[ね]る前[まえ]に必[かなら]ず電気[でんき]を消[け]すよ。', '자기 전에 반드시 불을 꺼.']
+          ]],
+          ['2. ~とき (~할 때: 사전형 vs た형 의미 차이!)', '사전형 + とき: 동작 직전/하는 도중  |  た형 + とき: 동작 완료 직후', '「일본에 갈 때 선물을 샀다(한국에서 출국 전)」 = 日本へ**行く**とき買いました vs 「일본에 갔을 때 샀다(일본 도착 후)」 = 日本へ**行った**とき買いました!', '명사는 **명사 + のとき** (子供のとき), な형용사는 **なとき** (暇なとき)로 연결합니다.', [
+            ['정중체', '家[いえ]を出[で]るとき、鍵[かぎ]をかけるのを忘[わす]れないでください。', '집을 나설 때 열쇠 잠그는 것을 잊지 마세요.'],
+            ['보통체', '大学[だいがく]を卒業[そつぎょう]したとき、日本[にほん]へ旅行[りょこう]したんだ。', '대학을 졸업했을 때 일본으로 여행 갔어.']
+          ]]
+        ],
+        [
+          ['授業[じゅぎょう]の前[まえ]に予習[よしゅう]をして、終[お]わったあとで復習[ふくしゅう]します。', '수업 전에 예습을 하고, 끝난 후에 복습합니다.', '前に·あとで'],
+          ['子供[こども]のとき、毎日[まいにち]外[そと]で遊[あそ]んでいました。', '어렸을 때 매일 밖에서 놀았습니다.', '명사+のとき'],
+          ['お風呂[ふろ]に入[はい]ったあとで、冷[つめ]たい水[みず]を飲[の]みました。', '목욕한 후에 차가운 물을 마셨습니다.', 'た형+あとで'],
+          ['出発[しゅっぱつ]の前[まえ]に、パスポートがあるかどうか確[たし]かめましょう。', '출발 전에 여권이 있는지 확인합시다.', '명사+の前に']
+        ],
+        ['하루의 루틴', '朝[あさ]起[お]きたあとで、まず顔[かお]を洗[あら]って歯[は]を磨[みが]きます。家[いえ]を出[で]るとき、電気[でんき]を消[け]して鍵[かぎ]をかけます。会社[かいしゃ]へ行く前[まえ]に、電車[でんしゃ]の中[なか]で15分[ふん]だけ単語[たんご]の予習[よしゅう]をします。夜[よる]寝[ね]る前[まえ]にもう一度[いちど]復習[ふくしゅう]すると、よく覚[おぼ]えられます。', '아침에 일어난 후 먼저 세수를 하고 이를 닦습니다. 집을 나설 때 불을 끄고 열쇠를 잠급니다. 회사에 가기 전에 전철 안에서 15분만 단어 예습을 합니다. 밤에 자기 전에 한 번 더 복습하면 잘 외워집니다.'],
+        [
+          ['한자 읽기', '「卒業」의 올바른 읽기는?', 'にゅうがく|そつぎょう|しゅうしょく|けっこん', 1, '卒業(そつぎょう)는 졸업입니다.'],
+          ['한자 읽기', '「予習」과 「復習」의 뜻은?', '예습 / 복습|출발 / 도착|입학 / 졸업|어린이 / 어른', 0, '予習(よしゅう), 復習(ふくしゅう)입니다.'],
+          ['문형 접속', '「어제 자기 전에 일기를 썼습니다」 올바른 접속은? 昨日、( )前に日記を書きました。', '寝た|寝る|寝て|寝ます', 1, '前に 앞은 전체 시제와 무관하게 항상 사전형(寝る)입니다.'],
+          ['문형 접속', '「내일 밥을 먹은 후에 만납시다」 올바른 접속은? 明日、ご飯を( )あとで会いましょう。', '食べる|食べた|食べて|食べます', 1, 'あとで 앞은 항상 た형(食べた)입니다.'],
+          ['유사 구별', '「일본에 도착한 뒤에(일본에서) 사진을 찍었다」에 알맞은 것은?', '日本へ行くとき|日本へ行ったとき|日本へ行ってとき|日本へ行きますとき', 1, '도착 완료 후이므로 た형 + とき입니다.'],
+          ['문형 접속', '「어렸을 때(아이일 때)」의 올바른 접속은?', '子供とき|子供のとき|子供なとき|子供だとき', 1, '명사 + のとき입니다.'],
+          ['한자 읽기', '「歯を磨く(이를 닦다)」에서 「磨く」의 읽기는?', 'あらう|みがく|けす|なる', 1, '磨く는 みがく입니다.'],
+          ['문맥 어휘', '部屋を出るとき、電気を( )ください。(끄다)', '消して|洗って|磨いて|鳴って', 0, '불을 끄다는 電気を消す입니다.'],
+          ['한자 읽기', '「就職」의 올바른 읽기와 뜻은?', 'しゅうしょく(취직)|ひっこし(이사)|けっこん(결혼)|とうちゃく(도착)', 0, '就職은 しゅうしょく(취직)입니다.'],
+          ['문맥 어휘', '家を出るとき、ドアに鍵を( )。(잠그다)', 'かけます|消します|洗います|鳴ります', 0, '열쇠를 잠그다는 鍵をかける입니다.']
+        ]
+      ),
+
+      P(10, 1, '예정·의지 (~つもり / ~予定)', '사전형/ない형 + つもりだ / 予定だ',
+        [
+          '명사|将来[しょうらい]|장래/미래|将来の夢', '명사|夢[ゆめ]|꿈|夢を叶える', '명사|留学[りゅうがく]|유학|日本へ留学', '명사|転職[てんしょく]|이직|転職を考える',
+          '명사|資格[しかく]|자격/자격증|資格を取る', '명사|合格[ごうかく]|합격|N3合格', '명사|目標[もくひょう]|목표|今年の目標', '명사|計画[けいかく]|계획|旅行の計画',
+          '명사|来年[らいねん]|내년|来年の春', '명사|今度[こんど]|이번/다음번|今度の休み', '명사|連休[れんきゅう]|연휴|ゴールデンウィーク', '명사|引っ越し[ひっこし]|이사|来月引っ越し',
+          '명사|貯金[ちょきん]|저축|留学のため貯金', '명사|アルバイト|아르바이트|バイトをする', '명사|経験[けいけん]|경험|いい経験', '2그룹 동사|考[かんが]える|생각하다/고려하다|将来を考える',
+          '2그룹 동사|続[つづ]ける|계속하다|勉強を続ける', '2그룹 동사|やめる|그만두다|会社をやめる', '1그룹 동사|受[う]ける|(시험을) 치다/받다|試験を受ける', '1그룹 동사|取[と]る|(자격·휴가를) 따다/내다|資格を取る',
+          '1그룹 동사|集[あつ]まる|모이다|友達が集まる', '3그룹 동사|準備[じゅんび]する|준비하다|留学を準備する', '명사|つもり|예정/작정(개인 의지)|行くつもりだ', '명사|予定[よてい]|예정(객관 일정)|行く予定だ', '부사|絶対[ぜったい]に|반드시/절대로|絶対に合格する'
+        ],
+        [
+          ['1. ~つもりだ (개인의 확고한 의지·작정)', '긍정: [동사 사전형 + つもりだ]  |  부정: [동사 ない형 + つもりだ]', '내 마음속으로 "~할 작정이다 / ~하지 않을 작정이다"라고 결심했을 때 씁니다. (예: 내년엔 꼭 합격할 작정이에요 = 来年は必ず合格するつもりです)', '부정 의지는 **~ないつもりだ**(안 할 작정이다)와 **~つもりはない**(할 생각 자체가 없다, 더 강함)로 구분합니다.', [
+            ['정중체', '今年[ことし]の12月[がつ]にJLPT N3を受[う]けるつもりです。', '올해 12월에 JLPT N3 시험을 칠 작정입니다.'],
+            ['보통체', 'もう遅刻[ちこく]しないつもりだよ。', '다시는 지각하지 않을 작정이야.']
+          ]],
+          ['2. ~予定だ (객관적 스케줄·정해진 일정)', '[동사 사전형 / 명사+の] + 予定だ', 'つもり가 개인의 주관적 마음이라면, **予定(よてい)**는 달력에 적힌 공식 일정·스케줄을 말할 때 씁니다.', '회의·출장·비행기 시간 등 객관적 일정에는 つもり(×) 대신 **予定(⭕)**를 써야 자연스럽습니다!', [
+            ['정중체', '会議[かいぎ]は午後[ごご]2時[じ]から始[はじ]まる予定[よてい]です。', '회의는 오후 2시부터 시작될 예정입니다.'],
+            ['보통체', '今度[こんど]の連休[れんきゅう]は友達[ともだち]と集[あつ]まる予定[よてい]だよ。', '이번 연휴엔 친구들과 모일 예정이야.']
+          ]]
+        ],
+        [
+          ['将来[しょうらい]、日本[にほん]の会社[かいしゃ]へ転職[てんしょく]するつもりで勉強[べんきょう]しています。', '장래에 일본 회사로 이직할 작정으로 공부하고 있습니다.', 'つもり'],
+          ['今[いま]の会社[かいしゃ]をやめるつもりはありません。', '지금 회사를 그만둘 생각은 없습니다.', '~つもりはない'],
+          ['来年[らいねん]の春[はる]に東京[とうきょう]へ留学[りゅうがく]する予定[よてい]です。', '내년 봄에 도쿄로 유학 갈 예정입니다.', '予定だ'],
+          ['絶対[ぜったい]に諦[あきら]めないで、最後[さいご]まで続[つづ]けるつもりです。', '절대 포기하지 않고 끝까지 계속할 작정입니다.', '続けるつもり']
+        ],
+        ['올해의 목표와 계획', '私[わたし]の将来[しょうらい]の夢[ゆめ]は、日本[にほん]で仕事[しごと]をすることです。そのために、今年[ことし]の冬[ふゆ]にN3の試験[しけん]を受[う]けて合格[ごうかく]するつもりです。今[いま]はアルバイトをしながらお金[かね]を貯金[ちょきん]しています。来年[らいねん]の3月[がつ]には引っ越し[ひっこし]をする予定[よてい]なので、今[いま]から少しずつ準備[じゅんび]を続[つづ]けています。', '제 장래의 꿈은 일본에서 일하는 것입니다. 그를 위해 올해 겨울에 N3 시험을 보고 합격할 작정입니다. 지금은 아르바이트를 하면서 돈을 저축하고 있습니다. 내년 3월에는 이사할 예정이라 지금부터 조금씩 준비를 계속하고 있습니다.'],
+        [
+          ['한자 읽기', '「将来」의 올바른 읽기는?', 'しょうらい|りゅうがく|てんしょく|しかく', 0, '将来(しょうらい)는 장래/미래입니다.'],
+          ['한자 읽기', '「資格」의 올바른 읽기와 뜻은?', 'しかく(자격)|ごうかく(합격)|けいけん(경험)|もくひょう(목표)', 0, '資格(しかく)가 자격증/자격입니다.'],
+          ['한자 읽기', '「転職」의 올바른 읽기는?', 'てんしょく|しゅうしょく|りゅうがく|れんきゅう', 0, '転職(てんしょく)은 이직입니다.'],
+          ['문형 접속', '「내일 가지 않을 작정입니다」의 올바른 형태는?', '行かないつもりです|行かなかったつもりです|行きないつもりです|行かなくてつもりです', 0, '부정 작정은 [ない형 + つもりだ]입니다.'],
+          ['유사 구별', '객관적 비행기 출발 일정에 가장 자연스러운 것은? 飛行機は10時に出発する( )です。', 'つもり|予定|わけ|はず', 1, '객관적 스케줄에는 予定가 맞습니다.'],
+          ['문형 빈칸', '「할 생각이 전혀 없다」: やめるつもりは( )。', 'ありません|しません|なりません|いません', 0, '~つもりはない(ありません)가 강한 부정 의지입니다.'],
+          ['문맥 어휘', '12月にJLPTの試験を( )。(시험을 치다)', '受けます|取ります|やめます|集まります', 0, '시험을 치다는 試験を受ける입니다.'],
+          ['문맥 어휘', '日本語の資格を( )。(자격을 따다)', '取ります|やめます|集まります|考えます', 0, '자격을 따다는 資格を取る입니다.'],
+          ['한자 읽기', '「経験」의 올바른 읽기는?', 'けいけん|けいかく|ごうかく|じゅんび', 0, '経験(けいけん)은 경험입니다.'],
+          ['문맥 어휘', '「그만두다」를 뜻하는 동사는?', 'やめる|続ける|考える|集まる', 0, 'やめる가 그만두다입니다.']
+        ]
+      ),
+
+      P(11, 2, '동시 동작과 순서 (~ながら / ~てからでないと)', 'ます어간+ながら / ~てからでないと',
+        [
+          '1그룹 동사|笑[わら]う|웃다|笑いながら話す', '1그룹 동사|泣[な]く|울다|泣きながら見る', '1그룹 동사|走[はし]る|달리다|走りながら聞く', '1그룹 동사|運転[うんてん]する|운전하다|운전 중 주의',
+          '1그룹 동사|働[はたら]く|일하다|働きながら勉強', '2그룹 동사|育[そだ]てる|기르다/키우다|子供を育てる', '1그룹 동사|稼[かせ]ぐ|벌다|お金を稼ぐ', '1그룹 동사|通[かよ]う|다니다(통학·통근)|学校に通う',
+          '3그룹 동사|相談[そうだん]する|상담/의논하다|親に相談する', '3그룹 동사|確認[かくにん]する|확인하다|確認してから', '3그룹 동사|納得[なっとく]する|납득하다|納得してから買う', '3그룹 동사|卒業[そつぎょう]する|졸업하다|卒業してから',
+          '명사|会話[かいわ]|회화/대화|食事しながら会話', '명사|ラジオ|라디오|ラジオを聞きながら', '명사|ニュース|뉴스|뉴스 시청', '명사|生活費[せいかつひ]|생활비|生活費を稼ぐ',
+          '명사|学費[がくひ]|학비|学費を払う', '명사|免許[めんきょ]|면허(증)|運転免許', '명사|許可[きょか]|허가|上司の許可', '명사|契約[けいやく]|계약|契約書を読む',
+          '명사|条件[じょうけん]|조건|条件を確認する', '명사|順番[じゅんばん]|순서/차례|順番を守る', '부사|同時[どうじ]に|동시에|동시 진행', '부사|しっかり|단단히/제대로|しっかり確認', '부사|ちゃんと|제대로/꼼꼼히|ちゃんと読む'
+        ],
+        [
+          ['1. ~ながら (두 동작의 동시 진행)', '[동사1 ます어간] + ながら + [동사2 (주동작)]', '한 사람이 두 가지 행동을 동시에 할 때 씁니다. 중요한 점은 **뒤에 오는 동사2가 진짜 주동작**이라는 것입니다!', '「음악을 들으면서 공부해요」 = 音楽を聞きながら勉強します (주동작: 공부). (※ 역접의 「~ながらも」는 N3에서 확장)', [
+            ['정중체', 'アルバイトで生活費[せいかつひ]を稼[かせ]ぎながら、大学[だいがく]に通[かよ]っています。', '아르바이트로 생활비를 벌면서 대학에 다니고 있습니다.'],
+            ['보통체', 'コーヒーを飲[の]みながらニュースを見[み]てるよ。', '커피를 마시면서 뉴스를 보고 있어.']
+          ]],
+          ['2. ~てからでないと (~하고 나서가 아니면 ~할 수 없다)', '[동사 て형] + からでないと + [부정 표현(~ない/できない)]', '단순 순서(~てから)보다 훨씬 강한 필수 선행 조건! 「A를 먼저 끝내지 않으면 B를 할 수 없다」는 뜻으로 뒤에 **반드시 부정**이 옵니다.', '「허가를 받고 나서가 아니면 못 들어가요」 = 許可をもらってからでないと入れません.', [
+            ['정중체', '上司[じょうし]に相談[そうだん]してからでないと、返事[へんじ]ができません。', '상사와 의논하고 나서가 아니면 대답할 수 없습니다.'],
+            ['보통체', '条件[じょうけん]をちゃんと確認[かくにん]してからでないと、契約[けいやく]しないほうがいいよ。', '조건을 제대로 확인하고 나서가 아니면 계약하지 않는 편이 좋아.']
+          ]]
+        ],
+        [
+          ['みんな笑[わら]いながら楽[たの]しく食事[しょくじ]をしました。', '모두 웃으면서 즐겁게 식사를 했습니다.', '笑いながら'],
+          ['運転[うんてん]しながらスマホを見[み]るのはとても危[あぶ]ないです。', '운전하면서 스마트폰을 보는 것은 매우 위험합니다.', '동시 동작 금지'],
+          ['運転[うんてん]免許[めんきょ]を取[と]ってからでないと、車[くるま]を運転[うんてん]できません。', '운전면허를 따고 나서가 아니면 차를 운전할 수 없습니다.', '~てからでないと'],
+          ['実際[じっさい]に食[た]べてみてからでないと、本当[ほんとう]の味[あじ]はわかりません。', '실제로 먹어 보고 나서가 아니면 진짜 맛은 모릅니다.', '선행 조건']
+        ],
+        ['일과 공부를 병행하는 유학생', '私[わたし]の友達[ともだち]は、レストランで働[はたら]きながら日本語[にほんご]学校[がっこう]に通[かよ]っています。毎日[まいにち]ラジオを聞[き]きながら通勤[つうきん]して、生活費[せいかつひ]と学費[がくひ]を自分[じぶん]で稼[かせ]いでいます。大変[たいへん]そうですが、「しっかり準備[じゅんび]してからでないと夢[ゆめ]は叶[かな]わない」と笑[わら]いながら話[はな]していました。', '제 친구는 레스토랑에서 일하면서 일본어 학교에 다니고 있습니다. 매일 라디오를 들으면서 출근하고 생활비와 학비를 스스로 법니다. 힘들어 보이지만 "제대로 준비하고 나서가 아니면 꿈은 이루어지지 않아"라며 웃으면서 말했습니다.'],
+        [
+          ['한자 읽기', '「通う(다니다)」의 올바른 읽기는?', 'かよう|かせぐ|わらう|なく', 0, '通う(かよう)는 통학·통근하다입니다.'],
+          ['한자 읽기', '「免許」의 올바른 읽기와 뜻은?', 'めんきょ(면허)|きょか(허가)|けいやく(계약)|じょうけん(조건)', 0, '免許(めんきょ)는 면허입니다.'],
+          ['한자 읽기', '「稼ぐ(돈을 벌다)」의 올바른 읽기는?', 'かせぐ|そだてる|はしる|かよう', 0, '稼ぐ(かせぐ)는 벌다입니다.'],
+          ['문형 접속', '「노래를 부르면서 걷습니다」 올바른 접속은?', '歌うながら歩きます|歌いながら歩きます|歌ってながら歩きます|歌ったながら歩きます', 1, '~ながら 앞은 반드시 동사 ます어간(歌い)입니다.'],
+          ['문형 빈칸', '親に相談して( )、決められません。(의논하고 나서가 아니면)', 'からでないと|ながら|までに|ばかりか', 0, '필수 선행 조건 + 부정은 ~てからでないと입니다.'],
+          ['문형 구별', '~てからでないと 뒤에 반드시 와야 하는 문장 형태는?', '부정(~ない/できない)|권유(~ましょう)|희망(~たい)|명령(~てください)', 0, '「~하고 나서가 아니면 ~할 수 없다」이므로 부정이 호응합니다.'],
+          ['한자 읽기', '「契約」의 올바른 읽기는?', 'けいやく|きょか|じゅんばん|せいかつひ', 0, '契約(けいやく)은 계약입니다.'],
+          ['문맥 어휘', '「제대로 / 꼼꼼히」를 뜻하는 회화 부사는?', 'ちゃんと|わずか|ちょうど|ほぼ', 0, 'ちゃんと가 제대로/꼼꼼히입니다.'],
+          ['한자 읽기', '「順番」의 읽기와 뜻은?', 'じゅんばん(순서)|じょうけん(조건)|がくひ(학비)|かいわ(회화)', 0, '順番은 じゅんばん입니다.'],
+          ['문맥 어휘', '上司の( )をもらってから始めます。(허가)', '許可|免許|学費|生活費', 0, '허가를 받다 = 許可をもらう입니다.']
+        ]
+      ),
+
+      P(12, 2, '동사 복합어 1 (~やすい / ~にくい)', 'ます어간 + やすい(쉽다) / にくい(어렵다)',
+        [
+          '1그룹 동사|割[わ]れる|깨지다|割れやすい(잘 깨진다)', '2그룹 동사|壊[こわ]れる|고장 나다|壊れにくい', '2그룹 동사|汚[よご]れる|더러워지다|汚れやすい', '2그룹 동사|慣[な]れる|익숙해지다|慣れやすい',
+          '1그룹 동사|滑[すべ]る|미끄러지다|滑りやすい道', '1그룹 동사|乾[かわ]く|마르다|乾きやすい服', '2그룹 동사|溶[と]ける|녹다|溶けやすい', '2그룹 동사|燃[も]える|타다(불)|燃えやすい',
+          '1그룹 동사|治[なお]る|낫다(병·고장)|治りにくい風邪', '1그룹 동사|見[み]つかる|발견되다|見つかりやすい', '1그룹 동사|発音[はつおん]する|발음하다|発音しにくい', '1그룹 동사|理解[りかい]する|이해하다|理解しやすい',
+          '명사|道具[どうぐ]|도구|使いやすい道具', '명사|説明[せつめい]|설명|わかりやすい説明', '명사|文章[ぶんしょう]|문장/글|読みやすい文章', '명사|字[じ]|글씨/글자|見やすい字',
+          '명사|素材[そざい]|소재/재질|乾きやすい素材', '명사|ガラス|유리|割れやすいガラス', '명사|風邪[かぜ]|감기|風邪をひく', '명사|靴[くつ]|신발|歩きやすい靴',
+          '명사|椅子[いす]|의자|座りやすい椅子', '명사|場所[ばしょ]|장소|分かりやすい場所', '명사|デザイン|디자인|使いやすいデザイン', '접미사|〜やすい|~하기 쉽다/~잘 되다|い형용사 활용', '접미사|〜にくい|~하기 어렵다/~잘 안 되다|い형용사 활용'
+        ],
+        [
+          ['1. ~やすい (~하기 쉽다 / ~하는 경향이 있다)', '[동사 ます어간] + やすい (전체가 い형용사로 활용!)', '① 어떤 행동을 하기 편함(書きやすい 쓰기 편하다, 歩きやすい 걷기 편하다), ② 어떤 성질이 잘 일어남(割れやすい 잘 깨진다, 汚れやすい 쉽게 더러워진다) 두 가지 뜻이 있습니다.', '전체가 **い형용사**가 되므로 부정은 ~やすくない, 과거는 ~やすかったです로 활용합니다!', [
+            ['정중체', 'このペンはとても軽[かる]くて書[か]きやすいです。', '이 펜은 아주 가벼워서 쓰기 편합니다.'],
+            ['보통체', '白[しろ]いシャツは汚[よご]れやすいから気[き]をつけてね。', '하얀 셔츠는 쉽게 더러워지니까 조심해.']
+          ]],
+          ['2. ~にくい (~하기 어렵다 / 잘 ~되지 않는다)', '[동사 ます어간] + にくい (전체가 い형용사로 활용!)', '① 행동하기 불편하거나 힘듦(読みにくい 읽기 어렵다, 言いにくい 말하기 곤란하다), ② 성질이 잘 일어나지 않음(壊れにくい 잘 고장 나지 않는다).', '「言いにいくい(말 꺼내기 어렵다)」처럼 심리적 부담감에도 아주 자주 쓰입니다!', [
+            ['정중체', '雨[あめ]の日[ひ]はこの道[みち]が滑[すべ]りやすいので、歩[ある]きにくいです。', '비 오는 날은 이 길이 미끄러지기 쉬워서 걷기 어렵습니다.'],
+            ['보통체', 'この漢字[かんじ]は少[すこ]し覚[おぼ]えにくいね。', '이 한자는 좀 외우기 어렵네.']
+          ]]
+        ],
+        [
+          ['先生[せんせい]の説明[せつめい]はとてもわかりやすいです。', '선생님의 설명은 아주 알기 쉽습니다.', '分かりやすい'],
+          ['ガラスの皿[さら]は割[わ]れやすいので、丁寧[ていねい]に運[はこ]んでください。', '유리 접시는 잘 깨지므로 조심스럽게 옮겨 주세요.', '割れやすい'],
+          ['今年[ことし]の風邪[かぜ]はなかなか治[なお]りにくいそうです。', '올해 감기는 좀처럼 잘 낫지 않는다고 합니다.', '治りにくい'],
+          ['この素材[そざい]は洗濯[せんたく]してもすぐ乾[かわ]きやすくて便利[べんり]です。', '이 소재는 세탁해도 금방 마르기 쉬워서 편리합니다.', '乾きやすい']
+        ],
+        ['여행용 신발 고르기', '旅行[りょこう]の前[まえ]に新[あたら]しい靴[くつ]を買[か]いました。デザインもいいですが、一番[いちばん]大切[たいせつ]なのは長[なが]い時間[じかん]歩[ある]きやすいことです。雨[あめ]の日[ひ]でも滑[すべ]りにくくて、汚[よご]れても乾[かわ]きやすい素材[そざい]を選[えら]びました。少[すこ]し高[たか]かったですが、壊[こわ]れにくいので満足[まんぞく]しています。', '여행 전에 새 신발을 샀습니다. 디자인도 좋지만 가장 중요한 것은 오랜 시간 걷기 편한 것입니다. 비 오는 날에도 잘 미끄러지지 않고 더러워져도 빨리 마르는 소재를 골랐습니다. 조금 비쌌지만 잘 망가지지 않아서 만족합니다.'],
+        [
+          ['한자 읽기', '「滑る(미끄러지다)」의 올바른 읽기는?', 'すべる|われる|かわく|とける', 0, '滑る(すべる)는 미끄러지다입니다.'],
+          ['한자 읽기', '「乾く(마르다)」의 올바른 읽기는?', 'かわく|もえる|なおる|よごれる', 0, '乾く(かわく)는 마르다입니다.'],
+          ['한자 읽기', '「汚れる(더러워지다)」의 올바른 읽기는?', 'よごれる|こわれる|なれる|われる', 0, '汚れる(よごれる)는 더러워지다입니다.'],
+          ['문형 접속', '「읽기 쉽다(読む)」의 올바른 형태는?', '読むやすい|読みやすい|読んでやすい|読んだやすい', 1, 'ます어간(読み) + やすい입니다.'],
+          ['문형 접속', '「고장 잘 안 난다(壊れる)」의 올바른 형태는?', '壊れにくい|壊れるにくい|壊れてにくい|壊れやすい', 0, '2그룹 ます어간(壊れ) + にくい입니다.'],
+          ['문형 활용', '「쓰기 쉽지 않습니다(書きやすい 부정)」는?', '書きやすくないです|書きやすいじゃないです|書きやすくないでした|書きやすいません', 0, '~やすい는 い형용사이므로 ~やすくないです입니다.'],
+          ['문맥 어휘', 'ガラスは( )から気をつけて。(잘 깨진다)', '割れやすい|割れにくい|燃えやすい|溶けにくい', 0, '유리는 깨지기 쉬우므로 割れやすい입니다.'],
+          ['한자 읽기', '「文章」과 「道具」의 올바른 읽기는?', 'ぶんしょう / どうぐ|そざい / ばしょ|せつめい / はつおん|ガラス / デザイン', 0, '文章(ぶんしょう), 道具(どうぐ)입니다.'],
+          ['문맥 어휘', '「병이 낫다」를 뜻하는 동사는?', '治る|溶ける|燃える|割れる', 0, '治る(なおる)가 낫다입니다.'],
+          ['유사 구별', '「발음하기 어렵다(発音する)」의 올바른 표현은?', '発音しにくい|発音するにくい|発音しやすく|発音してにくい', 0, 'する의 ます어간 し + にくい = 発音しにくい입니다.']
+        ]
+      ),
+
+      P(13, 2, '동사 복합어 2 (~すぎる / ~はじめる·おわる)', '어간+すぎる(지나치다) / ~はじめる·つづける',
+        [
+          '2그룹 동사|〜すぎる|지나치게 ~하다|食べすぎる(과식)', '2그룹 동사|〜はじめる|~하기 시작하다|降り始める', '1그룹 동사|〜おわる|~하기 끝나다|読み終わる', '2그룹 동사|〜つづける|계속 ~하다|歩き続ける',
+          '1그룹 동사|太[ふと]る|살찌다|食べすぎて太る', '2그룹 동사|痩[や]せる|살빠지다|太る 반대', '2그룹 동사|疲[つか]れる|피곤하다|働きすぎて疲れる', '1그룹 동사|酔[よ]う|취하다/멀미하다|飲みすぎて酔う',
+          '1그룹 동사|悩[なや]む|고민하다|考えすぎる', '3그룹 동사|緊張[きんちょう]する|긴장하다|緊張しすぎる', '3그룹 동사|心配[しんぱい]する|걱정하다|心配しすぎる', '3그룹 동사|無理[むり]する|무리하다|無理しすぎないで',
+          '명사|体重[たいじゅう]|체중/몸무게|体重が増える', '명사|健康[けんこう]|건강|健康にいい', '명사|体調[たいちょう]|컨디션/몸 상태|体調が悪い', '명사|睡眠[すいみん]|수면|睡眠不足',
+          '명사|塩分[えんぶん]|염분|塩分が多すぎる', '명사|砂糖[さとう]|설탕|甘すぎる', '명사|サイズ|사이즈/크기|大きすぎる', '명사|値段[ねだん]|가격|高すぎる',
+          '명사|量[りょう]|양(분량)|量が多すぎる', 'い형용사|濃[こ]い|진하다/짜다|味が濃すぎる', 'い형용사|薄[うす]い|연하다/얇다|濃い 반대', 'い형용사|厳[きび]しい|엄격하다/혹독하다|厳しすぎる', 'な형용사|派手[はで]|화려하다|派手すぎる'
+        ],
+        [
+          ['1. ~すぎる (과도함: 너무 ~하다)', '동사: [ます어간 + すぎる]  |  い형용사: [い 탈락 + すぎる]  |  な형용사: [어간 + すぎる]', '정도가 지나쳐서 **부정적이거나 부담스러운 결과**가 될 때 씁니다. (예: 食べすぎる 과식하다, 高すぎる 너무 비싸다, 静かすぎる 너무 조용하다)', '예외: いい(좋다) → よすぎる, ない(없다) → なさすぎる! 전체가 2그룹 동사로 활용합니다(すぎます/すぎた).', [
+            ['정중체', '昨日[きのう]お酒[さけ]を飲[の]みすぎて、今日[きょう]は体調[たいちょう]が悪[わる]いです。', '어제 술을 너무 많이 마셔서 오늘은 컨디션이 안 좋습니다.'],
+            ['보통체', 'このシャツ、僕[ぼく]には大[おお]きすぎるよ。', '이 셔츠 나한테 너무 커.']
+          ]],
+          ['2. 동작의 국면 (~はじめる / ~つづける / ~おわる)', '[동사 ます어간] + 始める(시작) / 続ける(계속) / 終わる(완료)', '동사 뒤에 붙여 행동의 시작·지속·완료를 깔끔하게 표현합니다. (예: 雨が降り始めた 비가 내리기 시작했다, 本を読み終わった 책을 다 읽었다)', '「시작하다」는 始める(2그룹), 「끝나다」는 終わる(1그룹: 終わります/終わった)로 그룹이 다릅니다!', [
+            ['정중체', 'さっきから急[きゅう]に雨[あめ]が降[ふ]り始[はじ]めました。', '아까부터 갑자기 비가 내리기 시작했습니다.'],
+            ['보통체', 'この本[ほん]、面白[おもしろ]くて3時間[じかん]も読[よ]み続[つづ]けたよ。', '이 책 재밌어서 3시간이나 계속 읽었어.']
+          ]]
+        ],
+        [
+          ['砂糖[さとう]を入[い]れすぎて、コーヒーが甘[あま]すぎます。', '설탕을 너무 많이 넣어서 커피가 너무 답니다.', '入れすぎ·甘すぎ'],
+          ['そんなに心配[しんぱい]しすぎないでください。きっと大丈夫[だいじょうぶ]です。', '그렇게 너무 걱정하지 마세요. 분명 괜찮을 거예요.', '~すぎないで'],
+          ['レポートを書[か]き終[お]わったら、すぐ提出[ていしゅつ]します。', '리포트를 다 쓰고 나면 바로 제출하겠습니다.', '書き終わる'],
+          ['味[あじ]が少[すこ]し濃[こ]すぎますが、ご飯[はん]と一緒[いっしょ]ならおいしいです。', '맛이 조금 너무 짜지만 밥과 함께라면 맛있습니다.', '濃い→濃すぎる']
+        ],
+        ['건강 관리 일기', '最近[さいきん]、仕事[しごと]で無理[むり]をしすぎて少[すこ]し疲[つか]れてしまいました。夜[よる]遅[おそ]くに食[た]べすぎたせいで体重[たいじゅう]も増[ふ]え始[はじ]めました。これからは健康[けんこう]のために、毎日[まいにち]30分[ぷん]歩[ある]き続[つづ]けるつもりです。睡眠[すいみん]もしっかり取[と]りたいです。', '최근 일로 너무 무리해서 조금 피곤해져 버렸습니다. 밤늦게 과식한 탓에 체중도 늘기 시작했습니다. 앞으로는 건강을 위해 매일 30분씩 계속 걸을 작정입니다. 수면도 충분히 취하고 싶습니다.'],
+        [
+          ['한자 읽기', '「体調」의 올바른 읽기는?', 'たいじゅう|たいちょう|けんこう|すいみん', 1, '体調(たいちょう)는 컨디션/몸 상태입니다.'],
+          ['한자 읽기', '「濃い」와 「薄い」의 올바른 읽기는?', 'こい / うすい|きびしい / はで|ふとる / やせる|よう / なやむ', 0, '濃い(진하다), 薄い(연하다/얇다)입니다.'],
+          ['문형 접속', '「너무 비싸다(高い)」의 올바른 형태는?', '高いすぎる|高すぎる|高くすぎる|高すぎますだ', 1, 'い형용사 い 탈락 + すぎる = 高すぎる입니다.'],
+          ['문형 접속', '「너무 조용하다(静か)」의 올바른 형태는?', '静かすぎる|静かなすぎる|静かにすぎる|静かだすぎる', 0, 'な형용사 어간 + すぎる = 静かすぎる입니다.'],
+          ['문형 접속', '「책을 다 읽었습니다(読む + 終わる)」는?', '読み終わりました|読んで終わりました|読む終わりました|読んだ終わりました', 0, 'ます어간(読み) + 終わりました입니다.'],
+          ['문형 접속', '「비가 내리기 시작했습니다」 올바른 표현은?', '降り始めました|降る始めました|降って始めました|降り始まりました', 0, 'ます어간(降り) + 始めました입니다.'],
+          ['한자 읽기', '「痩せる(살빠지다)」의 올바른 읽기는?', 'やせる|ふとる|つかれる|よう', 0, '痩せる(やせる)가 살빠지다입니다.'],
+          ['문맥 어휘', '「취하다 / 멀미하다」를 뜻하는 동사는?', '酔う|太る|悩む|痩せる', 0, '酔う(よう)가 취하다/멀미하다입니다.'],
+          ['한자 읽기', '「厳しい」의 올바른 읽기와 뜻은?', 'きびしい(엄격하다)|はで(화려하다)|こい(진하다)|うすい(얇다)', 0, '厳しい(きびしい)입니다.'],
+          ['문맥 어휘', '試験の前でとても( )しています。(긴장)', '緊張|体重|塩分|砂糖', 0, '緊張(きんちょう)する가 긴장하다입니다.']
+        ]
+      ),
+
+      P(14, 2, '동작 방법과 수단 (~かた / ~ないで)', 'ます어간+方(하는 법) / ~ないで vs ~ずに',
+        [
+          '접미사|〜方[かた]|~하는 법/방법|読み方·使い方', '명사|読[よ]み方[かた]|읽는 법|漢字の読み方', '명사|書[か]き方[かた]|쓰는 법|名前の書き方', '명사|使[つか]い方[かた]|사용법|アプリの使い方',
+          '명사|作[つく]り方[かた]|만드는 법|料理の作り方', '명사|行[い]き方[かた]|가는 법|駅への行き方', '명사|考[かんが]え方[かた]|사고방식/생각법|新しい考え方', '명사|話[はな]し方[かた]|말투/말하는 법|丁寧な話し方',
+          '명사|箸[はし]|젓가락|箸の使い方', '명사|スプーン|숟가락|スプーンで食べる', '명사|辞書[じしょ]|사전|辞書を引く', '명사|説明書[せつめいしょ]|설명서|説明書を読む',
+          '명사|朝食[ちょうしょく]|아침 식사|朝食を食べないで', '명사|化粧[けしょう]|화장|化粧せずに', '명사|メモ|메모|メモを取る', '명사|醤油[しょうゆ]|간장|醤油をつけないで',
+          '1그룹 동사|引[ひ]く|(사전을) 찾다/당기다|辞書を引く', '2그룹 동사|つける|(소스를) 찍다/바르다|醤油をつける', '1그룹 동사|噛[か]む|씹다|よく噛む', '1그룹 동사|急[いそ]ぐ|서두르다|急がずに',
+          '1그룹 동사|休[やす]む|쉬다|休まずに働く', '1그룹 동사|迷[まよ]う|망설이다/헤매다|迷わずに買う', '3그룹 동사|連絡[れんらく]する|연락하다|連絡せずに来る', '접속|~ないで|~하지 않고(회화)|食べないで出る', '접속|~ずに|~하지 않고(격식/문어)|食べずに出る'
+        ],
+        [
+          ['1. ~方 (~하는 법 / 방법)', '[동사 ます어간] + 方(かた)  ※3그룹: [명사 + の + し方]', '동사 뒤에 方만 붙이면 바로 명사("~하는 법")가 됩니다. (例: 読み方 읽는 법, 使い方 사용법, 料理の仕方 요리하는 법)', '명사가 되므로 앞의 목적어 조사 を가 **の**로 바뀝니다! (× 漢字を読み方 → ⭕ 漢字**の**読み方)', [
+            ['정중체', 'この漢字[かんじ]の読[よ]み方[かた]を教[おし]えていただけますか。', '이 한자의 읽는 법을 알려 주실 수 있을까요?'],
+            ['보통체', 'この機械[きかい]の使[つか]い方[かた]、わかる？', '이 기계 사용법 알아?']
+          ]],
+          ['2. ~ないで vs ~ずに (~하지 않고 ~하다)', '회화: [동사 ない형 + で]  |  문어·격식: [동사 ない어간 + ずに] ※する → せずに', '두 표현 모두 「A를 하지 않은 상태로 B를 하다」라는 뜻입니다. ~ずに는 뉴스·설명문·격식체에서 N3 단골로 출제됩니다!', '예외 암기 1순위! **する(하다)**의 ずに형은 しずに(❌)가 아니라 **せずに(⭕)**입니다! (連絡せずに 연락하지 않고)', [
+            ['정중체', '今朝[けさ]は時間[じかん]がなくて、朝食[ちょうしょく]を食[た]べないで出[で]かけました。', '오늘 아침은 시간이 없어서 조식을 먹지 않고 외출했습니다.'],
+            ['문어체', '辞書[じしょ]を引[ひ]かずに、最後[さいご]まで文章[ぶんしょう]を読[よ]んでみましょう。', '사전을 찾지 않고 끝까지 문장을 읽어 봅시다.']
+          ]]
+        ],
+        [
+          ['説明書[せつめいしょ]を見[み]ないで、この道具[どうぐ]の使[つか]い方[かた]がわかりました。', '설명서를 보지 않고 이 도구의 사용법을 알았습니다.', '~ないで + 使い方'],
+          ['何[なに]も連絡[れんらく]せずに急[きゅう]に訪[たず]ねるのはマナー違反[いはん]です。', '아무 연락도 하지 않고 갑자기 방문하는 것은 매너 위반입니다.', 'する → せずに'],
+          ['休[やす]まずに3時間[じかん]も勉強[べんきょう]を続[つづ]けました。', '쉬지 않고 3시간이나 공부를 계속했습니다.', '休まない → 休まずに'],
+          ['日本[にほん]の箸[はし]の使[つか]い方[かた]はもう慣[な]れましたか。', '일본 젓가락 사용법은 이제 익숙해지셨나요?', '명사 + の + 使い方']
+        ],
+        ['사전 없이 읽는 연습', '日本語[にほんご]の文章[ぶんしょう]を読[よ]むとき、わからない言葉[ことば]があってもすぐ辞書[じしょ]を引[ひ]かないで、まず最後[さいご]まで読[よ]んでみましょう。漢字[かんじ]の読[よ]み方[かた]がわからなくても、前後[ぜんご]の意味[いみ]から想像[そうぞう]できます。メモを取[と]りながら読[よ]むと、もっと上手[じょうず]な読[よ]み方[かた]が身[み]につきます。', '일본어 문장을 읽을 때 모르는 단어가 있어도 바로 사전을 찾지 말고 먼저 끝까지 읽어 봅시다. 한자 읽는 법을 몰라도 앞뒤 의미에서 짐작할 수 있습니다. 메모를 하면서 읽으면 더욱 능숙한 읽기 방법이 몸에 뱁니다.'],
+        [
+          ['한자 읽기', '「説明書」의 올바른 읽기는?', 'せつめいしょ|りょうしゅうしょ|じしょ|ちょうしょく', 0, '説明書(せつめいしょ)는 설명서입니다.'],
+          ['한자 읽기', '「箸」의 올바른 읽기와 뜻은?', 'はし(젓가락)|しょうゆ(간장)|けしょう(화장)|さら(접시)', 0, '箸(はし)는 젓가락입니다.'],
+          ['문형 접속', '「요리 만드는 법」의 올바른 조사 연결은?', '料理を作り方|料理の作り方|料理に作り方|料理で作る方', 1, '명사화되므로 [명사 + の + ます어간+方]입니다.'],
+          ['문형 접속', '「연락하지 않고(連絡する + ずに)」의 올바른 예외형은?', '連絡しずに|連絡せずに|連絡すずに|連絡さないずに', 1, 'する의 ずに형은 반드시 せずに입니다.'],
+          ['문형 접속', '「쉬지 않고(休む + ずに)」의 올바른 형태는?', '休みずに|休まずに|休むずに|休んでずに', 1, 'ない어간(休ま) + ずに = 休まずに입니다.'],
+          ['문형 빈칸', '醤油をつけ( )食べてみてください。(찍지 않고)', 'ないで|なくて|なく|ずにで', 0, '회화에서 「~하지 않고」는 ~ないで입니다.'],
+          ['문맥 어휘', 'わからない単語を辞書で( )。(사전을 찾다)', '引きます|噛みます|つけます|かけます', 0, '사전을 찾다는 辞書を引く(ひく)입니다.'],
+          ['한자 읽기', '「醤油」의 올바른 읽기는?', 'しょうゆ|けしょう|はし|じしょ', 0, '醤油(しょうゆ)는 간장입니다.'],
+          ['문맥 어휘', '「말투 / 말하는 법」을 뜻하는 단어는?', '話し方|考え方|行き方|書き方', 0, '話し方(はなしかた)입니다.'],
+          ['한자 읽기', '「噛む(씹다)」의 올바른 읽기는?', 'かむ|ひく|いそぐ|まよう', 0, '噛む(かむ)는 씹다입니다.']
+        ]
+      ),
+
+      P(15, 2, '상태 변화와 유지 (~てある / ~まま)', '타동사 てある / た형+まま(그대로)',
+        [
+          '2그룹 동사|並[なら]べる|진열하다/늘어놓다|皿が並べてある', '1그룹 동사|飾[かざ]る|장식하다|花が飾ってある', '1그룹 동사|貼[は]る|붙이다|ポスターが貼ってある', '1그룹 동사|置[お]く|놓다/두다|机に置いてある',
+          '2그룹 동사|冷[ひ]やす|차갑게 식히다|ビールが冷やしてある', '2그룹 동사|閉[し]める|닫다|窓が閉めてある', '2그룹 동사|開[あ]ける|열다|窓が開けてある', '2그룹 동사|つける|(불·에어컨) 켜다|電気がつけてある',
+          '1그룹 동사|脱[ぬ]ぐ|벗다|靴を履いたまま', '1그룹 동사|履[は]く|(신발·바지) 신다/입다|靴を履く', '2그룹 동사|開[あ]く|열리다(자동사)|開いたまま', '1그룹 동사|残[のこ]す|남기다(타동사)|残してある',
+          '명사|窓[まど]|창문|窓が開けてある', '명사|ドア|문|ドアを開けたまま', '명사|壁[かべ]|벽|壁に貼ってある', '명사|花[はな]|꽃|花が飾ってある',
+          '명사|冷蔵庫[れいぞうこ]|냉장고|冷蔵庫に冷やす', '명사|エアコン|에어컨|エアコンをつけたまま', '명사|ポスター|포스터|벽에 붙임', '명사|メモ|메모|メモが書いてある',
+          '명사|眼鏡[めがね]|안경|眼鏡をかけたまま', '명사|服[ふく]|옷|服を着たまま寝る', '명사|昔[むかし]|옛날|昔のまま', '명사|状態[じょうたい]|상태|そのままの状態', '명사|まま|~한 채로(유지)|つけたまま'
+        ],
+        [
+          ['1. ~てある (누군가 의도를 갖고 ~해 놓은 결과 상태)', '[목적어 + が] + [타동사 て형 + ある]', '「테이블에 꽃이 장식되어 있다(누군가 손님을 위해 꾸며 둠)」처럼 의도적 준비 결과가 눈앞에 유지되고 있을 때 씁니다.', '핵심: 타동사지만 앞 조사가 を가 아니라 **が**로 바뀝니다! (壁にポスター**が**貼ってあります)', [
+            ['정중체', 'テーブルの上[うえ]に綺麗[きれい]な花[はな]が飾[かざ]ってあります。', '테이블 위에 예쁜 꽃이 장식되어 있습니다.'],
+            ['보통체', '冷蔵庫[れいぞうこ]にビールが冷[ひ]やしてあるよ。', '냉장고에 맥주가 시원하게 식혀져 있어.']
+          ]],
+          ['2. ~まま (~한 채로 / 원래 상태 유지)', '[동사 た형 / ない형 / 명사+の / い형용사] + まま', '보통은 바뀌어야 하는데 **원래 상태가 그대로 유지됨**을 나타냅니다. (예: 안경을 쓴 채로 잤다, 에어컨을 켠 채로 외출했다)', '동사 긍정 앞은 반드시 **た형 + まま**입니다! (× つけているまま → ⭕ つけたまま)', [
+            ['정중체', '昨日[きのう]は疲[つか]れて、電気[でんき]をつけたまま寝[ね]てしまいました。', '어제는 피곤해서 불을 켠 채로 자 버렸습니다.'],
+            ['보통체', '靴[くつ]を履[は]いたまま部屋[へや]に入[はい]らないでね。', '신발을 신은 채로 방에 들어오지 마.']
+          ]]
+        ],
+        [
+          ['黒板[こくばん]に今日[きょう]の予定[よてい]が書[か]いてあります。', '칠판에 오늘의 예정이 적혀 있습니다.', '書いてある'],
+          ['窓[まど]を開[あ]けたまま出[で]かけてしまって、部屋[へや]が雨[あめ]で濡[ぬ]れました。', '창문을 연 채로 외출해 버려서 방이 비에 젖었습니다.', '開けたまま'],
+          ['この町[まち]の景色[けしき]は昔[むかし]のままで、とても懐[なつ]かしいです。', '이 마을의 경치는 옛날 그대로여서 아주 그립습니다.', '명사+のまま'],
+          ['お客[きゃく]さんのために、部屋[へや]のエアコンがつけてあります。', '손님을 위해 방의 에어컨이 켜져 있습니다.', '의도적 준비 ~てある']
+        ],
+        ['호텔 방에 들어갔을 때', '予約[よやく]していた部屋[へや]に入[はい]ると、テーブルに歓迎[かんげい]のメモが置[お]いてありました。壁[かべ]には綺麗[きれい]な絵[え]が飾[かざ]ってあって、冷蔵庫[れいぞうこ]には冷[つめ]たい水[みず]も冷[ひ]やしてありました。とても疲[つか]れていたので、服[ふく]を着[き]たまま少[すこ]し休[やす]んでしまいました。', '예약해 둔 방에 들어가니 테이블에 환영 메모가 놓여 있었습니다. 벽에는 예쁜 그림이 장식되어 있고 냉장고에는 찬물도 식혀져 있었습니다. 너무 피곤해서 옷을 입은 채로 잠시 쉬어 버렸습니다.'],
+        [
+          ['한자 읽기', '「飾る(장식하다)」의 올바른 읽기는?', 'かざる|はる|ならべる|ひやす', 0, '飾る(かざる)는 장식하다입니다.'],
+          ['한자 읽기', '「冷蔵庫」의 올바른 읽기는?', 'れいぞうこ|めがね|じょうたい|むかし', 0, '冷蔵庫(れいぞうこ)는 냉장고입니다.'],
+          ['문형 빈칸', '壁にポスター( )貼ってあります。(의도적 결과 상태)', 'が|を|に|で', 0, '~てある 앞의 대상은 조사 が를 씁니다.'],
+          ['문형 접속', '「에어컨을 켠 채로 외출했다」 올바른 접속은? エアコンを( )まま出かけました。', 'つける|つけた|つけて|つけます', 1, '동사 긍정 + まま는 반드시 た형(つけたまま)입니다.'],
+          ['문형 접속', '「옛날 그대로」의 올바른 접속은?', '昔まま|昔のまま|昔なまま|昔だまま', 1, '명사 + のまま입니다.'],
+          ['한자 읽기', '「貼る(붙이다)」의 올바른 읽기는?', 'はる|おく|はく|ぬぐ', 0, '貼る(はる)는 붙이다입니다.'],
+          ['문맥 어휘', '「신발을 신다」에 알맞은 동사는?', '履く|着る|かける|脱ぐ', 0, '신발·바지 등 하의는 履く(はく)입니다.'],
+          ['한자 읽기', '「眼鏡」의 올바른 읽기와 뜻은?', 'めがね(안경)|まど(창문)|かべ(벽)|ふく(옷)', 0, '眼鏡(めがね)는 안경입니다.'],
+          ['유사 구별', '누군가 손님을 위해 미리 「맥주를 차갑게 해 두었다」는 상태 표현은?', 'ビールが冷やしてあります|ビールが冷やしたままです|ビールが冷やしすぎます|ビールが冷やしにくいです', 0, '의도적 준비 결과 상태는 ~てあります입니다.'],
+          ['문맥 어휘', '「창문을 닫다(타동사)」는?', '閉める|閉まる|開く|残る', 0, '閉める(しめる)가 타동사입니다.']
+        ]
+      )
+    ]);
+        registerPlusLessons([
+      P(16, 2, '이유·원인 정밀 비교 (ので vs から vs ため)', '객관 ので vs 주관 から vs 격식 ため',
+        [
+          '명사|事故[じこ]|사고|交通事故', '명사|故障[こしょう]|고장|エレベーター故障', '명사|工事[こうじ]|공사|道路工事', '명사|停電[ていでん]|정전|台風で停電',
+          '명사|地震[じしん]|지진|大きな地震', '명사|大雪[おおゆき]|폭설|大雪のため', '명사|大雨[おおあめ]|폭우|大雨で中止', '명사|強風[きょうふう]|강풍|強風のため運休',
+          '명사|遅刻[ちこく]|지각|電車遅延で遅刻', '명사|欠席[けっせき]|결석|病気で欠席', '명사|中止[ちゅうし]|중지/취소|試合が中止', '명사|延期[えんき]|연기(미룸)|来週に延期',
+          '명사|影響[えいきょう]|영향|台風の影響', '명사|都合[つごう]|사정/형편|都合が悪い', '명사|用事[ようじ]|볼일/용무|急な用事', '명사|体調不良[たいちょうふりょう]|컨디션 난조|体調不良のため',
+          '명사|原因[げんいん]|원인|故障の原因', '명사|事情[じじょう]|사정|特別な事情', 'な형용사|急[きゅう]|갑작스럽다|急な用事', 'な형용사|大変[たいへん]|큰일/힘듦|大変でした',
+          '3그룹 동사|発生[はっせい]する|발생하다|事故が発生', '3그룹 동사|回復[かいふく]する|회복하다|天気が回復', '3그룹 동사|休校[きゅうこう]する|휴교하다|大雪で休校', '접속|ので|~이므로(객관·정중)|명사·な+なので', '명사|ため(に)|~때문에(격식·안내문)|명사+のため'
+        ],
+        [
+          ['1. から (주관·의지) vs ので (객관·정중)', 'から: 보통체/정중체 + から  |  ので: 보통체(명사·な는 なので) + ので', '주관적 판단·권유·명령 앞에는 **から**, 객관적 사실이나 변명·부탁을 부드럽게 말할 때는 **ので**를 씁니다.', '명사·な형용사 뒤에 ので가 올 때는 반드시 **なので**! (× 雨ので → ⭕ 雨なので)', [
+            ['정중체', '急[きゅう]な用事[ようじ]があるので、先[さき]に失礼[しつれい]します。', '갑작스러운 볼일이 있어서 먼저 실례하겠습니다.'],
+            ['보통체', '危[あぶ]ないから、早[はや]く家[いえ]に帰[かえ]りなさい。', '위험하니까 빨리 집에 들어가라.']
+          ]],
+          ['2. ~ため(に) (뉴스·안내문의 격식 원인)', '[보통체 / 명사+の / な+な] + ため(に)', '공지사항·안내방송·뉴스에서 원인을 밝힐 때 쓰는 문어체 표현입니다. (예: 工事のため通行止め 공사 때문에 통행금지)', '뒤에 의지·명령·부탁(~てください)은 절대 올 수 없습니다! (× 雨のため傘を持ってください → ⭕ 雨なので)', [
+            ['안내문', 'エレベーター故障[こしょう]のため、階段[かいだん]をご利用[りよう]ください。', '엘리베이터 고장으로 인해 계단을 이용해 주십시오.'],
+            ['뉴스체', '大雪[おおゆき]の影響[えいきょう]のため、新幹線[しんかんせん]が遅[おく]れています。', '폭설의 영향 때문에 신칸센이 지연되고 있습니다.']
+          ]]
+        ],
+        [
+          ['事故[じこ]が発生[はっせい]したため、電車[でんしゃ]が止[と]まっています。', '사고가 발생했기 때문에 전철이 멈춰 있습니다.', '동사 た형+ため'],
+          ['体調[たいちょう]不良[ふりょう]なので、今日[きょう]の会議[かいぎ]は欠席[けっせき]します。', '컨디션 난조여서 오늘 회의는 결석하겠습니다.', '명사+なので'],
+          ['強風[きょうふう]のため、花火[はなび]大会[たいかい]は来週[らいしゅう]に延期[えんき]になりました。', '강풍 때문에 불꽃놀이 대회는 다음 주로 연기되었습니다.', '명사+のため'],
+          ['都合[つごう]が悪[わる]いから、今回[こんかい]は参加[さんか]できないよ。', '사정이 안 좋아서 이번엔 참가 못 해.', '주관 이유 から']
+        ],
+        ['역 구내 안내방송', 'お客様[きゃくさま]にお知[し]らせいたします。ただいま大雨[おおあめ]と強風[きょうふう]の影響[えいきょう]のため、一部[いちぶ]の路線[ろせん]で遅延[ちえん]が発生[はっせい]しております。安全[あんぜん]確認[かくにん]を行[おこな]っておりますので、出発[しゅっぱつ]まで今[いま]しばらくお待[ま]ちください。ご不便[ふべん]をおかけして申[もう]し訳[わけ]ございません。', '손님 여러분께 안내 말씀드립니다. 지금 폭우와 강풍의 영향으로 일부 노선에서 지연이 발생하고 있습니다. 안전 확인을 진행하고 있으므로 출발까지 잠시만 기다려 주십시오. 불편을 드려 죄송합니다.'],
+        [
+          ['한자 읽기', '「故障」의 올바른 읽기는?', 'こしょう|こうじ|じこ|ていでん', 0, '故障(こしょう)은 고장입니다.'],
+          ['한자 읽기', '「延期」의 올바른 읽기와 뜻은?', 'えんき(연기/미룸)|ちゅうし(중지)|ちこく(지각)|けっせき(결석)', 0, '延期(えんき)는 일정을 미루는 것입니다.'],
+          ['한자 읽기', '「都合」의 올바른 읽기는?', 'つごう|ようじ|じじょう|えいきょう', 0, '都合(つごう)는 사정/형편입니다.'],
+          ['문형 접속', '「휴일이기 때문에 붐빕니다」: 休み( )混んでいます。', 'ので|なので|だので|での', 1, '명사 + なので로 연결합니다.'],
+          ['문형 접속', '안내문 「폭설 때문에 중지」: 大雪( )中止になりました。', 'ため|のため|なため|だため', 1, '명사 + のため입니다.'],
+          ['유사 구별', '뒤에 강한 명령이나 권유가 올 때 가장 자연스러운 이유 접속은?', 'から|ため|ので|によって', 0, '주관적 판단·명령 앞에는 から를 씁니다.'],
+          ['한자 읽기', '「停電」의 올바른 읽기는?', 'ていでん|じしん|おおゆき|きょうふう', 0, '停電(ていでん)은 정전입니다.'],
+          ['문맥 어휘', '「欠席(결석)」의 반대말은?', '出席|遅刻|中止|延期', 0, '出席(しゅっせき)이 출석입니다.'],
+          ['한자 읽기', '「発生」의 올바른 읽기는?', 'はっせい|かいふく|きゅうこう|ちえん', 0, '発生(はっせい)는 발생입니다.'],
+          ['문맥 어휘', '「갑작스러운 볼일」의 올바른 표현은?', '急な用事|急の用事|急だ用事|急い用事', 0, '急는 な형용사이므로 急な用事입니다.']
+        ]
+      ),
+
+      P(17, 2, '역접 정밀 비교 (のに vs ても vs けれど)', '기정사실 のに vs 가정 역접 ても',
+        [
+          '명사|値段[ねだん]|가격|値段が高くても', '명사|品質[ひんしつ]|품질|品質がいい', '명사|効果[こうか]|효과|効果がない', '명사|結果[けっか]|결과|結果が出ない',
+          '명사|天気[てんき]|날씨|天気が悪くても', '명사|年齢[ねんれい]|연령|年齢が高くても', '명사|距離[きょり]|거리|距離が遠くても', '명사|時間[じかん]|시간|時間がなくても',
+          '명사|失敗[しっぱい]|실패|何度失敗しても', '명사|苦労[くろう]|고생/수고|苦労したのに', '명사|謝罪[しゃざい]|사과/사죄|謝罪したのに', '명사|連絡[れんらく]|연락|連絡したのに',
+          '부사|いくら|아무리|~ても와 짝꿍', '부사|どんなに|아무리/얼마나|~ても와 짝꿍', '부사|たとえ|설령/가령|~ても와 짝꿍', '부사|何度[なんど]|몇 번이나|何度読んでも',
+          '1그룹 동사|頑張[がんば]る|힘내다/노력하다|頑張ったのに', '2그룹 동사|諦[あきら]める|포기하다|諦めない', '1그룹 동사|許[ゆる]す|용서하다|許してくれない', '1그룹 동사|謝[あやま]る|사과하다|何度謝っても',
+          '1그룹 동사|探[さが]す|찾다|いくら探しても', '1그룹 동사|押[お]す|누르다|いくら押しても', 'い형용사|悔[くや]しい|분하다/억울하다|負けて悔しい', 'な형용사|無駄[むだ]|헛되다/낭비|無駄にならない', '접속|〜ても|~해도(가정 역접)|いくら~ても'
+        ],
+        [
+          ['1. ~ても / ~でも (가정·양보 역접: ~해도)', '동사: [て형 + も]  |  い형용사: [い→くても]  |  な형용사·명사: [でも]', '「아무리 ~해도(いくら/どんなに ~ても)」처럼 아직 일어나지 않은 가정이나 조건을 양보할 때 씁니다. (예: 비싸도 살 거예요 = 高くても買います)', '명사·な형용사는 **でも**! (예: 雨でも行きます 비가 와도 갈 거예요, 暇でも 한가해도)', [
+            ['정중체', 'いくら探[さが]しても、財布[さいふ]が見[み]つかりませんでした。', '아무리 찾아도 지갑이 발견되지 않았습니다.'],
+            ['보통체', 'たとえ失敗[しっぱい]しても、絶対[ぜったい]に諦[あきら]めないよ。', '설령 실패해도 절대 포기하지 않을 거야.']
+          ]],
+          ['2. のに vs ても vs けれど (JLPT 핵심 3자 구별)', 'のに: 이미 일어난 사실에 대한 아쉬움/불만  |  ても: 가정 양보  |  けれど: 중립적 대조/말꼬리', '「약 먹었는데도 안 나아요(불만)」 = 薬を飲んだ**のに**治りません vs 「약을 먹어도 안 나아요(조건 양보)」 = 薬を飲ん**でも**治りません.', '~のに 뒤에는 명령·의지·권유가 절대 올 수 없습니다! (× 忙しいのに頑張れ → ⭕ 忙しいけれど頑張れ)', [
+            ['정중체', 'せっかく苦労[くろう]して作[つく]ったのに、誰[だれ]も食[た]べてくれませんでした。', '모처럼 고생해서 만들었는데 아무도 먹어 주지 않았습니다.'],
+            ['보통체', '値段[ねだん]は少[すこ]し高[たか]いけれど、品質[ひんしつ]は最高[さいこう]だよ。', '가격은 좀 비싸지만 품질은 최고야.']
+          ]]
+        ],
+        [
+          ['何度[なんど]説明[せつめい]しても、なかなか理解[りかい]してもらえませんでした。', '몇 번이나 설명해도 좀처럼 이해받지 못했습니다.', '何度~しても'],
+          ['どんなに忙[いそが]しくても、毎日[まいにち]10分[ぷん]は日本語[にほんご]を勉強[べんきょう]します。', '아무리 바빠도 매일 10분은 일본어를 공부합니다.', 'い형용사 くても'],
+          ['予約[よやく]したのに、30分[ぷん]も待[ま]たされて悔[くや]しいです。', '예약했는데도 30분이나 기다리게 되어 분합니다.', '불만 역접 のに'],
+          ['雨[あめ]でも、試合[しあい]は予定[よてい]どおり行[おこな]われます。', '비가 와도 시합은 예정대로 진행됩니다.', '명사+でも']
+        ],
+        ['포기하지 않는 마음', '何度[なんど]失敗[しっぱい]しても、その経験[けいけん]は決[けっ]して無駄[むだ]にはなりません。たくさん頑張[がんば]ったのにすぐ結果[けっか]が出[で]ないと、悔[くや]しくて諦[あきら]めたくなりますよね。でも、たとえ時間[じかん]がかかっても毎日[まいにち]続[つづ]ければ、必[かなら]ず効果[こうか]が出[で]ます。', '몇 번을 실패해도 그 경험은 결코 헛되지 않습니다. 열심히 노력했는데도 바로 결과가 나오지 않으면 분해서 포기하고 싶어지지요. 하지만 설령 시간이 걸리더라도 매일 계속하면 반드시 효과가 나타납니다.'],
+        [
+          ['한자 읽기', '「品質」의 올바른 읽기는?', 'ひんしつ|こうか|くろう|しゃざい', 0, '品質(ひんしつ)는 품질입니다.'],
+          ['한자 읽기', '「悔しい」의 올바른 읽기와 뜻은?', 'くやしい(분하다)|うらやましい(부럽다)|きびしい(엄격하다)|やさしい(다정하다)', 0, '悔しい(くやしい)는 분하다입니다.'],
+          ['문형 접속', '「아무리 바빠도(忙しい + ても)」 올바른 형태는?', '忙しいても|忙しくても|忙しでも|忙しかったても', 1, 'い형용사 い→くても = 忙しくても입니다.'],
+          ['문형 접속', '「비가 와도(雨 + でも)」 올바른 형태는?', '雨ても|雨でも|雨なでも|雨のでも', 1, '명사 + でも = 雨でも입니다.'],
+          ['유사 구별', '빈칸에 알맞은 것은? いくら( )、思い出せません。(생각해도)', '考えても|考えたのに|考えるけれど|考えるので', 0, 'いくら(아무리)는 반드시 ~ても와 호응합니다.'],
+          ['유사 구별', '「예약했는데도 기다렸다(불만·기정사실)」: 予約した( )待たされました。', 'のに|ても|でも|ながら', 0, '이미 일어난 사실에 대한 아쉬움·불만은 のに입니다.'],
+          ['문맥 어휘', '「헛되다 / 낭비」를 뜻하는 な형용사는?', '無駄|苦労|効果|品質', 0, '無駄(むだ)가 헛됨/낭비입니다.'],
+          ['한자 읽기', '「謝る(사과하다)」의 올바른 읽기는?', 'あやまる|ゆるす|がんばる|さがす', 0, '謝る(あやまる)가 사과하다입니다.'],
+          ['문맥 어휘', '「용서하다」를 뜻하는 동사는?', '許す|謝る|諦める|押す', 0, '許す(ゆるす)가 용서하다입니다.'],
+          ['한자 읽기', '「苦労」의 올바른 읽기는?', 'くろう|こうか|けっか|きょり', 0, '苦労(くろう)는 고생/수고입니다.']
+        ]
+      ),
+
+      P(18, 2, '추측과 가능성 (~かもしれない / ~でしょう)', '보통체 + かもしれない / でしょう',
+        [
+          '부사|もしかしたら|어쩌면/혹시|~かもしれない 짝꿍', '부사|おそらく|아마/십중팔구|~でしょう 짝꿍', '부사|きっと|분명히/틀림없이|강한 확신 추측', '부사|まさか|설마|강한 의심·부정',
+          '명사|可能性[かのうせい]|가능성|可能性がある', '명사|確率[かくりつ]|확률|降水確率', '명사|結果[けっか]|결과|合格の結果', '명사|予想[よそう]|예상|予想どおり',
+          '명사|地震[じしん]|지진|地震が起きる', '명사|渋滞[じゅうたい]|정체|渋滞に巻き込まれる', '명사|忘れ物[わすれもの]|분실물/두고 온 물건|忘れ物に気づく', '명사|間違い[まちがい]|실수/틀림|間違いかもしれない',
+          '명사|秘密[ひみつ]|비밀|知っているかもしれない', '명사|成功[せいこう]|성공|きっと成功する', '명사|将来[しょうらい]|장래|将来変わる', '1그룹 동사|降[ふ]る|내리다|雪が降るかもしれない',
+          '2그룹 동사|遅[おく]れる|늦다|遅れるかもしれない', '1그룹 동사|間に合[まにあ]う|시간에 맞다|間に合うでしょう', '2그룹 동사|変[か]わる|변하다|予定が変わる', '1그룹 동사|勝[か]つ|이기다|きっと勝つ',
+          '2그룹 동사|負[ま]ける|지다|勝つ 반대', '2그룹 동사|晴[は]れる|개다|午後は晴れるでしょう', '1그룹 동사|曇[くも]る|흐리다|曇るでしょう', '문형|〜かもしれない|~일지도 모른다|낮은 가능성(약 30~50%)', '문형|〜でしょう|~일 것입니다|높은 가능성(약 70~80%)'
+        ],
+        [
+          ['1. ~かもしれない (불확실한 가능성: ~일지도 모른다)', '[동사/い형용사 보통체] + かもしれない  |  [명사/な형용사 어간(だ 생략!)] + かもしれない', '확신도는 낮지만(약 30~50%) 그런 가능성이 있을 때 씁니다. **もしかしたら(어쩌면)**와 자주 짝을 이룹니다.', '명사·な형용사 뒤에는 **だ를 빼고** 바로 붙입니다! (× 雨だかもしれない → ⭕ 雨かもしれない)', [
+            ['정중체', 'もしかしたら、午後[ごご]から雨[あめ]が降[ふ]るかもしれません。', '어쩌면 오후부터 비가 올지도 모릅니다.'],
+            ['보통체', 'この計算[けいさん]、ちょっと間違[まちが]いかもしれないよ。', '이 계산, 좀 틀렸을지도 몰라.']
+          ]],
+          ['2. ~でしょう / ~だろう (근거 있는 추측: ~일 것입니다)', '[동사/い형용사 보통체 / 명사·な어간(だ 생략!)] + でしょう(반말: だろう)', 'かもしれない보다 훨씬 확신이 높은 추측(70~80%)이나 일기예보·뉴스에서 씁니다. 끝을 올리면 동의 확인("~이지요?")이 됩니다.', '명사·な형용사 앞 だ 탈락 동일! (⭕ 明日も晴れでしょう / ❌ 晴れだでしょう)', [
+            ['정중체', 'おそらく明日[あした]の試合[しあい]は日本[にほん]が勝[か]つでしょう。', '아마 내일 시합은 일본이 이길 것입니다.'],
+            ['보통체', '君[きみ]ならきっと合格[ごうかく]するだろう。', '너라면 분명 합격할 거야.']
+          ]]
+        ],
+        [
+          ['渋滞[じゅうたい]しているので、飛行機[ひこうき]に間[ま]に合[あ]わないかもしれません。', '교통 체증이라 비행기 시간에 못 맞출지도 모릅니다.', 'ない+かもしれない'],
+          ['今夜[こんや]は気温[きおん]が下[さ]がって、雪[ゆき]が降[ふ]るでしょう。', '오늘 밤은 기온이 내려가서 눈이 올 것입니다.', '일기예보 でしょう'],
+          ['まさか、今日[きょう]が試験[しけん]の日[ひ]だなんて嘘[うそ]でしょう？', '설마 오늘이 시험 날이라니 거짓말이죠?', '동의 확인 でしょう？'],
+          ['この計画[けいけく]が成功[せいこう]する可能性[かのうせい]は高[たか]いでしょう。', '이 계획이 성공할 가능성은 높을 것입니다.', '可能性+でしょう']
+        ],
+        ['주말 등산 날씨 예상', '天気予報[てんきよほう]によると、土曜日[どようび]の午前[ごぜん]は曇[くも]りですが、午後[ごご]からは晴[は]れるでしょう。ただ、山[やま]の上[うえ]は風[かぜ]が強[つよ]いので、もしかしたらとても寒[さむ]いかもしれません。念[ねん]のため温[あたた]かい服[ふく]を持[も]って行[い]けば、きっと快適[かいてき]に過[す]ごせるでしょう。', '일기예보에 따르면 토요일 오전은 흐리지만 오후부터는 맑을 것입니다. 다만 산 위는 바람이 강해서 어쩌면 아주 추울지도 모릅니다. 혹시 모르니 따뜻한 옷을 챙겨 가면 분명 쾌적하게 보낼 수 있을 것입니다.'],
+        [
+          ['한자 읽기', '「確率」의 올바른 읽기는?', 'かくりつ|かのうせい|よそう|まちがい', 0, '確率(かくりつ)는 확률입니다.'],
+          ['한자 읽기', '「忘れ物」의 올바른 읽기는?', 'わすれもの|たてもの|くだもの|のみもの', 0, '忘れ物(わすれもの)는 두고 온 물건/분실물입니다.'],
+          ['문형 접속', '「내일은 비일지도 모릅니다」 올바른 접속은?', '雨だかもしれません|雨かもしれません|雨なかもしれません|雨のかもしれません', 1, '명사·な형용사 + かもしれない는 だ를 뺍니다.'],
+          ['문형 접속', '「여기는 조용할 것입니다」 올바른 접속은?', '静かでしょう|静かだでしょう|静かなでしょう|静かのでしょう', 0, 'な형용사 어간 + でしょう입니다.'],
+          ['유사 구별', '부사 「もしかしたら(어쩌면)」와 가장 잘 어울리는 문장 끝은?', '~かもしれません|~てください|~ましょう|~てはいけません', 0, 'もしかしたら는 ~かもしれない와 호응합니다.'],
+          ['유사 구별', '부사 「きっと(분명히)」와 어울리는 높은 확신 추측은?', '~でしょう|~かもしれない|~なくてもいい|~ないで', 0, 'きっと는 ~でしょう(~だろう)와 호응합니다.'],
+          ['문맥 어휘', '「勝つ(이기다)」의 반대말은?', '負ける|遅れる|晴れる|曇る', 0, '負ける(まける)가 지다입니다.'],
+          ['문맥 어휘', '「설마」를 뜻하는 부사는?', 'まさか|おそらく|きっと|もしかしたら', 0, 'まさか가 설마입니다.'],
+          ['한자 읽기', '「可能性」의 올바른 읽기는?', 'かのうせい|かくりつ|けっか|せいこう', 0, '可能性(かのうせい)입니다.'],
+          ['문형 구별', '「でしょう」의 반말(보통체) 형태는?', 'だろう|だそう|だはず|だよう', 0, 'でしょう의 보통체는 だろう입니다.']
+        ]
+      ),
+
+      P(19, 2, '비교 심화 (~ほど~ない / ~と同じくらい)', 'AほどBない / ~に比べて',
+        [
+          '명사|身長[しんちょう]|키(신장)|身長が高い', '명사|速度[そくど]|속도|速度が速い', '명사|面積[めんせき]|면적|面積が広い', '명사|人口[じんこう]|인구|人口が多い',
+          '명사|気温[きおん]|기온|去年より高い', '명사|物価[ぶっか]|물가|物価が高い', '명사|水準[すいじゅん]|수준|水準が高い', '명사|成績[せいせき]|성적|成績が上がる',
+          '명사|実力[じつりょく]|실력|実力がつく', '명사|去年[きょねん]|작년|去年の冬', '명사|今年[ことし]|올해|今年の夏', '명사|昔[むかし]|옛날|昔に比べて',
+          '명사|最近[さいきん]|최근|最近の傾向', '명사|都会[とかい]|도시/도회지|都会は便利', '명사|田舎[いなか]|시골|都会 반대', '명사|海外[かいがい]|해외|海外旅行',
+          '명사|国内[こくない]|국내|国内旅行', 'い형용사|凄[すご]い|굉장하다|思ったほどではない', 'い형용사|珍[めずら]しい|드물다/진귀하다|珍しい料理', 'な형용사|複雑[ふくざつ]|복잡하다|思ったほど複雑じゃない',
+          '2그룹 동사|比[くら]べる|비교하다|~に比べて', '1그룹 동사|変[か]わる|변하다|昔と変わらない', '1그룹 동사|劣[おと]る|뒤떨어지다|劣らない', '문형|〜ほど〜ない|~만큼 ~하지 않다|부정 비교', '문형|〜に比[くら]べて|~에 비해|비교 기준'
+        ],
+        [
+          ['1. AはBほど〜ない (B만큼 ~하지 않다)', '[A は B ほど] + [부정 형용사/동사]', '「올해는 작년만큼 춥지 않아요」처럼 기준 B에 미치지 못함을 나타냅니다. 뒤에는 **반드시 부정**이 옵니다!', '「생각했던 것만큼 어렵지 않아요」 = 思ったほど難しくないです (일상 회화 초빈출!)', [
+            ['정중체', '今年[ことし]の冬[ふゆ]は去年[きょねん]ほど寒[さむ]くないです。', '올해 겨울은 작년만큼 춥지 않습니다.'],
+            ['보통체', 'この試験[しけん]、思[おも]ったほど難[むずか]しくなかったよ。', '이 시험 생각했던 것만큼 어렵지 않았어.']
+          ]],
+          ['2. ~に比べて (~에 비해) & ~と同じくらい (~와 같은 정도로)', '[명사] + に比べて  |  [명사] + と同じくらい', '두 대상을 객관적으로 비교할 때 **~に比べて**(격식·독해 최빈출)를 쓰고, 수준이 비슷할 때는 **~と同じくらい**를 씁니다.', '「옛날에 비해 편리해졌다」 = 昔に比べて便利になった.', [
+            ['정중체', '都会[とかい]に比[くら]べて、田舎[いなか]は静[しず]かで空気[くうき]が綺麗[きれい]です。', '도시에 비해 시골은 조용하고 공기가 맑습니다.'],
+            ['보통체', '弟[おとうと]は私[わたし]と同[おな]じくらい身長[しんちょう]が高[たか]いよ。', '남동생은 나와 같은 정도로 키가 커.']
+          ]]
+        ],
+        [
+          ['東京[とうきょう]の物価[ぶっか]はソウルと同[おな]じくらい高[たか]いです。', '도쿄의 물가는 서울과 같은 정도로 비쌉니다.', 'と同じくらい'],
+          ['昔[むかし]に比[くら]べて、海外[かいがい]旅行[りょこう]がとても簡単[かんたん]になりました。', '옛날에 비해 해외여행이 아주 간단해졌습니다.', 'に比べて'],
+          ['日本語[にほんご]の文法[ぶんぽう]は思[おも]ったほど複雑[ふくざつ]ではありません。', '일본어 문법은 생각했던 것만큼 복잡하지 않습니다.', '思ったほど~ない'],
+          ['国内[こくない]の人口[じんこう]は10年前[ねんまえ]に比[くら]べて少[すこ]し減[へ]りました。', '국내 인구는 10년 전에 비해 조금 줄었습니다.', '人口·に比べて']
+        ],
+        ['도시와 시골 생활 비교', '私[わたし]は昔[むかし]、静[しず]かな田舎[いなか]に住[す]んでいました。都会[とかい]に比[くら]べて店[みせ]は少[すく]ないですが、物価[ぶっか]が安[やす]くて人[ひと]も優[やさ]しいです。都会[とかい]の生活[せいかつ]は便利[べんり]ですが、思[おも]ったほど楽[らく]ではありません。私[わたし]にとっては田舎[いなか]のほうが快適[かいてき]です。', '저는 옛날에 조용한 시골에 살았습니다. 도시에 비해 가게는 적지만 물가가 싸고 사람도 상냥합니다. 도시 생활은 편리하지만 생각했던 것만큼 편하지는 않습니다. 저에게는 시골 쪽이 쾌적합니다.'],
+        [
+          ['한자 읽기', '「田舎」의 올바른 읽기와 뜻은?', 'いなか(시골)|とかい(도시)|かいがい(해외)|こくない(국내)', 0, '田舎(いなか)는 시골(예외 읽기)입니다.'],
+          ['한자 읽기', '「身長」의 올바른 읽기는?', 'しんちょう|じんこう|めんせき|せいせき', 0, '身長(しんちょう)는 키(신장)입니다.'],
+          ['한자 읽기', '「珍しい」의 올바른 읽기와 뜻은?', 'めずらしい(드물다)|ふくざつ(복잡하다)|やさしい(쉽다)|すずしい(선선하다)', 0, '珍しい(めずらしい)입니다.'],
+          ['문형 빈칸', '今年は去年( )暑くないです。(작년만큼 덥지 않다)', 'より|ほど|くらい|まで', 1, '부정 비교(~만큼 ~하지 않다)는 ~ほど~ない입니다.'],
+          ['문형 빈칸', '去年に( )、今年の成績がずっと上がりました。(작년에 비해)', '比べて|ほど|同じ|より', 0, '「~에 비해」는 ~に比べて입니다.'],
+          ['문형 빈칸', '兄は父と( )背が高いです。(아버지와 같은 정도로)', '同じくらい|ほど|比べて|より', 0, '비슷한 수준 비교는 ~と同じくらい입니다.'],
+          ['한자 읽기', '「成績」의 올바른 읽기는?', 'せいせき|じつりょく|すいじゅん|そくど', 0, '成績(せいせき)은 성적입니다.'],
+          ['문맥 어휘', '「都会(도시)」의 반대말은?', '田舎|海外|国内|面積', 0, '田舎(いなか)가 시골입니다.'],
+          ['문맥 어휘', '「복잡하다」를 뜻하는 な형용사는?', '複雑|珍しい|安全|自由', 0, '複雑(ふくざつ)입니다.'],
+          ['유사 구별', '「思ったほど(생각했던 것만큼)」 뒤에 자연스럽게 이어지는 말은?', '難しくないです|難しいです|難しすぎます|難しいでしょう', 0, '~ほど 뒤에는 부정(~ない)이 호응합니다.']
+        ]
+      ),
+
+      P(20, 2, '목적 표현 (~ために / ~ように)', '의지동사 ために vs 무의지·가능 ように',
+        [
+          '명사|目的[もくてき]|목적|旅行の目的', '명사|健康[けんこう]|건강|健康のために', '명사|平和[へいわ]|평화|世界平和', '명사|環境[かんきょう]|환경|環境を守る',
+          '명사|安全[あんぜん]|안전|安全のため', '명사|家族[かぞく]|가족|家族のために働く', '명사|試験[しけん]|시험|合格のため', '명사|将来[しょうらい]|장래|将来のために',
+          '1그룹 동사|叶[かな]う|(꿈이) 이루어지다|夢が叶う', '2그룹 동사|叶[かな]える|(꿈을) 이루다|夢を叶える', '2그룹 동사|見[み]える|보이다(무의지)|よく見えるように', '2그룹 동사|聞[き]こえる|들리다(무의지)|聞こえるように',
+          '1그룹 동사|分[わ]かる|알다/이해되다(무의지)|分かるように', '1그룹 동사|届[とど]く|닿다/도착하다(무의지)|届くように', '1그룹 동사|治[なお]る|낫다(무의지)|早く治るように', '1그룹 동사|間に合[まにあ]う|제때 대다|間に合うように',
+          '2그룹 동사|忘[わす]れる|잊다|忘れないように', '2그룹 동사|遅[おく]れる|늦다|遅れないように', '1그룹 동사|風邪[かぜ]をひく|감기에 걸리다|ひかないように', '2그룹 동사|貯[た]める|(돈을) 모으다|お金を貯める',
+          '1그룹 동사|買[か]う|사다(의지)|家を買うために', '1그룹 동사|建[た]てる|(집을) 짓다|家を建てる', '3그룹 동사|運動[うんどう]する|운동하다|健康のため運動', '문형|〜ために|~하기 위해(의지)|명사+の/의지동사', '문형|〜ように|~하도록(무의지·가능·부정)|가능형/ない형+ように'
+        ],
+        [
+          ['1. ~ために (의지적 목적: ~하기 위해서)', '[의지동사 사전형 / 명사+の] + ために', '내 의지로 직접 행동해서 이루는 목표(집을 사기 위해, 가족을 위해)에 씁니다. 앞뒤 문장의 **주어가 같아야** 합니다!', '명사 뒤에는 반드시 **の**를 붙입니다! (健康のために 건강을 위해, 留学のために 유학을 위해)', [
+            ['정중체', '日本[にほん]へ留学[りゅうがく]するために、毎日[まいにち]お金[かね]を貯[た]めています。', '일본으로 유학 가기 위해 매일 돈을 모으고 있습니다.'],
+            ['보통체', '家族[かぞく]のために一生懸命[いっしょうけんめい]働[はたら]くよ。', '가족을 위해 열심히 일할 거야.']
+          ]],
+          ['2. ~ように (무의지·가능·부정 목적: ~하도록 / ~하지 않도록)', '[가능형 / 무의지동사(見える·分かる·治る) / ない형] + ように', 'JLPT N4~N3 문법 시험 1순위 단골! ① 가능형(話せるように), ② 무의지동사(よく見えるように), ③ 부정 목적(忘れないように) 앞에는 ために(❌)가 아니라 반드시 **ように(⭕)**를 씁니다!', '× 忘れないためにメモします → ⭕ 忘れない**ように**メモします! (ない형 뒤는 무조건 ように!)', [
+            ['정중체', '忘[わす]れないように、すぐノートにメモしておきます。', '잊지 않도록 바로 노트에 메모해 두겠습니다.'],
+            ['보통체', '日本語[にほんご]が上手[じょうず]に話[はな]せるように、毎日[まいにち]練習[れんしゅう]してるよ。', '일본어를 잘 말할 수 있도록 매일 연습하고 있어.']
+          ]]
+        ],
+        [
+          ['後[うし]ろの席[せき]の人[ひと]にも聞[き]こえるように、大[おお]きな声[こえ]で話[はな]しました。', '뒷자리 사람에게도 들리도록 큰 목소리로 말했습니다.', '聞こえる(무의지)+ように'],
+          ['風邪[かぜ]をひかないように、温[あたた]かい服[ふく]を着[き]てください。', '감기에 걸리지 않도록 따뜻한 옷을 입으세요.', 'ない형+ように'],
+          ['自分[じぶん]の店[みせ]を持[も]つために、料理[りょうり]の勉強[べんきょう]をしています。', '자신의 가게를 갖기 위해 요리 공부를 하고 있습니다.', '의지동사+ために'],
+          ['早[はや]く風邪[かぜ]が治[なお]るように、今日[きょう]はゆっくり休[やす]みます。', '빨리 감기가 낫도록 오늘은 푹 쉬겠습니다.', '治る(무의지)+ように']
+        ],
+        ['유학 준비 일기', '私[わたし]は来年[らいねん]日本[にほん]へ留学[りゅうがく]するために、アルバイトでお金[かね]を貯[た]めています。現地[げんち]の授業[じゅぎょう]がしっかり分[わ]かるように、毎日[まいにち]ニュースを聞[き]いています。また、大切[たいせつ]な単語[たんご]を忘[わす]れないように、寝[ね]る前[まえ]に必[かなら]ず復習[ふくしゅう]しています。夢[ゆめ]を叶[かな]えるために頑張[がんば]ります。', '저는 내년 일본 유학을 위해 아르바이트로 돈을 모으고 있습니다. 현지 수업이 잘 이해되도록 매일 뉴스를 듣고 있습니다. 또 중요한 단어를 잊지 않도록 자기 전에 반드시 복습합니다. 꿈을 이루기 위해 힘내겠습니다.'],
+        [
+          ['유사 구별', '「잊지 않도록 메모한다」: 忘れない( )メモします。', 'ために|ように|ので|から', 1, '부정(ない형) 목적은 무조건 ように입니다.'],
+          ['유사 구별', '「잘 보이도록 앞으로 갔다」: よく見える( )前に行きました。', 'ために|ように|ほど|だけ', 1, '見える(무의지동사) 뒤에는 ように입니다.'],
+          ['유사 구별', '「일본어를 말할 수 있도록 공부한다」: 話せる( )勉強します。', 'ために|ように|のに|ても', 1, '가능형(話せる) 뒤에는 ように입니다.'],
+          ['유사 구별', '「건강을 위해 매일 걷는다」: 健康の( )毎日歩きます。', 'ように|ために|ほど|くらい', 1, '명사 + のために입니다.'],
+          ['유사 구별', '「집을 사기 위해 돈을 모은다」: 家を買う( )お金を貯めます。', 'ために|ように|ので|ても', 0, '의지동사(買う) + ために입니다.'],
+          ['한자 읽기', '「環境」의 올바른 읽기는?', 'かんきょう|へいわ|もくてき|あんぜん', 0, '環境(かんきょう)는 환경입니다.'],
+          ['한자 읽기', '「貯める(모으다)」의 올바른 읽기는?', 'ためる|たてる|かなう|とどく', 0, '貯める(ためる)가 모으다입니다.'],
+          ['한자 읽기', '「叶う(이루어지다)」의 올바른 읽기는?', 'かなう|なおる|わかる|ひく', 0, '夢が叶う(かなう)입니다.'],
+          ['문맥 어휘', '「감기에 걸리다」의 올바른 표현은?', '風邪をひく|風邪を取る|風邪をかける|風邪を消す', 0, '風邪をひく(감기에 걸리다)입니다.'],
+          ['문맥 어휘', '「평화」를 뜻하는 한자어는?', '平和|環境|目的|安全', 0, '平和(へいわ)입니다.']
+        ]
+      ),
+
+      P(21, 3, '자타동사 짝꿍 완전 정복 1', '開く/開ける · 閉まる/閉める · つく/つける',
+        [
+          '자동사(1)|開[あ]く|(문이) 열리다|ドアが開く', '타동사(2)|開[あ]ける|(문을) 열다|ドアを開ける', '자동사(1)|閉[し]まる|(문이) 닫히다|ドアが閉まる', '타동사(2)|閉[し]める|(문을) 닫다|ドアを閉める',
+          '자동사(1)|つく|(불이) 켜지다|電気がつく', '타동사(2)|つける|(불을) 켜다|電気をつける', '자동사(2)|消[き]える|(불이) 꺼지다|電気が消える', '타동사(1)|消[け]す|(불을) 끄다|電気を消す',
+          '자동사(1)|入[はい]る|들어가다|部屋に入る', '타동사(2)|入[い]れる|넣다|カバンに入れる', '자동사(2)|出[で]る|나가다/나오다|部屋を出る', '타동사(1)|出[だ]す|꺼내다/내다|財布を出す',
+          '자동사(1)|止[と]まる|멈추다|車が止まる', '타동사(2)|止[と]める|세우다/멈추게 하다|車を止める', '자동사(1)|並[なら]ぶ|줄 서다|人が並ぶ', '타동사(2)|並[なら]べる|진열하다/세워두다|皿を並べる',
+          '자동사(1)|集[あつ]まる|모이다|人が集まる', '타동사(2)|集[あつ]める|모으다|切手を集める', '자동사(1)|見[み]つかる|발견되다|鍵が見つかる', '타동사(2)|見[み]つける|찾아내다|鍵を見つける',
+          '명사|自動ドア[じどうドア]|자동문|自動で開く', '명사|照明[しょうめい]|조명|照明がつく', '명사|信号[しんごう]|신호등|赤信号で止まる', '명사|ゴミ|쓰레기|ゴミを出す', '명사|切手[きって]|우표|切手を集める'
+        ],
+        [
+          ['1. 자동사(が + 상태) vs 타동사(を + 행위) 황금 공식', '자동사: [사물 + が + 자동사] (저절로/상태)  |  타동사: [사람 + は + 사물 + を + 타동사] (행위)', 'JLPT N4~N3에서 가장 많이 출제되는 어휘·문법 킬러 파트입니다! 앞 조사가 **が**이면 자동사, **を**이면 타동사를 고르는 것이 기본 원칙입니다.', '자동사+ている(ドアが開いている 문이 열려 있다) vs 타동사+てある(ドアが開けてある 누군가 문을 열어 두었다)!', [
+            ['자동사', 'あ、自動[じどう]ドアが開[あ]きました。電気[でんき]もついています。', '아, 자동문이 열렸습니다. 불도 켜져 있습니다.'],
+            ['타동사', '暑[あつ]いので、窓[まど]を開[あ]けてエアコンをつけました。', '더워서 창문을 열고 에어컨을 켰습니다.']
+          ]],
+          ['2. 형태 암기 공식 (ある/まる → 자동사, える/す → 타동사)', '-ar- 계열(閉まる·止まる·集まる·見つかる) = 자동사  |  -s- 계열(消す·出す) = 타동사', '일일이 외우기 힘들 때 어미 패턴을 보세요! **まる(閉まる·止まる·集まる)**로 끝나면 100% 자동사, **す(消す·出す)**로 끝나면 100% 타동사입니다.', '例: 消える(꺼지다) ↔ 消す(끄다) / 出る(나오다) ↔ 出す(꺼내다)', [
+            ['자동사', 'なくした鍵[かぎ]がやっと見[み]つかりました！', '잃어버린 열쇠가 드디어 발견되었습니다!'],
+            ['타동사', '駅[えき]の近[ちか]くで安[やす]いホテルを見[み]つけました。', '역 근처에서 저렴한 호텔을 찾아냈습니다.']
+          ]]
+        ],
+        [
+          ['赤[あか]信号[しんごう]でバスが止[と]まりました。', '빨간 신호등에서 버스가 멈췄습니다.', '자동사 止まる'],
+          ['駐車場[ちゅうしゃじょう]に車[くるま]を止[と]めてから買[か]い物[もの]に行[い]きます。', '주차장에 차를 세우고 나서 쇼핑하러 갑니다.', '타동사 止める'],
+          ['突然[とつぜん]停電[ていでん]して、部屋[へや]の照明[しょうめい]が全部[ぜんぶ]消[き]えました。', '갑자기 정전되어 방의 조명이 전부 꺼졌습니다.', '자동사 消える'],
+          ['火曜日[かようび]の朝[あさ]にゴミを出[だ]さなければなりません。', '화요일 아침에 쓰레기를 내놓아야 합니다.', '타동사 出す']
+        ],
+        ['사무실 퇴근 체크', '最後[さいご]に事務所[じむしょ]を出[で]る人[ひと]は、まずすべての窓[まど]がしっかり閉[し]まっているか確認[かくにん]してください。もし開[あ]いていたら閉[し]めてください。次[つぎ]に、パソコンと照明[しょうめい]の電気[でんき]を全部[ぜんぶ]消[け]します。最後[さいご]に鍵[かぎ]をかけて、ドアが閉[し]まったことを確[たし]かめて帰[かえ]ります。', '마지막에 사무실을 나가는 사람은 먼저 모든 창문이 단단히 닫혀 있는지 확인해 주세요. 만약 열려 있으면 닫아 주세요. 다음으로 컴퓨터와 조명 불을 전부 끕니다. 마지막에 열쇠를 잠그고 문이 닫힌 것을 확인하고 귀가합니다.'],
+        [
+          ['자타 구별', 'ドア( )閉まりました。(자동사)', 'が|を|に|で', 0, '閉まる는 자동사이므로 조사 が를 씁니다.'],
+          ['자타 구별', '寒いので窓を( )。(닫다·타동사)', '閉まりました|閉めました|開きました|消えました', 1, '조사 を가 있으므로 타동사 閉めました입니다.'],
+          ['자타 구별', '停電で部屋の電気が( )。(꺼지다·자동사)', '消しました|消えました|つけました|つきました', 1, '電気が + 자동사 消えました입니다.'],
+          ['자타 구별', 'なくした財布が交番で( )。(발견되다·자동사)', '見つけました|見つかりました|集めました|並べました', 1, '財布が + 자동사 見つかりました입니다.'],
+          ['자타 구별', 'カバンにパスポートを( )。(넣다·타동사)', '入りました|入れました|出ました|出しました', 1, '조사 を + 타동사 入れました입니다.'],
+          ['자타 구별', '駅前にたくさんの人が( )。(모이다·자동사)', '集まりました|集めました|並べました|止めました', 0, '人が + 자동사 集まりました입니다.'],
+          ['자타 구별', '駐車場に車を( )。(세우다·타동사)', '止まりました|止めました|並びました|開きました', 1, '車を + 타동사 止めました입니다.'],
+          ['한자 읽기', '「照明」의 올바른 읽기는?', 'しょうめい|しんごう|きって|じどう', 0, '照明(しょうめい)은 조명입니다.'],
+          ['한자 읽기', '「切手」의 올바른 읽기와 뜻은?', 'きって(우표)|きっぷ(표)|ゴミ(쓰레기)|まど(창문)', 0, '切手(きって)는 우표, 切符(きっぷ)는 승차권입니다.'],
+          ['유사 구별', '「아, 불이 켜져 있네요(눈앞 상태)」에 알맞은 것은?', '電気がついています|電気をつけています|電気が消します|電気を消えます', 0, '자연 상태 묘사는 [자동사 + ている]입니다.']
+        ]
+      ),
+
+      P(22, 3, '자타동사 짝꿍 완전 정복 2', '始まる/始める · 変わる/変える · 落ちる/落とす',
+        [
+          '자동사(1)|始[はじ]まる|시작되다|授業が始まる', '타동사(2)|始[はじ]める|시작하다|勉強を始める', '자동사(1)|変[か]わる|변하다/바뀌다|予定が変わる', '타동사(2)|変[か]える|바꾸다|予定を変える',
+          '자동사(2)|落[お]ちる|떨어지다|葉が落ちる', '타동사(1)|落[お]とす|떨어뜨리다|財布を落とす', '자동사(1)|決[き]まる|정해지다|日程が決まる', '타동사(2)|決[き]める|정하다|日程を決める',
+          '자동사(2)|壊[こわ]れる|고장 나다/부서지다|時計が壊れる', '타동사(1)|壊[こわ]す|망가뜨리다|時計を壊す', '자동사(2)|割[わ]れる|깨지다|コップが割れる', '타동사(1)|割[わ]る|깨뜨리다|コップを割る',
+          '자동사(2)|折[お]れる|부러지다|枝が折れる', '타동사(1)|折[お]る|꺾다/접다|紙を折る', '자동사(1)|上[あ]がる|오르다|物価が上がる', '타동사(2)|上[あ]げる|올리다|手を上げる',
+          '자동사(1)|下[さ]がる|내려가다|熱が下がる', '타동사(2)|下[さ]げる|내리다/낮추다|値段を下げる', '자동사(2)|続[つづ]く|계속되다|雨が続く', '타동사(2)|続[つづ]ける|계속하다|努力を続ける',
+          '명사|日程[にってい]|일정|日程が決まる', '명사|時計[とけい]|시계|時計が壊れた', '명사|熱[ねつ]|열(체온)|熱が下がる', '명사|価格[かかく]|가격|価格が上がる', '명사|スピード|속도|スピードを上げる'
+        ],
+        [
+          ['1. 상태 변화 자타동사 (決まる/決める · 変わる/変える · 上がる/上げる)', '자동사(가변 결과): 決まる·変わる·上がる·下がる  |  타동사(행위): 決める·変える·上げる·下げる', '「일정이 정해졌다(수동적·결과)」 = 日程が**決まった**, 「내가 일정을 정했다(능동적)」 = 日程を**決めた**처럼 화자의 시점에 따라 선택합니다.', '「열이 내렸다」 = 熱が下がった(⭕) / 「가격을 내렸다」 = 値段を下げた(⭕)', [
+            ['자동사', 'やっと旅行[りょこう]の日程[にってい]が決[き]まりました！', '드디어 여행 일정이 정해졌습니다!'],
+            ['타동사', '雨[あめ]なので、今日[きょう]の予定[よてい]を変[か]えましょう。', '비가 오니까 오늘 예정을 바꿉시다.']
+          ]],
+          ['2. 파손·낙하 자타동사 (落ちる/落とす · 壊れる/壊す · 割れる/割る)', '자동사: 落ちる·壊れる·割れる·折れる  |  타동사: 落とす·壊す·割る·折る', '사고로 물건이 망가졌을 때 일본인은 자기 실수라도 책임을 부드럽게 표현하기 위해 **자동사(コップが割れちゃった 컵이 깨져 버렸어)**를 매우 자주 씁니다!', '壊す(고장 내다)·落とす(떨어뜨리다)처럼 す로 끝나면 타동사입니다.', [
+            ['자동사', 'スマホが地面[じめん]に落[お]ちて、画面[がめん]が割[わ]れてしまいました。', '스마트폰이 바닥에 떨어져서 화면이 깨져 버렸습니다.'],
+            ['타동사', 'うっかり大切[たいせつ]な時計[とけい]を落[お]として壊[こわ]してしまいました。', '깜빡하고 소중한 시계를 떨어뜨려 망가뜨려 버렸습니다.']
+          ]]
+        ],
+        [
+          ['9時[じ]から試験[しけん]が始[はじ]まります。では、始[はじ]めてください。', '9시부터 시험이 시작됩니다. 그럼 시작해 주세요.', '始まる / 始める'],
+          ['薬[くすり]を飲[の]んだおかげで、やっと熱[ねつ]が下[さ]がりました。', '약을 먹은 덕분에 드디어 열이 내렸습니다.', '下がる(자동사)'],
+          ['最近[さいきん]、いろいろな商品[しょうひん]の価格[かかく]が上[あ]がっています。', '최근 여러 상품의 가격이 오르고 있습니다.', '上がる(자동사)'],
+          ['質問[しつもん]がある人[ひと]は、手[て]を上[あ]げてください。', '질문이 있는 사람은 손을 들어 주세요.', '上げる(타동사)']
+        ],
+        ['출장 일정 변경 안내', '昨日[きのう]まで続[つづ]いていた雨[あめ]がやっと止[や]みました。来週[らいしゅう]の出張[しゅっちょう]の日程[にってい]が少[すこ]し変[か]わりましたので連絡[れんらく]します。会議[かいぎ]は午前[ごぜん]10時[じ]に始[はじ]まることに決[き]まりました。資料[しりょう]の値段[ねだん]を少[すこ]し下[さ]げて、もうすぐ新[あたら]しい計画[けいかく]を始[はじ]める予定[よてい]です。', '어제까지 계속되던 비가 드디어 그쳤습니다. 다음 주 출장 일정이 조금 바뀌어서 연락드립니다. 회의는 오전 10시에 시작하기로 정해졌습니다. 자료의 가격을 조금 낮추고 곧 새 계획을 시작할 예정입니다.'],
+        [
+          ['자타 구별', '9時から授業が( )。(시작되다·자동사)', '始まります|始めます|変わります|変えます', 0, '授業が + 자동사 始まります입니다.'],
+          ['자타 구별', '旅行の日程がやっと( )。(정해지다·자동사)', '決めました|決まりました|上がりました|上げました', 1, '日程が + 자동사 決まりました입니다.'],
+          ['자타 구별', 'うっかり財布を( )。(떨어뜨리다·타동사)', '落ちました|落としました|割れました|壊れました', 1, '財布を + 타동사 落としました입니다.'],
+          ['자타 구별', '地震でお皿が( )。(깨지다·자동사)', '割りました|割れました|折りました|壊しました', 1, 'お皿が + 자동사 割れました입니다.'],
+          ['자타 구별', '薬を飲んで熱が( )。(내리다·자동사)', '下げました|下がりました|上げました|始めました', 1, '熱が + 자동사 下がりました입니다.'],
+          ['자타 구별', '店が商品の値段を( )。(낮추다·타동사)', '下がりました|下げました|上がりました|変わりました', 1, '値段を + 타동사 下げました입니다.'],
+          ['자타 구별', '強風で木の枝が( )。(부러지다·자동사)', '折りました|折れました|割りました|落としました', 1, '枝が + 자동사 折れました입니다.'],
+          ['한자 읽기', '「日程」의 올바른 읽기는?', 'にってい|かかく|とけい|ねつ', 0, '日程(にってい)는 일정입니다.'],
+          ['한자 읽기', '「価格」의 올바른 읽기는?', 'かかく|ぶっか|ねだん|にってい', 0, '価格(かかく)은 가격입니다.'],
+          ['자타 구별', '3日間も雨が( )います。(계속되다·자동사)', '続いて|続けて|変えて|決めて', 0, '雨が + 자동사 続いています입니다.']
+        ]
+      ),
+
+      P(23, 3, '수동형 심화 (피해 수동·무생물 주어)', '간접 피해 수동 / ~によって(발명·작성)',
+        [
+          '1그룹 동사|踏[ふ]む|밟다|足を踏まれた', '1그룹 동사|盗[ぬす]む|훔치다|財布を盗まれた', '1그룹 동사|噛[か]む|물다|犬に噛まれた', '1그룹 동사|叱[しか]る|꾸짖다/혼내다|上司に叱られた',
+          '1그룹 동사|笑[わら]う|웃다/비웃다|みんなに笑われた', '2그룹 동사|褒[ほ]める|칭찬하다|先生に褒められた', '1그룹 동사|誘[さそ]う|권하다/초대하다|友達に誘われた', '1그룹 동사|頼[たの]む|부탁하다|仕事を頼まれた',
+          '1그룹 동사|建[た]てる|짓다/세우다|100年前に建てられた', '1그룹 동사|書[か]く|쓰다/집필하다|有名な作家によって書かれた', '3그룹 동사|発明[はつめい]する|발명하다|発明された', '3그룹 동사|発見[はっけん]する|발견하다|発見された',
+          '3그룹 동사|開催[かいさい]する|개최하다|東京で開催される', '3그룹 동사|輸出[ゆしゅつ]する|수출하다|世界へ輸出される', '3그룹 동사|輸入[ゆにゅう]する|수입하다|海外から輸入される', '3그룹 동사|翻訳[ほんやく]する|번역하다|英語に翻訳された',
+          '명사|満員電車[まんいんでんしゃ]|만원 전철|足を踏まれた', '명사|泥棒[どろぼう]|도둑|泥棒に盗まれた', '명사|作家[さっか]|작가|有名な作家', '명사|歴史[れきし]|역사|長い歴史',
+          '명사|世界[せかい]|세계|世界中で', '명사|大会[たいかい]|대회|国際大会', '명사|製品[せいひん]|제품|日本の製品', '명사|足[あし]|발/다리|足を踏まれる', '문형|〜によって|~에 의해(창작·발명)|행위자 표시'
+        ],
+        [
+          ['1. 간접 피해 수동 (~에게 ~을 당했다)', '[피해자 は] + [가해자 に] + [신체·소유물 を] + [수동형]', '일본어만의 독특한 **피해 수동**! 만원 전철에서 발을 밟히거나(足を踏まれた), 비를 맞거나(雨に降られた), 친구가 먼저 가 버려 곤란할 때 씁니다.', '비가 왔다(雨が降った) vs 비를 맞아 곤란했다(**雨に降られた**)! 자동사도 피해 수동이 됩니다!', [
+            ['정중체', '今朝[けさ]、満員[まんいん]電車[でんしゃ]で足[あし]を踏[ふ]まれました。', '오늘 아침 만원 전철에서 발을 밟혔습니다.'],
+            ['보통체', '傘[かさ]を持[も]っていなかったのに、急[きゅう]に雨[あめ]に降[ふ]られちゃったよ。', '우산도 없었는데 갑자기 비를 맞았어.']
+          ]],
+          ['2. 무생물 주어 수동 & ~によって (발명·건축·집필)', '[작품/건물 は] + [창작자 + によって] + [수동형]', '책·건물·발명품처럼 무생물이 주어일 때, 그걸 만든 사람 뒤에는 に 대신 **によって(~에 의해)**를 씁니다! N3 독해 단골 패턴입니다.', '「이 절은 500년 전에 지어졌다」 = このお寺は500年前に建てられました.', [
+            ['정중체', 'この小説[しょうせつ]は有名[ゆうめい]な作家[さっか]によって書[か]かれました。', '이 소설은 유명한 작가에 의해 쓰였습니다.'],
+            ['뉴스체', '来年[らいねん]の国際[こくさい]大会[たいかい]は東京[とうきょう]で開催[かいさい]されます。', '내년 국제 대회는 도쿄에서 개최됩니다.']
+          ]]
+        ],
+        [
+          ['昨日[きのう]、上司[じょうし]に急[きゅう]な仕事[しごと]を頼[たの]まれて残業[ざんぎょう]しました。', '어제 상사에게 급한 일을 부탁받아 야근했습니다.', '頼まれた'],
+          ['日本の自動車[じどうしゃ]や製品[せいひん]は世界中[せかいじゅう]へ輸出[ゆしゅつ]されています。', '일본의 자동차와 제품은 전 세계로 수출되고 있습니다.', '輸出される'],
+          ['このアニメは30以上[いじょう]の言葉[ことば]に翻訳[ほんやく]されています。', '이 애니메이션은 30개 이상의 언어로 번역되어 있습니다.', '翻訳される'],
+          ['旅行[りょこう]中[ちゅう]に泥棒[どろぼう]に財布[さいふ]を盗[ぬす]まれてしまいました。', '여행 중에 도둑에게 지갑을 도난당해 버렸습니다.', '盗まれた(피해 수동)']
+        ],
+        ['역사적인 도서관 소개', 'この図書館[としょかん]は100年前[ねんまえ]に有名[ゆうめい]な建築家[けんちくか]によって建[た]てられました。中[なか]には世界中[せかいじゅう]から輸入[ゆにゅう]された珍[めずら]しい本[ほん]がたくさん置[お]かれています。毎年[まいとし]秋[あき]にはここで読書[どくしょ]のイベントが開催[かいさい]され、多[おお]くの人[ひと]に愛[あい]されています。', '이 도서관은 100년 전에 유명한 건축가에 의해 지어졌습니다. 안에는 전 세계에서 수입된 진귀한 책이 많이 놓여 있습니다. 매년 가을에는 이곳에서 독서 행사가 개최되어 많은 사람에게 사랑받고 있습니다.'],
+        [
+          ['한자 읽기', '「満員電車」의 올바른 읽기는?', 'まんいんでんしゃ|どろぼう|せいひん|れきし', 0, '満員電車(まんいんでんしゃ)는 만원 전철입니다.'],
+          ['한자 읽기', '「踏む(밟다)」의 수동형(밟히다)은?', '踏まれる|踏める|踏ませる|踏みられる', 0, '1그룹 あ단+れる → 踏まれる입니다.'],
+          ['문형 빈칸', 'この小説は有名な作家( )書かれました。(~에 의해)', 'によって|にとって|について|に対して', 0, '창작·발명·건축의 행위자는 ~によって입니다.'],
+          ['문형 구별', '「갑자기 비를 맞아 곤란했다」 피해 수동 표현은?', '雨に降られました|雨を降りました|雨に降りました|雨が降られました', 0, '자동사 피해 수동: 雨に降られました입니다.'],
+          ['한자 읽기', '「泥棒」의 올바른 읽기와 뜻은?', 'どろぼう(도둑)|さっか(작가)|れきし(역사)|せいひん(제품)', 0, '泥棒(どろぼう)가 도둑입니다.'],
+          ['한자 읽기', '「開催する」의 올바른 읽기는?', 'かいさいする|はつめいする|ゆしゅつする|ゆにゅうする', 0, '開催する(かいさいする)는 개최하다입니다.'],
+          ['문맥 어휘', '「輸出(수출)」의 반대말은?', '輸入|発明|発見|開催', 0, '輸入(ゆにゅう)이 수입입니다.'],
+          ['문형 접속', '「盗む(훔치다)」의 수동형(도난당하다)은?', '盗まれる|盗める|盗ませる|盗みられる', 0, '1그룹 あ단+れる → 盗まれる입니다.'],
+          ['문형 접속', '「建てる(짓다·2그룹)」의 수동형(지어지다)은?', '建てられる|建たれる|建てさせる|建てるれる', 0, '2그룹 る→られる → 建てられる입니다.'],
+          ['문맥 어휘', '「칭찬받았다」의 올바른 수동형은?', '褒められました|叱られました|噛まれました|誘われました', 0, '褒める → 褒められました입니다.']
+        ]
+      ),
+
+      P(24, 3, '사역형과 사역수동형 (~させられる)', '강제·허용 사역 / 어쩔 수 없이 ~하게 되다',
+        [
+          '1그룹 동사|泣[な]く|울다|泣かせる(울리다)', '1그룹 동사|笑[わら]う|웃다|笑わせる(웃기다)', '1그룹 동사|待[ま]つ|기다리다|待たされる(기다리게 되다)', '1그룹 동사|飲[の]む|마시다|飲まされる(억지로 마시다)',
+          '1그룹 동사|買[か]う|사다|買わされる(억지로 사다)', '1그룹 동사|書[か]く|쓰다|書かされる(억지로 쓰다)', '1그룹 동사|歌[うた]う|노래하다|歌わされる', '2그룹 동사|食[た]べる|먹다|食べさせられる',
+          '2그룹 동사|覚[おぼ]える|외우다|覚えさせられる', '2그룹 동사|やめる|그만두다|やめさせられる', '3그룹 동사|出席[しゅっせき]する|출석하다|出席させられる', '3그룹 동사|残業[ざんぎょう]する|야근하다|残業させられる',
+          '3그룹 동사|参加[さんか]する|참가하다|参加させる', '3그룹 동사|我慢[がまん]する|참다|我慢させる', '3그룹 동사|休[やす]む|쉬다|休ませていただけますか', '명사|部長[ぶちょう]|부장|部長に頼まれる',
+          '명사|社長[しゃちょう]|사장|社長の命令', '명사|命令[めいれい]|명령|命令に従う', '명사|宿題[しゅくだい]|숙제|宿題をさせる', '명사|野菜[やさい]|채소/야채|野菜を食べさせる',
+          '명사|病院[びょういん]|병원|早退して病院へ', '명사|早退[そうたい]|조퇴|早退させてください', '명사|休暇[きゅうか]|휴가|休暇を取る', '문형|〜させてください|제가 ~하게 해 주세요|허용 사역', '문형|〜させられる|어쩔 수 없이 ~하게 되다|사역수동(N3 핵심)'
+        ],
+        [
+          ['1. 사역형 (강제: ~시키다 / 허용: ~하게 해 주다)', '1그룹: あ단+せる (行く→行かせる)  |  2그룹: る→させる (食べる→食べさせる)  |  3그룹: させる / 来(こ)させる', '① 윗사람이 아랫사람에게 시킬 때(강제), ② 「제가 ~하게 해 주세요(**~させてください / ~させていただけますか**)」처럼 정중한 허가를 구할 때(허용) 씁니다!', '「조금 쉬게 해 주세요」 = 少し休ませてください (실전 회화·비즈니스 초빈출!)', [
+            ['허용 사역', '体調[たいちょう]が悪[わる]いので、今日[きょう]は早退[そうたい]させていただけますか。', '컨디션이 안 좋아서 오늘은 조퇴하게 해 주실 수 있을까요?'],
+            ['강제 사역', '母[はは]は毎日[まいにち]弟[おとうと]に野菜[やさい]を食[た]べさせています。', '어머니는 매일 남동생에게 채소를 먹이고 있습니다.']
+          ]],
+          ['2. 사역수동형 (~させられる: 억지로/어쩔 수 없이 ~하게 되다)', '1그룹(단축형 빈출!): あ단+される (待つ→待たされる, 飲む→飲まされる) ※す동사는 させられる  |  2그룹: させられる  |  3그룹: させられる', 'JLPT N3 문법 최고 난이도 단골! 내가 원하지 않는데 **남 때문에 억지로 ~하게 되었을 때** 씁니다. 1그룹은 보통 짧게 줄여 **~される**(書かされる, 買わされる)로 말합니다!', '「1시간이나 기다리게 되었다」 = 1時間も待たされました (待つ → 待たされる)', [
+            ['정중체', '人気[にんき]のレストランで1時間[じかん]も待[ま]たされました。', '인기 레스토랑에서 1시간이나 기다리게 되었습니다.'],
+            ['보통체', '昨日[きのう]は部長[ぶちょう]に夜[よる]遅[おそ]くまで残業[ざんぎょう]させられたよ。', '어제는 부장님 때문에 밤늦게까지 억지로 야근했어.']
+          ]]
+        ],
+        [
+          ['すみません、私[わたし]にも少[すこ]し考[かんが]えさせてください。', '죄송하지만 저에게도 조금 생각할 시간을 주세요(생각하게 해 주세요).', '허용 사역'],
+          ['子供[こども]のとき、毎日[まいにち]嫌[きら]いな野菜[やさい]を食[た]べさせられました。', '어렸을 때 매일 싫어하는 채소를 억지로 먹었습니다.', '2그룹 사역수동'],
+          ['飲み会[のみかい]でみんなの前[まえ]で歌[うた]わされて、とても恥[は]ずかしかったです。', '회식에서 모두 앞에서 억지로 노래하게 되어 아주 부끄러웠습니다.', '歌う → 歌わされる'],
+          ['お待[ま]たせいたしました。どうぞ中[なか]へお入[はい]りください。', '기다리시게 해서 죄송합니다. 어서 안으로 들어오세요.', '관용 사역 お待たせ']
+        ],
+        ['바빴던 한 주 일기', '今週[こんしゅう]はとても大変[たいへん]でした。月曜日[げつようび]は急[きゅう]な仕事[しごと]で部長[ぶちょう]に残業[ざんぎょう]させられました。水曜日[すいようび]は病院[びょういん]で2時間[じかん]も待[ま]たされました。少し疲[つか]れたので、明日[あした]は社長[しゃちょう]にお願[ねが]いして、休暇[きゅうか]を取[と]らせていただくつもりです。', '이번 주는 정말 힘들었습니다. 월요일에는 급한 일로 부장님 때문에 야근을 하게 되었습니다. 수요일에는 병원에서 2시간이나 기다렸습니다. 조금 피곤해서 내일은 사장님께 부탁드려 휴가를 쓰게 해 달라고 할 작정입니다.'],
+        [
+          ['문형 접속', '1그룹 「待つ(기다리다)」의 사역수동 단축형(기다리게 되다)은?', '待たされる|待てる|待たせる|待たれる', 0, '1그룹 단축 사역수동은 あ단+される(待たされる)입니다.'],
+          ['문형 접속', '1그룹 「買う(사다)」의 사역수동형은? (う→わ 주의!)', '買あされる|買わされる|買される|買られる', 1, 'う로 끝나는 1그룹은 わ로 바뀌어 買わされる입니다.'],
+          ['문형 접속', '2그룹 「食べる」의 사역수동형(억지로 먹게 되다)은?', '食べされる|食べさせられる|食べらせる|食べさせる', 1, '2그룹은 る→させられる(食べさせられる)입니다.'],
+          ['문형 접속', '3그룹 「残業する」의 사역수동형은?', '残業しられる|残業させられる|残業される|残業させる', 1, 'する → させられる입니다.'],
+          ['유사 구별', '「오늘 조퇴하게 해 주세요」 정중한 허용 요청은?', '早退させてください|早退させられました|早退されました|早退してください', 0, '허용 사역은 [사역형 + てください]입니다.'],
+          ['한자 읽기', '「早退」의 올바른 읽기와 뜻은?', 'そうたい(조퇴)|きゅうか(휴가)|めいれい(명령)|ぶちょう(부장)', 0, '早退(そうたい)는 조퇴입니다.'],
+          ['한자 읽기', '「休暇」의 올바른 읽기는?', 'きゅうか|しゅくだい|やさい|しゃちょう', 0, '休暇(きゅうか)는 휴가입니다.'],
+          ['문맥 어휘', '「野菜」의 올바른 읽기와 뜻은?', 'やさい(채소)|しゅくだい(숙제)|びょういん(병원)|めいれい(명령)', 0, '野菜(やさい)가 채소입니다.'],
+          ['문형 구별', '「お待たせいたしました」의 뜻은?', '오래 기다리셨습니다|기다려 주세요|기다리지 마세요|기다리고 싶습니다', 0, '직역 "기다리시게 했습니다" → "오래 기다리셨습니다"입니다.'],
+          ['한자 읽기', '「命令」의 올바른 읽기는?', 'めいれい|ぶちょう|しゃちょう|そうたい', 0, '命令(めいれい)는 명령입니다.']
+        ]
+      ),
+
+      P(25, 3, '수수 보조동사 경어 확장', '~てさしあげる / ~てくださる / ~ていただく',
+        [
+          '겸양어|さしあげる|드리다(あげる 겸양)|先生にさしあげる', '존경어|くださる|주시다(くれる 존경)|先生がくださる', '겸양어|いただく|받다(もらう 겸양)|先生にいただく', '1그룹 동사|やる|주다(아랫사람·동물·식물)|花に水をやる',
+          '명사|恩師[おんし]|은사님|恩師に会う', '명사|お客様[きゃくさま]|손님(극존칭)|お客様をご案内', '명사|ご親切[しんせつ]|친절하심|ご親切に感謝', '명사|ご協力[きょうりょく]|협조/협력|ご協力いただく',
+          '명사|お土産[みやげ]|선물/기념품|先生にいただく', '명사|推薦状[すいせんじょう]|추천서|推薦状を書いていただく', '명사|アドバイス|조언|アドバイスをくださる', '명사|添削[てんさく]|첨삭|作文を添削する',
+          '명사|作文[さくぶん]|작문/글쓰기|日本語の作文', '명사|資料[しりょう]|자료|資料を送る', '명사|挨拶[あいさつ]|인사|丁寧に挨拶する', '명사|メール|이메일|メールを送る',
+          '3그룹 동사|感謝[かんしゃ]する|감사하다|心より感謝', '3그룹 동사|感激[かんげき]する|감격하다|親切に感激', '3그룹 동사|連絡[れんらく]する|연락하다|ご連絡くださる', '3그룹 동사|確認[かくにん]する|확인하다|ご確認いただく',
+          '3그룹 동사|説明[せつめい]する|설명하다|説明してくださる', '3그룹 동사|案内[あんない]する|안내하다|案内していただく', '명사|花[はな]|꽃|花に水をやる', '명사|犬[いぬ]|강아지/개|犬に餌をやる', '표현|おかげさまで|덕분에(정중)|おかげさまで元気です'
+        ],
+        [
+          ['1. 수수동사 경어 3단계 완벽 대응표', '나→윗사람: さしあげる  |  윗사람→나: くださる(ます형: くださいます!)  |  나←윗사람: いただく', 'N3 경어 파트에서 절대 빠지지 않는 3총사! 특히 **くださる**의 ます형은 くださります(❌)가 아니라 **くださいます(⭕)**입니다.', '동물·식물·어린 동생에게 줄 때는 あげる 대신 **やる**를 씁니다 (花に水をやる 꽃에 물을 주다).', [
+            ['존경 호의', '先生[せんせい]が私[わたし]の作文[さくぶん]を丁寧[ていねい]に添削[てんさく]してくださいました。', '선생님께서 제 작문을 정중하게 첨삭해 주셨습니다.'],
+            ['겸양 감사', '部長[ぶちょう]にとてもいいアドバイスをいただきました。', '부장님께 아주 좋은 조언을 받았습니다.']
+          ]],
+          ['2. ~てくださる vs ~ていただく (주어에 따른 선택!)', '주어가 윗사람(선생님이 ~해 주시다): [先生は/が ~てくださる]  |  주어가 나(내가 윗사람께 ~을 받다): [私は 先生に ~ていただく]', '시험에서 주어가 누구인지, 조사 が/に가 무엇인지가 정답을 가릅니다! **先生「が」→ くださる**, **先生「に」→ いただく**로 1초 만에 판별하세요.', '「선생님께 추천서를 써 받았습니다」 = 先生**に**推薦状を書いて**いただきました**.', [
+            ['주어=나', '恩師[おんし]に留学[りゅうがく]の推薦状[すいせんじょう]を書[か]いていただきました。', '은사님께 유학 추천서를 써 받았습니다.'],
+            ['주어=윗사람', 'お忙[いそが]しい中[なか]、わざわざご連絡[れんらく]くださりありがとうございます。', '바쁘신 와중에 일부러 연락 주셔서 감사합니다.']
+          ]]
+        ],
+        [
+          ['社長[しゃちょう]が駅[えき]まで車[くるま]で送[おく]ってくださいました。', '사장님께서 역까지 차로 배웅해 주셨습니다.', '주어=사장님 → くださる'],
+          ['お客様[きゃくさま]にお茶[ちゃ]を入[い]れてさしあげました。', '손님께 차를 타 드렸습니다.', '나→손님: さしあげる'],
+          ['皆様[みなさま]にご協力[きょうりょく]いただき、無事[ぶじ]にイベントが終[お]わりました。', '여러분께서 협조해 주셔서 무사히 행사가 끝났습니다.', 'ご協力いただく'],
+          ['毎朝[まいあさ]、庭[にわ]の花[はな]に水[みず]をやっています。', '매일 아침 정원의 꽃에 물을 주고 있습니다.', '식물에게: やる']
+        ],
+        ['은사님께 보내는 감사 메일', '田中[たなか]先生[せんせい]、お世話[せわ]になっております。先月[せんげつ]は留学[りゅうがく]の推薦状[すいせんじょう]を書[か]いていただき、本当[ほんとう]にありがとうございました。また、作文[さくぶん]も丁寧[ていねい]に添削[てんさく]してくださり、大変[たいへん]勉強[べんきょう]になりました。おかげさまで無事[ぶじ]に合格[ごうかく]できました。心より感謝[かんしゃ]申[もう]し上[あ]げます。', '다나카 선생님, 늘 신세 지고 있습니다. 지난달에는 유학 추천서를 써 주셔서 정말 감사했습니다. 또한 작문도 정중하게 첨삭해 주셔서 큰 공부가 되었습니다. 덕분에 무사히 합격할 수 있었습니다. 진심으로 감사드립니다.'],
+        [
+          ['문형 구별', '先生「が」親切に教えて( )。(주어=선생님)', 'くださいました|いただきました|さしあげました|やりました', 0, '주어가 윗사람(先生が)이면 존경어 くださる입니다.'],
+          ['문형 구별', '部長「に」資料を送って( )。(조사 に + 주어=나)', 'くださいました|いただきました|さしあげました|くれました', 1, '윗사람에게서(~に) 받은 행위는 いただく입니다.'],
+          ['문형 접속', '「くださる」의 올바른 ます형은?', 'くださります|くださいます|くださます|くだされます', 1, 'くださる는 특수 1그룹으로 くださいます입니다.'],
+          ['문형 구별', '내가 윗사람에게 정중히 물건을 드릴 때 쓰는 겸양어는?', 'さしあげる|くださる|いただく|やる', 0, 'あげる의 겸양어는 さしあげる입니다.'],
+          ['문형 구별', '「꽃에 물을 주다」에 가장 자연스러운 동사는?', 'やる|さしあげる|くださる|いただく', 0, '동물·식물에게 줄 때는 やる를 씁니다.'],
+          ['한자 읽기', '「添削」의 올바른 읽기와 뜻은?', 'てんさく(첨삭)|さくぶん(작문)|あいさつ(인사)|しりょう(자료)', 0, '添削(てんさく)은 첨삭입니다.'],
+          ['한자 읽기', '「推薦状」의 올바른 읽기는?', 'すいせんじょう|おんし|きょうりょく|かんげき', 0, '推薦状(すいせんじょう)는 추천서입니다.'],
+          ['한자 읽기', '「挨拶」의 올바른 읽기는?', 'あいさつ|かんしゃ|かんげき|れんらく', 0, '挨拶(あいさつ)가 인사입니다.'],
+          ['문맥 어휘', '「덕분에(정중한 감사 인사)」에 해당하는 표현은?', 'おかげさまで|せっかく|わざわざ|おそらく', 0, 'おかげさまで입니다.'],
+          ['한자 읽기', '「恩師」의 올바른 읽기는?', 'おんし|ぶちょう|しゃちょう|きゃくさま', 0, '恩師(おんし)가 은사님입니다.']
+        ]
+      )
+    ]);
+        registerPlusLessons([
+      P(26, 3, '조건형 4종 실전 구별 (と·ば·たら·なら)', 'JLPT 단골 조건형 오답 함정 총정리',
+        [
+          '명사|条件[じょうけん]|조건|条件を満たす', '명사|規則[きそく]|규칙|規則を守る', '명사|手順[てじゅん]|절차/순서|手順どおり', '명사|操作[そうさ]|조작/작동|ボタン操作',
+          '명사|電源[でんげん]|전원|電源を入れる', '명사|設定[せってい]|설정|初期設定', '명사|画面[がめん]|화면|画面が変わる', '명사|機能[きのう]|기능|便利な機能',
+          '명사|反応[はんのう]|반응|反応がない', '명사|現象[げんしょう]|현상|自然現象', '명사|発見[はっけん]|발견|意外な発見', '명사|場合[ばあい]|경우|緊急の場合',
+          '명사|現実[げんじつ]|현실|現実を見る', '명사|理想[りそう]|이상|理想と現実', '명사|気温[きおん]|기온|0度以下になる', '명사|氷[こおり]|얼음|氷になる',
+          '1그룹 동사|凍[こお]る|얼다|水が凍る', '2그룹 동사|溶[と]ける|녹다|氷が溶ける', '1그룹 동사|咲[さ]く|(꽃이) 피다|桜が咲く', '1그룹 동사|散[ち]る|(꽃잎이) 지다|桜が散る',
+          '1그룹 동사|回[まわ]す|돌리다|右に回す', '1그룹 동사|押[お]す|누르다|電源を押す', '1그룹 동사|満[み]たす|충족하다|条件を満たす', '부사|もし|만약|~たら/~ば 짝꿍', '부사|万一[まんいち]|만일/혹시라도|万一の場合'
+        ],
+        [
+          ['1. と vs ば vs たら (뒤에 명령·요청이 올 수 있나?)', 'と: 명령·의지·요청 불가(100% 자연·기계 결과)  |  ば: 앞이 상태·동작에 따라 제약  |  たら: 만능(명령·요청·우연 발견 모두 가능!)', 'JLPT에서 가장 많이 파는 함정! 「~하면 ~해 주세요(요청)」나 「문을 열었더니 ~였다(우연 발견)」에는 **たら**가 정답입니다. 반면 「봄이 오면 벚꽃이 핀다(자연법칙)」는 **と**가 가장 자연스럽습니다.', '× 駅に着くと電話してください → ⭕ 駅に着いたら電話してください!', [
+            ['자연법칙 と', '春[はる]になると、あちこちで桜[さくら]が咲[さ]きます。', '봄이 되면 여기저기서 벚꽃이 핍니다.'],
+            ['만능 たら', 'もし時間[じかん]があったら、手伝[てつだ]ってくれますか。', '만약 시간이 있으면 도와줄 수 있나요?']
+          ]],
+          ['2. ば (일반 조건·속담) vs なら (화제·상대 발화 받아치기)', 'ば: [A하면 B하다 (조건 강조, すればするほど)]  |  なら: [A라면 B하세요 (상대 말에 대한 조언·추천)]', '「돈이 있으면 살 텐데(가정)」 = お金があれば買えるのに. 「카메라를 산다면 아키하바라가 좋아요(화제 조언)」 = カメラを買う**なら**秋葉原がいいですよ.', '뒤의 행동이 앞보다 **먼저** 일어날 때는 반드시 **なら**! (日本へ行くなら、出発前に両替しておいたほうがいい)', [
+            ['가정 ば', 'この条件[じょうけん]を満[み]たせば、誰[だれ]でも応募[おうぼ]できます。', '이 조건을 충족하면 누구든지 응모할 수 있습니다.'],
+            ['조언 なら', '日本[にほん]の小説[しょうせつ]を読[よ]むなら、この作家[さっか]がおすすめです。', '일본 소설을 읽는다면 이 작가를 추천합니다.']
+          ]]
+        ],
+        [
+          ['電源[でんげん]ボタンを押[お]すと、画面[がめん]がついて設定[せってい]が始[はじ]まります。', '전원 버튼을 누르면 화면이 켜지고 설정이 시작됩니다.', '기계 작동 と'],
+          ['ドアを開[あ]けたら、外[そと]はもう雪[ゆき]でした。', '문을 열었더니 밖은 벌써 눈이었습니다.', '우연 발견 たら'],
+          ['この機能[きのう]を使[つか]えば、作業[さぎょう]がずっと簡単[かんたん]になります。', '이 기능을 사용하면 작업이 훨씬 간단해집니다.', '일반 조건 ば'],
+          ['万一[まんいち]、機械[きかい]に反応[はんのう]がない場合[ばあい]は受付[うけつけ]へ連絡[れんらく]してください。', '만일 기계에 반응이 없는 경우에는 접수처로 연락해 주세요.', '万一·場合']
+        ],
+        ['계절의 변화와 준비', '気温[きおん]が0度[ど]以下[いか]になると、水[みず]は自然[しぜん]に凍[こお]ります。反対[はんたい]に、暖[あたた]かくなれば氷[こおり]はすぐ溶[と]けます。もし冬[ふゆ]に北海道[ほっかいどう]へ旅行[りょこう]するなら、滑[すべ]りにくい靴[くつ]を準備[じゅんび]しておいたほうがいいです。空港[くうこう]に着[つ]いたら、まず温[あたた]かいコートを着[き]てくださいね。', '기온이 0도 이하가 되면 물은 자연히 법니다. 반대로 따뜻해지면 얼음은 금방 녹습니다. 만약 겨울에 홋카이도로 여행을 간다면 미끄러지지 않는 신발을 미리 준비하는 편이 좋습니다. 공항에 도착하면 먼저 따뜻한 코트를 입으세요.'],
+        [
+          ['유사 구별', '「역을 나오면 전화해 주세요(뒤에 요청)」: 駅を出( )電話してください。', 'たら|と|ば|なら', 0, '뒤에 요청·부탁이 오고 앞이 먼저 일어날 때는 たら입니다.'],
+          ['유사 구별', '「버튼을 오른쪽으로 돌리면 물이 나온다(기계 작동)」: 右に回す( )水が出ます。', 'と|なら|ても|のに', 0, '100% 기계 작동·자연 결과는 と입니다.'],
+          ['유사 구별', '「도쿄에 간다면 출발 전에 예약하세요(뒤가 먼저!)」: 東京へ行く( )、出発前に予約したほうがいいです。', 'なら|たら|と|ば', 0, '조언·화제 조건이자 뒤의 동작이 먼저일 때는 なら입니다.'],
+          ['유사 구별', '「문을 열었더니 친구가 서 있었다(우연 발견)」: ドアを開け( )、友達が立っていました。', 'たら|ば|なら|ても', 0, '우연한 발견(~했더니 ~였다)은 たら입니다.'],
+          ['한자 읽기', '「手順」의 올바른 읽기와 뜻은?', 'てじゅん(절차)|そうさ(조작)|きのう(기능)|ばあい(경우)', 0, '手順(てじゅん)은 절차/순서입니다.'],
+          ['한자 읽기', '「凍る(얼다)」의 올바른 읽기는?', 'こおる|とける|さく|ちる', 0, '凍る(こおる)가 얼다입니다.'],
+          ['한자 읽기', '「桜が散る(벚꽃이 지다)」에서 「散る」의 읽기는?', 'ちる|さく|まわす|みたす', 0, '散る(ちる)가 (꽃잎이) 지다입니다.'],
+          ['문맥 어휘', '「条件を( )(조건을 충족하다)」 빈칸 동사는?', '満たす|回す|押す|凍る', 0, '条件を満たす(みたす)입니다.'],
+          ['한자 읽기', '「万一」의 올바른 읽기는?', 'まんいち|じょうけん|げんじつ|りそう', 0, '万一(まんいち)는 만일/혹시라도입니다.'],
+          ['한자 읽기', '「反応」의 올바른 읽기는?', 'はんのう|げんしょう|きそく|せってい', 0, '反応(はんのう)은 반응입니다.']
+        ]
+      ),
+
+      P(27, 3, '의지형 활용 (~ようと思う / ~ようとする)', '의지형+と思う / ~ようとする(하려 하다)',
+        [
+          '명사|決意[けつい]|결의/결심|固い決意', '명사|挑戦[ちょうせん]|도전|新しい挑戦', '명사|行動[こうどう]|행동|すぐ行動する', '명사|瞬間[しゅんかん]|순간|出ようとした瞬間',
+          '명사|直前[ちょくぜん]|직전|出発の直前', '명사|努力[どりょく]|노력|努力する', '명사|計画[けいかく]|계획|将来の計画', '명사|独立[どくりつ]|독립|会社から独立',
+          '명사|起業[きぎょう]|창업|いつか起業する', '명사|引っ越し[ひっこし]|이사|来月引っ越す', '명사|禁煙[きんえん]|금연|禁煙しようと思う', '명사|ダイエット|다이어트|ダイエットを始める',
+          '1그룹 동사|乗[の]る|타다|乗ろうとした(타려 했다)', '2그룹 동사|出[で]かける|외출하다|出かけようとした', '1그룹 동사|眠[ねむ]る|잠들다|眠ろうとした', '2그룹 동사|諦[あきら]める|포기하다|諦めようとしない',
+          '1그룹 동사|直[なお]す|고치다/수정하다|習慣を直す', '1그룹 동사|減[へ]らす|줄이다(타동사)|出費を減らす', '1그룹 동사|増[ふ]やす|늘리다(타동사)|単語を増やす', '1그룹 동사|頑張[がんば]る|힘내다|頑張ろうと思う',
+          '1그룹 동사|話[はな]す|말하다|話そうとした', '2그룹 동사|起[お]きる|일어나다|起きようとする', '3그룹 동사|参加[さんか]する|참가하다|参加しようと思う', '문형|〜ようと思[おも]う|~하려고 생각하다|의지형 + と思う', '문형|〜ようとする|~하려 하다/막 ~하려는 참|의지형 + とする'
+        ],
+        [
+          ['1. 동사 의지형 + と思う / と思っている (~하려고 생각하다)', '1그룹: う단→お단+う (行く→行こう)  |  2그룹: る→よう (食べる→食べよう)  |  3그룹: しよう / 来(こ)よう', '「~하려고 마음먹다(지금 결정)」는 **~ようと思います**, 「전부터 계속 ~하려고 생각 중이었다(지속 결심)」는 **~ようと思っています**를 씁니다!', '제3자의 생각은 반드시 **~ようと思っている**(진행형)으로만 쓸 수 있습니다! (× 兄は留学しようと思います)', [
+            ['정중체', '来年[らいねん]こそ日本[にほん]へ留学[りゅうがく]しようと思[おも]っています。', '내년이야말로 일본으로 유학 가려고 생각하고 있습니다.'],
+            ['보통체', '健康[けんこう]のために、今日[きょう]から禁煙[きんえん]しようと思[おも]うんだ。', '건강을 위해 오늘부터 금연하려고 해.']
+          ]],
+          ['2. ~ようとする (① 막 ~하려는 순간 / ② ~하려고 시도하다)', '[동사 의지형] + とする / としたとき', '① 「막 집을 나서려던 순간에 비가 왔다」 = 家を出**ようとしたとき**、雨が降ってきた. ② 「아무리 시동을 걸려 해도 안 걸린다」 = かけ**ようとしても**かからない.', '「~ようとしない」는 「전혀 ~하려고 하지 않는다(의지 없음)」라는 N3 빈출 표현입니다!', [
+            ['직전 순간', '電車[でんしゃ]に乗[の]ろうとした瞬間[しゅんかん]、ドアが閉[し]まってしまいました。', '전철을 타려던 순간 문이 닫혀 버렸습니다.'],
+            ['시도·거부', '彼[かれ]は何度[なんど]注意[ちゅうい]しても、悪[わる]い習慣[しゅうかん]を直[なお]そうとしません。', '그는 몇 번 주의해도 나쁜 습관을 고치려고 하지 않습니다.']
+          ]]
+        ],
+        [
+          ['今年[ことし]は毎月[まいつき]の無駄[むだ]な出費[しゅっぴ]を減[へ]らそうと思[おも]っています。', '올해는 매달 불필요한 지출을 줄이려고 생각하고 있습니다.', '減らす→減らそう'],
+          ['そろそろ寝[ね]ようとしたとき、急[きゅう]に友達[ともだち]から電話[でんわ]が鳴[な]りました。', '슬슬 자려고 했을 때 갑자기 친구에게서 전화가 울렸습니다.', '~ようとしたとき'],
+          ['どんなに難[むずか]しくても、最後[さいご]まで諦[あきら]めようとしませんでした。', '아무리 어려워도 끝까지 포기하려 하지 않았습니다.', '~ようとしない'],
+          ['将来[しょうらい]は独立[どくりつ]して、自分[じぶん]の会社[かいしゃ]を起業[きぎょう]しようと思[おも]います。', '장래에는 독립해서 내 회사를 창업하려고 합니다.', '独立·起業']
+        ],
+        ['출근길의 해프닝', '今朝[けさ]、家[いえ]を出[で]かけようとした直前[ちょくぜん]に、急[きゅう]に大雨[おおあめ]が降[ふ]り始[はじ]めました。慌[あわ]てて傘[かさ]を持[も]って駅[えき]まで走[はし]りましたが、電車[でんしゃ]に乗[の]ろうとした瞬間[しゅんかん]にドアが閉[し]まってしまいました。明日[あした]からはもっと早[はや]く起[お]きて行動[こうどう]しようと思[おも]います。', '오늘 아침 집을 나서려던 직전에 갑자기 폭우가 쏟아지기 시작했습니다. 서둘러 우산을 챙겨 역까지 달렸지만 전철을 타려던 순간 문이 닫혀 버렸습니다. 내일부터는 좀 더 일찍 일어나서 행동하려고 생각합니다.'],
+        [
+          ['문형 접속', '1그룹 「買う(사다)」의 올바른 의지형은?', '買よう|買おう|買こう|買ろう', 1, '1그룹 う단→お단+う: 買う → 買おう입니다.'],
+          ['문형 접속', '2그룹 「起きる(일어나다)」의 올바른 의지형은?', '起きおう|起きよう|起ころう|起きろう', 1, '2그룹 る→よう: 起きよう입니다.'],
+          ['문형 접속', '3그룹 「来る(오다)」의 올바른 의지형 읽기는?', 'くよう|きよう|こよう|かよう', 2, '来る의 의지형은 来よう(こよう)입니다.'],
+          ['유사 구별', '제3자(형)의 지속적 결심을 말할 때 올바른 것은? 兄は来年引っ越そうと( )。', '思います|思っています|しました|なりました', 1, '제3자의 생각은 ~ようと思っている로 씁니다.'],
+          ['문형 빈칸', '出かけ( )した瞬間、電話が鳴りました。(막 외출하려던 순간)', 'ようと|ように|ために|そうで', 0, '막 ~하려는 순간은 [의지형 + とした]입니다.'],
+          ['문형 구별', '「그는 전혀 도우려고 하지 않는다」: 彼は手伝おうと( )。', 'しません|思いません|できません|なりません', 0, '의지 없음은 ~ようとしない입니다.'],
+          ['한자 읽기', '「瞬間」과 「直前」의 올바른 읽기는?', 'しゅんかん / ちょくぜん|けつい / こうどう|どくりつ / きぎょう|ちょうせん / きんえん', 0, '瞬間(しゅんかん), 直前(ちょくぜん)입니다.'],
+          ['문맥 어휘', '「줄이다(타동사)」와 「늘리다(타동사)」 짝은?', '減らす / 増やす|減る / 増える|直す / 眠る|乗る / 降りる', 0, '減らす(へらす), 増やす(ふやす)가 타동사입니다.'],
+          ['한자 읽기', '「独立」과 「起業」의 뜻은?', '독립 / 창업|결심 / 도전|금연 / 행동|계획 / 노력', 0, '独立(どくりつ), 起業(きぎょう)입니다.'],
+          ['문맥 어휘', '「습관을 고치다」에 알맞은 동사는?', '直す|減らす|眠る|乗る', 0, '直す(なおす)가 고치다/수정하다입니다.']
+        ]
+      ),
+
+      P(28, 3, '간접 의문문 (~かどうか / 의문사+か)', '~かどうか(인지 아닌지) / 의문사+보통체+か',
+        [
+          '명사|有無[うむ]|유무(있고 없음)|予約の有無', '명사|真実[しんじつ]|진실|真実を知る', '명사|事実[じじつ]|사실|事実かどうか', '명사|正解[せいかい]|정답|正解がわかる',
+          '명사|内容[ないよう]|내용|会議の内容', '명사|詳細[しょうさい]|상세/세부사항|詳細を調べる', '명사|住所[じゅうしょ]|주소|住所を書く', '명사|番号[ばんごう]|번호|電話番号',
+          '명사|料金[りょうきん]|요금|利用料金', '명사|期限[きげん]|기한|有効期限', '명사|在庫[ざいこ]|재고|在庫があるか', '명사|座席[ざせき]|좌석|座席が空いているか',
+          '명사|参加[さんか]|참가|参加できるかどうか', '명사|可否[かひ]|가부(가능 여부)|変更の可否', '2그룹 동사|確[たし]かめる|확인하다|事実かどうか確かめる', '2그룹 동사|調[しら]べる|조사하다/검색하다|何時か調べる',
+          '1그룹 동사|聞[き]く|묻다/듣다|誰が来るか聞く', '2그룹 동사|覚[おぼ]える|기억하다|覚えているか', '2그룹 동사|忘[わす]れる|잊다|どこに置いたか忘れた', '1그룹 동사|分[わ]かる|알다|本当かわからない',
+          '3그룹 동사|確認[かくにん]する|확인하다|在庫を確認する', '3그룹 동사|質問[しつもん]する|질문하다|意味を質問する', '3그룹 동사|迷[まよ]う|망설이다|買うかどうか迷う', '문형|〜かどうか|~인지 아닌지|의문사 없을 때', '문형|의문사+보통체+か|무엇/언제/어디 ~인지|의문사 있을 때'
+        ],
+        [
+          ['1. ~かどうか (~인지 아닌지 — 의문사가 없는 질문)', '[동사/い형용사 보통체 / 명사·な어간(だ 생략!)] + かどうか', '예/아니오로 답할 수 있는 질문을 문장 속에 넣을 때 씁니다. (예: 참가할 수 있는지 없는지 모르겠어요 = 参加できるかどうか分かりません)', '명사·な형용사 뒤에 **だ를 빼는 것**이 핵심 시험 포인트! (× 便利だかどうか → ⭕ 便利かどうか)', [
+            ['정중체', 'この店[みせ]に在庫[ざいこ]があるかどうか、店員[てんいん]に聞[き]いてみます。', '이 가게에 재고가 있는지 없는지 점원에게 물어보겠습니다.'],
+            ['보통체', 'その話[はなし]が本当[ほんとう]かどうか、まだ分[わ]からないよ。', '그 이야기가 진짜인지 아닌지 아직 몰라.']
+          ]],
+          ['2. 의문사 + 보통체 + か (누가·언제·어디·얼마 ~인지)', '[いつ / どこ / 誰 / 何 / いくら] + [보통체(명사·な는 だ 생략)] + か', '문장 안에 의문사가 있으면 かどうか가 아니라 **か**만 붙입니다! (예: 키를 어디에 두었는지 잊어버렸다 = 鍵をどこに置いたか忘れた)', '× いつ始まるかどうか分かりません → ⭕ いつ始まる**か**分かりません! (의문사+かどうか 중복 불가!)', [
+            ['정중체', '明日[あした]の会議[かいぎ]が何時[なんじ]から始[はじ]まるか、確認[かくにん]してください。', '내일 회의가 몇 시부터 시작하는지 확인해 주세요.'],
+            ['보통체', '財布[さいふ]をどこに置[お]いたか忘[わす]れちゃった！', '지갑을 어디에 두었는지 깜빡했어!']
+          ]]
+        ],
+        [
+          ['パソコンを買[か]うかどうか、まだ迷[まよ]っています。', '컴퓨터를 살지 말지 아직 망설이고 있습니다.', '~かどうか迷う'],
+          ['このパスポートの有効[ゆうこう]期限[きげん]がいつまでか、確[たし]かめておきましょう。', '이 여권의 유효기한이 언제까지인지 미리 확인해 둡시다.', 'いつまでか'],
+          ['パーティーに何人[なんにん]くらい参加[さんか]するか教[おし]えてください。', '파티에 몇 명 정도 참가하는지 알려 주세요.', '何人~するか'],
+          ['そのニュースが事実[じじつ]かどうか、詳細[しょうさい]を調[しら]べてみました。', '그 뉴스가 사실인지 아닌지 세부사항을 조사해 보았습니다.', '명사+かどうか']
+        ],
+        ['온라인 쇼핑 전 확인 사항', 'インターネットで商品[しょうひん]を買[か]う前[まえ]に、まず在庫[ざいこ]があるかどうか確認[かくにん]します。次[つぎ]に、送料[そうりょう]を含[ふく]めた料金[りょうきん]がいくらか調[しら]べます。また、サイズや品質[ひんしつ]が本当[ほんとう]に良[よ]いかどうか、他[ほか]の人[ひと]の口コミも読[よ]んでから、買[か]うかどうか決[き]めています。', '인터넷으로 상품을 사기 전에 먼저 재고가 있는지 없는지 확인합니다. 다음으로 배송비를 포함한 요금이 얼마인지 알아봅니다. 또 사이즈나 품질이 정말 좋은지 다른 사람의 후기도 읽어 본 뒤 살지 말지 결정합니다.'],
+        [
+          ['문형 접속', '「이 호텔이 편리한지 아닌지 모릅니다」 올바른 접속은?', '便利だかどうか|便利かどうか|便利なかどうか|便利のかどうか', 1, '명사·な형용사 + かどうか는 だ를 뺍니다.'],
+          ['유사 구별', '「회의가 언제 끝나는지 알려 주세요」 올바른 문장은?', 'いつ終わるかどうか教えてください|いつ終わるか教えてください|いつ終わりますか教えてください|いつ終わるだか教えてください', 1, '의문사(いつ)가 있으면 かどうか가 아니라 か만 붙입니다.'],
+          ['문형 빈칸', '明日、参加できる( )今日中に連絡してください。(인지 아닌지)', 'かどうか|のか|ので|ほど', 0, '의문사 없는 양자택일 간접 의문은 かどうか입니다.'],
+          ['문형 빈칸', '鍵をどこに置いた( )忘れてしまいました。', 'か|かどうか|のを|ことに', 0, '의문사 どこ가 있으므로 か만 씁니다.'],
+          ['한자 읽기', '「有効期限」에서 「期限」의 올바른 읽기는?', 'きげん|りょうきん|じゅうしょ|ないよう', 0, '期限(きげん)은 기한입니다.'],
+          ['한자 읽기', '「詳細」의 올바른 읽기와 뜻은?', 'しょうさい(상세)|せいかい(정답)|しんじつ(진실)|ざせき(좌석)', 0, '詳細(しょうさい)는 상세/세부사항입니다.'],
+          ['한자 읽기', '「料金」과 「住所」의 올바른 읽기는?', 'りょうきん / じゅうしょ|ばんごう / ないよう|うむ / かひ|じじつ / しんじつ', 0, '料金(요금), 住所(주소)입니다.'],
+          ['문맥 어휘', '「살지 말지 망설이고 있다」 빈칸 동사는? 買うかどうか( )います。', '迷って|確かめて|覚えて|届いて', 0, '迷う(まよう)가 망설이다입니다.'],
+          ['한자 읽기', '「座席」의 올바른 읽기는?', 'ざせき|ざいこ|せいかい|じじつ', 0, '座席(ざせき)은 좌석입니다.'],
+          ['문맥 어휘', '「사실인지 확인하다」에 알맞은 2그룹 동사는?', '確かめる|忘れる|迷う|聞く', 0, '確かめる(たしかめる)가 확실히 확인하다입니다.']
+        ]
+      ),
+
+      P(29, 3, '전문·비유 심화 (~ということだ / ~ように)', '~ということだ / ~のように·~のような',
+        [
+          '명사|報道[ほうどう]|보도|ニュースの報道', '명사|発表[はっぴょう]|발표|公式発表', '명사|記事[きじ]|기사|新聞の記事', '명사|噂[うわさ]|소문|噂によると',
+          '명사|伝統[でんとう]|전통|伝統的な料理', '명사|習慣[しゅうかん]|습관/풍습|国の習慣', '명사|例[れい]|예/사례|例を挙げる', '명사|夢[ゆめ]|꿈|夢のような時間',
+          '명사|天使[てんし]|천사|天使のような笑顔', '명사|プロ|프로/전문가|プロのように上手', '명사|子供[こども]|어린이|子供のように喜ぶ', '명사|氷[こおり]|얼음|氷のように冷たい',
+          '명사|雪[ゆき]|눈|雪のように白い', '명사|夏[なつ]|여름|夏のように暑い', '명사|笑顔[えがお]|미소/웃는 얼굴|素敵な笑顔', '명사|性格[せいかく]|성격|優しい性格',
+          '명사|表情[ひょうじょう]|표정|明るい表情', '명사|意味[いみ]|의미/뜻|〜という意味だ', '3그룹 동사|表現[ひょうげん]する|표현하다|感情を表現する', '3그룹 동사|報道[ほうどう]する|보도하다|テレビで報道',
+          '3그룹 동사|発表[はっぴょう]する|발표하다|結果を発表', '1그룹 동사|喜[よろこ]ぶ|기뻐하다|子供のように喜ぶ', '1그룹 동사|泣[な]く|울다|泣くように頼む', '문형|〜ということだ|~라는 것이다(전문/해석)|보통체+ということだ', '문형|〜のように/な|~처럼/~같은(비유·예시)|명사+の+ように/な'
+        ],
+        [
+          ['1. ~ということだ (① 전문: ~라고 한다 / ② 해석: 즉 ~라는 뜻이다)', '[보통체] + ということだ (회화: ~ってことだ)', '① 뉴스·기사·남의 말을 객관적으로 전할 때(~そうだ의 격식체), ② 상대 말이나 표지판의 뜻을 풀어서 「즉 ~라는 말이군요」라고 정리할 때 씁니다.', '「입장 무료라는 뜻이군요」 = 入場無料ということですね.', [
+            ['전문(뉴스)', '新聞[しんぶん]の記事[きじ]によると、来年[らいねん]から料金[りょうきん]が上[あ]がるということです。', '신문 기사에 따르면 내년부터 요금이 오른다고 합니다.'],
+            ['해석·확인', 'つまり、明日[あした]の会議[かいぎ]は中止[ちゅうし]だということですね。', '즉, 내일 회의는 중지라는 말씀이시군요.']
+          ]],
+          ['2. ~のように / ~のような (비유: ~처럼 / 예시: ~와 같은)', '동사·형용사 수식: [명사 + のように]  |  명사 수식: [명사 + のような + 명사]', '① 비유("얼음처럼 차갑다" = 氷のように冷たい, "꿈같은 시간" = 夢のような時間), ② 대표 예시("초밥이나 라멘 같은 일본 요리" = 寿司やラーメンのような日本料理) 두 가지로 쓰입니다.', '뒤에 명사가 오면 **な(のような)**, 동사·형용사가 오면 **に(のように)**!', [
+            ['비유 に', '田中[たなか]さんはプロのようにピアノを弾[ひ]きます。', '다나카 씨는 프로처럼 피아노를 칩니다.'],
+            ['예시 な', '京都[きょうと]や奈良[なら]のような歴史[れきし]のある町[まち]が好[す]きです。', '교토나 나라 같은 역사가 있는 도시를 좋아합니다.']
+          ]]
+        ],
+        [
+          ['今日[きょう]は4月[がつ]なのに、夏[なつ]のように暑[あつ]いですね。', '오늘은 4월인데도 여름처럼 덥네요.', '夏のように'],
+          ['彼女[かのじょ]は子供[こども]のように無邪気[むじゃき]に喜[よろこ]んでいました。', '그녀는 아이처럼 천진난만하게 기뻐하고 있었습니다.', '子供のように'],
+          ['公式[こうしき]発表[はっぴょう]によると、新[あたら]しい駅[えき]は来年[らいねん]春[はる]に開[ひら]くということです。', '공식 발표에 따르면 새 역은 내년 봄에 개통한다고 합니다.', '~ということだ'],
+          ['日本[にほん]での1週間[しゅうかん]は本当[ほんとう]に夢[ゆめ]のような時間[じかん]でした。', '일본에서의 일주일은 정말 꿈같은 시간이었습니다.', '夢のような']
+        ],
+        ['지역 신문 기사', '昨日[きのう]の報道[ほうどう]によると、今年[ことし]の秋[あき]も全国[ぜんこく]からたくさんの観光客[かんこうきゃく]がこの町[まち]を訪[おとず]れるということです。昔[むかし]の伝統[でんとう]が残[のこ]る京都[きょうと]のような雰囲気[ふんいき]が人気[にんき]の理由[りゆう]です。地元[じもと]の人[ひと]たちは「家族[かぞく]のように温[あたた]かく迎[むか]えたい」と笑顔[えがお]で話[はな]しています。', '어제 보도에 따르면 올가을에도 전국에서 많은 관광객이 이 마을을 방문한다고 합니다. 옛 전통이 남아 있는 교토 같은 분위기가 인기의 이유입니다. 현지인들은 "가족처럼 따뜻하게 맞이하고 싶다"며 웃는 얼굴로 말하고 있습니다.'],
+        [
+          ['문형 접속', '「꿈같은 시간」 뒤에 명사가 올 때 올바른 형태는? 夢の( )時間', 'ように|ような|ようだ|ようで', 1, '명사를 꾸밀 때는 のような + 명사입니다.'],
+          ['문형 접속', '「얼음처럼 차갑다」 형용사를 꾸밀 때 올바른 형태는? 氷の( )冷たい', 'ような|ように|ようだ|ようで', 1, '형용사·동사를 꾸밀 때는 のように입니다.'],
+          ['문형 구별', '뉴스 기사를 인용해 「내년 개최된다고 합니다」: 来年開催される( )。', 'ということです|ようなことです|ことだけです|ほどです', 0, '격식 전문(~라고 한다)은 ~ということです입니다.'],
+          ['한자 읽기', '「報道」와 「記事」의 올바른 읽기는?', 'ほうどう / きじ|はっぴょう / でんとう|せいかく / ひょうじょう|えがお / てんし', 0, '報道(ほうどう), 記事(きじ)입니다.'],
+          ['한자 읽기', '「笑顔」의 올바른 읽기와 뜻은?', 'えがお(웃는 얼굴)|ひょうじょう(표정)|せいかく(성격)|でんとう(전통)', 0, '笑顔(えがお)가 웃는 얼굴/미소입니다.'],
+          ['한자 읽기', '「喜ぶ(기뻐하다)」의 올바른 읽기는?', 'よろこぶ|なく|ひょうげんする|はっぴょうする', 0, '喜ぶ(よろこぶ)가 기뻐하다입니다.'],
+          ['문맥 어휘', '「伝統(전통)」의 올바른 읽기는?', 'でんとう|しゅうかん|ほうどう|はっぴょう', 0, '伝統(でんとう)입니다.'],
+          ['문형 빈칸', '「즉, 무료라는 말이군요」: つまり、無料だ( )ですね。', 'ということ|のよう|かどうか|ために', 0, '해석·정리는 ~ということですね입니다.'],
+          ['문맥 어휘', '「표정」과 「성격」의 올바른 한자 짝은?', '表情 / 性格|記事 / 報道|笑顔 / 天使|伝統 / 習慣', 0, '表情(ひょうじょう), 性格(せいかく)입니다.'],
+          ['문형 구별', '「寿司やラーメン( )日本料理が好きです」(예시: ~와 같은)', 'のような|のように|という|かどうか', 0, '명사(日本料理) 앞 예시는 のような입니다.']
+        ]
+      ),
+
+      P(30, 3, '명령·금지체와 표지판·안내문', '명령형 / 사전형+な(금지) / ~こと(규칙)',
+        [
+          '명사|標識[ひょうしき]|표지판|道路標識', '명사|看板[かんばん]|간판|店の看板', '명사|掲示板[けいじばん]|게시판|学校の掲示板', '명사|注意[ちゅうい]|주의|立入禁止に注意',
+          '명사|禁止[きんし]|금지|撮影禁止', '명사|立入禁止[たちいりきんし]|출입 금지|위험 구역 표지판', '명사|通行止[つうこうど]め|통행 금지|공사 구간 표지판', '명사|非常口[ひじょうぐち]|비상구|안전 표지판',
+          '명사|避難[ひなん]|피난/대피|避難する', '명사|危険[きけん]|위험|危険な場所', '명사|規則[きそく]|규칙|寮の規則', '명사|提出[ていしゅつ]|제출|期限内に提出のこと',
+          '명사|厳守[げんしゅ]|엄수|時間厳守', '명사|応援[おうえん]|응원|頑張れ！(힘내라!)', '명사|試合[しあい]|시합/경기|試合に勝て！', '1그룹 동사|逃[に]げる|도망치다/대피하다|逃げろ！',
+          '1그룹 동사|止[と]まれ|멈춰라(표지판)|止まる 명령형', '1그룹 동사|急[いそ]げ|서둘러라|急ぐ 명령형', '1그룹 동사|触[さわ]る|만지다|触るな！(만지지 마!)', '1그룹 동사|捨[す]てる|버리다|ゴミを捨てるな',
+          '1그룹 동사|入[はい]る|들어가다|入るな！(들어오지 마!)', '1그룹 동사|守[まも]る|지키다|規則を守ること', '문형|명령형|1그룹 え단 / 2그룹 ろ|긴급·응원·표지판', '문형|사전형 + な|~하지 마라(강한 금지)|触るな·入るな', '문형|사전형 + こと|~할 것(안내문 규칙)|静かにすること'
+        ],
+        [
+          ['1. 동사 명령형 & 금지형 (사전형 + な)', '명령형: 1그룹 う→え (行け·止まれ) / 2그룹 る→ろ (食べろ·逃げろ) / 3그룹 しろ·来(こ)い  |  금지형: [모든 동사 사전형 + な]', '평소 회화에서 남에게 쓰면 무례하지만, ① 도로 표지판(**止まれ** 멈춰라), ② 재난·위험 상황(**逃げろ!** 대피해!), ③ 스포츠 응원(**頑張れ!** 힘내라!), ④ 금지 표지(**触るな** 만지지 마)를 읽기 위해 반드시 알아야 합니다!', '금지형은 1·2·3그룹 상관없이 무조건 **사전형 + な**! (見るな 보지 마, するな 하지 마, 来るな 오지 마)', [
+            ['표지·응원', '危[あぶ]ない！早[はや]く逃[に]げろ！ / 最後[さいご]まで頑張[がんば]れ！', '위험해! 빨리 피해! / 끝까지 힘내라!'],
+            ['금지 표지', '危険[きけん]！この機械[きかい]には絶対[ぜったい]に触[さわ]るな！', '위험! 이 기계에는 절대 손대지 마라!']
+          ]],
+          ['2. 규칙·지시문의 ~こと (~할 것 / ~하지 말 것)', '긍정 지시: [동사 사전형 + こと]  |  부정 지시: [동사 ない형 + こと]', '학교 게시판·회사 공지·기숙사 규칙처럼 문서로 지시사항을 적을 때 씁니다. (예: 9시까지 제출할 것 = 9時までに提出すること)', '명령형보다 딱딱한 문서체 규정! 시험 독해 공지문 문제에서 자주 등장합니다.', [
+            ['긍정 규칙', '図書館[としょかん]の中[なか]では静[しず]かにすること。', '도서관 안에서는 조용히 할 것.'],
+            ['부정 규칙', 'この場所[ばしょ]にゴミを捨[す]てないこと。', '이 장소에 쓰레기를 버리지 말 것.']
+          ]]
+        ],
+        [
+          ['交差点[こうさてん]の前[まえ]に「止[と]まれ」という道路[どうろ]標識[ひょうしき]があります。', '교차로 앞에 "멈춰라(일시정지)"라는 도로 표지판이 있습니다.', '명령형 止まれ'],
+          ['立入[たちいり]禁止[きんし]の看板[かんばん]があるので、中[なか]に入[はい]らないでください。', '출입 금지 간판이 있으니 안에 들어가지 마세요.', '立入禁止'],
+          ['試験[しけん]の答案[とうあん]には必[かなら]ず黒[くろ]いペンで名前[なまえ]を書[か]くこと。', '시험 답안지에는 반드시 검은 펜으로 이름을 적을 것.', '규칙 ~こと'],
+          ['非常口[ひじょうぐち]の場所[ばしょ]を事前[じぜん]に確認[かくにん]して、緊急[きんきゅう]時[じ]はすぐ避難[ひなん]しろ。', '비상구 위치를 사전에 확인하고 긴급 시에는 즉시 대피하라.', '非常口·避難']
+        ],
+        ['기숙사 게시판 공지', '【寮[りょう]の規則[きそく]・時間[じかん]厳守[げんしゅ]】 1. 夜[よる]11時[じ]以降[いこう]は廊下[ろうか]で大[おお]きな声[こえ]で話[はな]さないこと。 2. ゴミは決[き]められた日[ひ]の朝[あさ]8時[じ]までに出[だ]すこと。 3. 屋上[おくじょう]は危険[きけん]なため立入[たちいり]禁止[きんし]とする。 4. 非常口[ひじょうぐち]の前[まえ]に荷物[にもつ]を置[お]かないこと。', '【기숙사 규칙·시간 엄수】 1. 밤 11시 이후에는 복도에서 큰 소리로 말하지 말 것. 2. 쓰레기는 정해진 날 아침 8시까지 내놓을 것. 3. 옥상은 위험하므로 출입 금지로 한다. 4. 비상구 앞에 짐을 두지 말 것.'],
+        [
+          ['문형 접속', '1그룹 「止まる(멈추다)」의 명령형(도로 표지판)은?', '止まれ|止まろ|止まるな|止まりろ', 0, '1그룹 う단→え단: 止まる → 止まれ입니다.'],
+          ['문형 접속', '2그룹 「逃げる(도망치다)」의 명령형은?', '逃げれ|逃げろ|逃げな|逃げい', 1, '2그룹 る→ろ: 逃げろ입니다.'],
+          ['문형 접속', '3그룹 「来る(오다)」의 명령형(이리 와!) 읽기는?', 'くろ|きろ|こい|くれ', 2, '来る의 명령형은 来い(こい)입니다.'],
+          ['문형 접속', '강한 금지 「버리지 마라(捨てる)」의 올바른 형태는?', '捨てろな|捨てるな|捨てな|捨てないな', 1, '금지형은 모든 그룹 [사전형 + な]입니다.'],
+          ['문형 빈칸', '공지문 「복도에서 뛰지 말 것」: 廊下を走らない( )。', 'こと|もの|はず|わけ', 0, '문서 규칙·지시는 [사전형/ない형 + こと]입니다.'],
+          ['한자 읽기', '「立入禁止」의 올바른 읽기는?', 'たちいりきんし|つうこうどめ|ひじょうぐち|じかんげんしゅ', 0, '立入禁止(たちいりきんし)는 출입 금지입니다.'],
+          ['한자 읽기', '「非常口」의 올바른 읽기와 뜻은?', 'ひじょうぐち(비상구)|ひょうしき(표지판)|かんばん(간판)|けいじばん(게시판)', 0, '非常口(ひじょうぐち)가 비상구입니다.'],
+          ['한자 읽기', '「通行止め」의 뜻은?', '출입 금지|통행 금지|촬영 금지|주차 금지', 1, '通行止め(つうこうどめ)는 통행 금지입니다.'],
+          ['한자 읽기', '「避難」의 올바른 읽기는?', 'ひなん|きけん|ちゅうい|げんしゅ', 0, '避難(ひなん)은 피난/대피입니다.'],
+          ['문맥 어휘', '「게시판」을 뜻하는 한자어는?', '掲示板|看板|標識|非常口', 0, '掲示板(けいじばん)입니다.']
+        ]
+      ),
+
+      P(31, 4, 'N3 필수 문형 1: 강한 확신 (~に違いない)', '~に違いない / ~に決まっている',
+        [
+          '명사|確信[かくしん]|확신|確信がある', '명사|証拠[しょうこ]|증거|はっきりした証拠', '명사|犯人[はんにん]|범인|犯人に違いない', '명사|真相[しんそう]|진상|事件の真相',
+          '명사|事件[じけん]|사건|大きな事件', '명사|評判[ひょうばん]|평판|評判がいい', '명사|優勝[ゆうしょう]|우승|優勝に決まっている', '명사|実力[じつりょく]|실력|実力がある',
+          '명사|才能[さいのう]|재능|音楽の才能', '명사|努力[どりょく]|노력|努力の成果', '명사|成果[せいか]|성과|勉強の成果', '명사|苦労[くろう]|고생|苦労したに違いない',
+          '명사|印象[いんしょう]|인상|いい印象', '명사|秘密[ひみつ]|비밀|秘密があるに違いない', '명사|勘違[かんちが]い|착각/오해|勘違いに違いない', '부사|絶対[ぜったい]に|틀림없이/절대로|~に決まっている 짝꿍',
+          '부사|確実[かくじつ]に|확실히|確実に合格', '부사|明[あき]らかに|명백히|明らかに間違い', 'な형용사|立派[りっぱ]|훌륭하다|立派な人', 'な형용사|不思議[ふしぎ]|신기하다/이상하다|不思議な話',
+          '1그룹 동사|勝[か]つ|이기다|勝つに違いない', '1그룹 동사|喜[よろこ]ぶ|기뻐하다|喜ぶに違いない', '3그룹 동사|成功[せいこう]する|성공하다|成功するに違いない', '문형|〜に違[ちが]いない|~임에 틀림없다|객관·논리적 강한 확신', '문형|〜に決[き]まっている|~임이 틀림없다(뻔하다)|주관적 단정·회화'
+        ],
+        [
+          ['1. ~に違いない (~임에 틀림없다 — 논리적 강한 확신)', '[동사/い형용사 보통체 / 명사·な어간(だ 생략)] + に違いない', 'JLPT N3 문법 1번 타자! 여러 정황이나 근거를 보고 「99% 틀림없이 ~일 것이다」라고 강하게 확신할 때 씁니다.', '명사·な형용사 뒤에 **だ를 생략**합니다! (× 犯人だに違いない → ⭕ 犯人に違いない)', [
+            ['정중체', 'あんなに行列[ぎょうれつ]ができているから、おいしい店[みせ]に違[ちが]いません。', '저렇게 긴 줄이 서 있으니까 맛있는 가게임에 틀림없습니다.'],
+            ['보통체', '毎日[まいにち]あんなに頑張[がんば]ったんだから、合格[ごうかく]するに違[ちが]いないよ。', '매일 저렇게 열심히 했으니 합격할 게 틀림없어.']
+          ]],
+          ['2. ~に決まっている (~임이 뻔하다 — 주관적 강한 단정)', '[동사/い형용사 보통체 / 명사·な어간(だ 생략)] + に決まっている', '~に違いない보다 **화자의 주관적 확신과 감정**이 강하게 담긴 구어체 표현입니다. (예: 안 봐도 뻔해, 당연히 실패할 거야 = 失敗するに決まっている)', '주로 絶対に(절대)·どうせ(어차피) 같은 부사와 잘 어울립니다!', [
+            ['정중체', 'こんなに練習[れんしゅう]しないのでは、試合[しあい]に負[ま]けるに決[き]まっています。', '이렇게 연습을 안 해서는 시합에 질 게 뻔합니다.'],
+            ['보통체', 'このプレゼントを見[み]たら、彼女[かのじょ]は絶対[ぜったい]喜[よろこ]ぶに決[き]まってるよ！', '이 선물을 보면 그녀는 틀림없이 기뻐할 게 뻔해!']
+          ]]
+        ],
+        [
+          ['明[あき]らかに誰[だれ]かの勘違[かんちが]いに違[ちが]いありません。', '명백히 누군가의 착각임에 틀림없습니다.', '명사+に違いない'],
+          ['あの選手[せんしゅ]は才能[さいのう]も実力[じつりょく]もあるので、今年[ことし]も優勝[ゆうしょう]するに違[ちが]いない。', '저 선수는 재능도 실력도 있으므로 올해도 우승할 게 틀림없다.', '동사+に違いない'],
+          ['こんな夜[よる]遅[おそ]くに電話[でんわ]しても、もう寝[ね]ているに決[き]まっているよ。', '이렇게 밤늦게 전화해도 벌써 자고 있을 게 뻔해.', '~に決まっている'],
+          ['初[はじ]めての海外[かいがい]生活[せいかつ]は、最初[さいしょ]はたくさん苦労[くろう]したに違[ちが]いません。', '처음 해 보는 해외 생활은 처음에 많이 고생했음에 틀림없습니다.', '과거 확신 ~たに違いない']
+        ],
+        ['노력의 성과', '友達[ともだち]がN3の試験[しけん]に高得点[こうとくてん]で合格[ごうかく]したという連絡[れんらく]が来[き]ました。彼女[かのじょ]は毎日[まいにち]仕事[しごと]で忙[いそが]しい中[なか]、朝[あさ]早[はや]く起[お]きて勉強[べんきょう]を続[つづ]けていました。きっとたくさんの苦労[くろう]があったに違[ちが]いありません。努力[どりょく]すれば成果[せいか]が出[で]るに決[き]まっていますね。', '친구가 N3 시험에 고득점으로 합격했다는 연락이 왔습니다. 그녀는 매일 일로 바쁜 와중에도 아침 일찍 일어나 공부를 계속했습니다. 분명 많은 고생이 있었음에 틀림없습니다. 노력하면 성과가 나올 게 틀림없네요.'],
+        [
+          ['문형 접속', '「그는 범인임에 틀림없다」 올바른 접속은?', '犯人だに違いない|犯人に違いない|犯人なに違いない|犯人のに違いない', 1, '명사·な어간 + に違いない(だ 생략)입니다.'],
+          ['문형 빈칸', 'こんなに頑張ったんだから、合格するに( )。(틀림없다/뻔하다)', '決まっている|なっている|している|ある', 0, '주관적 강한 단정은 ~に決まっている입니다.'],
+          ['한자 읽기', '「証拠」의 올바른 읽기와 뜻은?', 'しょうこ(증거)|かくしん(확신)|しんそう(진상)|せいか(성과)', 0, '証拠(しょうこ)가 증거입니다.'],
+          ['한자 읽기', '「勘違い」의 올바른 읽기와 뜻은?', 'かんちがい(착각)|ふしぎ(신기함)|りっぱ(훌륭함)|ゆうしょう(우승)', 0, '勘違い(かんちがい)는 착각/오해입니다.'],
+          ['한자 읽기', '「立派」의 올바른 읽기는?', 'りっぱ|ふしぎ|あきらか|かくじつ', 0, '立派(りっぱ)는 훌륭하다입니다.'],
+          ['문맥 어휘', '「명백히」를 뜻하는 부사는?', '明らかに|絶対に|確実に|まさか', 0, '明らかに(あきらかに)입니다.'],
+          ['한자 읽기', '「才能」과 「成果」의 올바른 읽기는?', 'さいのう / せいか|じつりょく / ゆうしょう|いんしょう / じけん|はんにん / しんそう', 0, '才能(さいのう), 成果(せいか)입니다.'],
+          ['유사 구별', '「~임에 틀림없다(확신 99%)」와 가장 뜻이 멀고 확신이 낮은 것은?', '~かもしれない|~に違いない|~に決まっている|~はずだ', 0, '~かもしれない는 30~50%의 낮은 가능성입니다.'],
+          ['문맥 어휘', '「우승」을 뜻하는 한자어는?', '優勝|成果|確信|事件', 0, '優勝(ゆうしょう)입니다.'],
+          ['한자 읽기', '「不思議」의 올바른 읽기는?', 'ふしぎ|りっぱ|かんちがい|いんしょう', 0, '不思議(ふしぎ)는 신기하다/이상하다입니다.']
+        ]
+      ),
+
+      P(32, 4, 'N3 필수 문형 2: 당연·충고 (~ものだ / ~ことだ)', '~ものだ(본성·회상) / ~ことだ(충고)',
+        [
+          '명사|常識[じょうしき]|상식|社会の常識', '명사|本性[ほんせい]|본성|人間の本性', '명사|時代[じだい]|시대|学生時代', '명사|青春[せいしゅん]|청춘|青春の思い出',
+          '명사|故郷[こきょう]|고향|故郷を思い出す', '명사|成長[せいちょう]|성장|子供の成長', '명사|人生[じんせい]|인생|人生とは', '명사|歳月[さいげつ]|세월|歳月が経つ',
+          '명사|忠告[ちゅうこく]|충고|先輩の忠告', '명사|助言[じょげん]|조언|先生の助言', '명사|マナー|매너|礼儀とマナー', '명사|感謝[かんしゃ]|감사|感謝の気持ち',
+          '1그룹 동사|経[た]つ|(시간이) 흐르다|10年が経つ', '1그룹 동사|思[おも]い出[だ]す|떠올리다|昔を思い出す', '1그룹 동사|戻[もど]る|돌아가다|昔に戻る', '1그룹 동사|守[まも]る|지키다|約束を守るものだ',
+          '1그룹 동사|年[とし]を取[と]る|나이를 먹다|年を取ると', '1그룹 동사|忘[わす]れ去[さ]る|완전히 잊다|忘れられない', '2그룹 동사|続[つづ]ける|계속하다|続けることだ', 'い형용사|懐[なつ]かしい|그립다|昔が懐かしい',
+          'い형용사|早[はや]い|빠르다|月日が早い', '부사|よく|자주(과거 회상)|よく遊んだものだ', '부사|やはり|역시|やはり大切だ', '문형|〜ものだ|① 당연·본성 ② 과거 회상(たものだ)|N3 핵심 다의 문형', '문형|〜ことだ|~하는 것이 중요하다(충고)|사전형/ない형 + ことだ'
+        ],
+        [
+          ['1. ~ものだ (① 일반 상식·본성 / ② ~たものだ: 그리운 과거 회상)', '당연·상식: [사전형/ない형 + ものだ]  |  과거 회상: [동사 た형 + ものだ]', '① 「시간이 흐르는 건 정말 빠른 법이다」 = 時間が経つのは早い**ものだ** (일반적 진리·본성). ② 「어릴 적엔 자주 강에서 놀곤 했다」 = 子供のころよく川で遊ん**だものだ** (그리운 과거 습관).', '「~ものではない」는 「(상식적으로) ~하는 게 아니다」라는 일반적 금지/충고입니다! (人の悪口は言うものではない)', [
+            ['상식·본성', '人[ひと]の親切[しんせつ]には感謝[かんしゃ]するものです。', '남의 친절에는 감사하는 법입니다.'],
+            ['과거 회상', '学生[がくせい]時代[じだい]はよく友達[ともだち]と夜遅[よるおそ]くまで話[はな]したものだ。', '학생 시절에는 자주 친구들과 밤늦게까지 이야기하곤 했다.']
+          ]],
+          ['2. ~ことだ (~하는 것이 가장 중요하다 — 구체적 충고·요령)', '[동사 사전형 / ない형] + ことだ', '상대에게 목표 달성을 위한 **구체적인 비결이나 충고**를 줄 때 씁니다. (예: 일본어가 늘고 싶으면 매일 말하는 것이 제일이다 = 毎日話す**ことだ**)', '~ものだ(일반적 도덕·진리) vs ~ことだ(특정 목표를 위한 구체적 조언·요령)!', [
+            ['긍정 충고', '試験[しけん]に合格[ごうかく]したければ、毎日[まいにち]少しずつ続[つづ]けることだ。', '시험에 합격하고 싶다면 매일 조금씩 계속하는 것이 중요하다.'],
+            ['부정 충고', '健康[けんこう]のためには、無理[むり]をしないことです。', '건강을 위해서는 무리하지 않는 것이 제일입니다.']
+          ]]
+        ],
+        [
+          ['時間[じかん]が経[た]つのは本当[ほんとう]に早[はや]いものですね。もう年末[ねんまつ]です。', '시간이 흐르는 건 정말 빠른 법이네요. 벌써 연말입니다.', '감탄·진리 ものだ'],
+          ['昔[むかし]はよく故郷[こきょう]の海[うみ]で泳[およ]いだものだ。今[いま]でも懐[なつ]かしい。', '옛날에는 자주 고향 바다에서 수영하곤 했다. 지금도 그립다.', '회상 たものだ'],
+          ['電車[でんしゃ]の中[なか]で大[おお]きな声[こえ]で電話[でんわ]をするものではない。', '전철 안에서 큰 소리로 전화하는 것이 아니다.', '상식 금지 ものではない'],
+          ['上手[じょうず]になりたいなら、失敗[しっぱい]を恐[おそ]れずどんどん話[はな]すことだよ。', '잘하고 싶다면 실패를 두려워하지 말고 자꾸 말하는 게 최고야.', '충고 ことだ']
+        ],
+        ['고향을 떠올리며', '故郷[こきょう]を離[はな]れてからもう10年[ねん]が経[た]ちました。歳月[さいげつ]が経[た]つのは早[はや]いものです。子供[こども]のころは、夏休[なつやす]みになるとよく兄弟[きょうだい]と山[やま]で遊[あそ]んだものです。大人[おとな]になっても、家族[かぞく]への感謝[かんしゃ]の気持[きも]ちは忘[わす]れないようにすることですね。', '고향을 떠난 지 벌써 10년이 흘렀습니다. 세월이 흐르는 것은 참 빠른 법입니다. 어릴 적에는 여름방학이 되면 자주 형제들과 산에서 놀곤 했습니다. 어른이 되어서도 가족에 대한 감사한 마음은 잊지 않도록 하는 것이 중요하네요.'],
+        [
+          ['문형 구별', '그리운 과거 습관 「어릴 적 자주 이곳에 오곤 했다」: 子供のころよくここへ( )。', '来たものだ|来ることだ|来るものだ|来たことだ', 0, '과거 회상(~하곤 했다)은 [た형 + ものだ]입니다.'],
+          ['유사 구별', '구체적 충고 「건강해지고 싶다면 일찍 자는 것이 제일이다」: 早く寝る( )。', 'ことだ|たものだ|はずだ|せいだ', 0, '목표 달성을 위한 구체적 충고는 [사전형 + ことだ]입니다.'],
+          ['문형 구별', '일반적 도덕·금지 「남 앞에서 거짓말하는 게 아니다」: 嘘をつく( )。', 'ものではない|ことではない|はずではない|わけではない', 0, '상식적 금지(~하는 게 아니다)는 ~ものではない입니다.'],
+          ['한자 읽기', '「故郷」의 올바른 읽기와 뜻은?', 'こきょう(고향)|じだい(시대)|じんせい(인생)|じょうしき(상식)', 0, '故郷(こきょう)가 고향입니다.'],
+          ['한자 읽기', '「懐かしい」의 올바른 읽기와 뜻은?', 'なつかしい(그립다)|くやしい(분하다)|めずらしい(드물다)|きびしい(엄격하다)', 0, '懐かしい(なつかしい)는 그립다입니다.'],
+          ['한자 읽기', '「時間が経つ(시간이 흐르다)」에서 「経つ」의 읽기는?', 'たつ|もどる|まもる|とる', 0, '経つ(たつ)가 (시간이) 흐르다입니다.'],
+          ['문맥 어휘', '「나이를 먹다」의 올바른 일본어 표현은?', '年を取る|年を買う|年を待つ|年を消す', 0, '年を取る(としをとる)입니다.'],
+          ['한자 읽기', '「常識」의 올바른 읽기는?', 'じょうしき|せいちょう|ちゅうこく|じょげん', 0, '常識(じょうしき)이 상식입니다.'],
+          ['문맥 어휘', '「조언」과 「충고」의 한자 짝은?', '助言 / 忠告|成長 / 人生|時代 / 青春|本性 / 常識', 0, '助言(じょげん), 忠告(ちゅうこく)입니다.'],
+          ['문형 빈칸', '「세월이 흐르는 건 정말 빠르구나(감탄·진리)」: 月日が経つのは早い( )だ。', 'もの|こと|ため|ほど', 0, '일반적 진리·감탄은 ~ものだ입니다.']
+        ]
+      ),
+
+      P(33, 4, 'N3 필수 문형 3: 극심한 감정 (~てたまらない)', '~てたまらない / ~てしょうがない',
+        [
+          'い형용사|嬉[うれ]しい|기쁘다|嬉しくてたまらない', 'い형용사|寂[さび]しい|외롭다/쓸쓸하다|寂しくてたまらない', 'い형용사|羨[うらや]ましい|부럽다|羨ましくてしょうがない', 'い형용사|悔[くや]しい|분하다|悔しくてたまらない',
+          'い형용사|眠[ねむ]い|졸리다|眠くてたまらない', 'い형용사|喉[のど]が渇[かわ]く|목이 마르다|喉が渇いてたまらない', 'い형용사|お腹[なか]が空[す]く|배가 고프다|お腹が空いてたまらない', 'い형용사|痒[かゆ]い|가렵다|痒くてたまらない',
+          'い형용사|痛[いた]い|아프다|頭が痛くてたまらない', 'な형용사|心配[しんぱい]|걱정되다|心配でたまらない', 'な형용사|残念[ざんねん]|아쉽다|残念でたまらない', 'な형용사|退屈[たいくつ]|지루하다|退屈でしょうがない',
+          'な형용사|不思議[ふしぎ]|궁금하다/이상하다|不思議でたまらない', '명사|感情[かんじょう]|감정|感情が抑えられない', '명사|不安[ふあん]|불안|不安でたまらない', '명사|期待[きたい]|기대|期待が膨らむ',
+          '명사|緊張[きんちょう]|긴장|緊張する', '명사|感動[かんどう]|감동|感動する', '명사|後悔[こうかい]|후회|後悔する', '명사|我慢[がまん]|인내/참음|我慢できない',
+          '1그룹 동사|会[あ]いたい|만나고 싶다|会いたくてたまらない', '1그룹 동사|気[き]になる|신경 쓰이다/궁금하다|気になってしょうがない', '2그룹 동사|抑[おさ]える|억누르다|感情を抑える', '문형|〜てたまらない|너무 ~해서 견딜 수 없다|감정·생리 현상 강조', '문형|〜てしょうがない|너무 ~해서 어쩔 수 없다|회화체 감정 강조'
+        ],
+        [
+          ['1. ~てたまらない (참을 수 없을 만큼 ~하다)', '동사: [て형 + たまらない]  |  い형용사: [い→くて + たまらない]  |  な형용사: [で + たまらない]', '기쁨·슬픔·그리움 같은 감정이나 졸림·배고픔·통증 같은 생리 현상이 **견딜 수 없을 정도로 극심할 때** 씁니다.', '의지 동사(× 食べてたまらない)는 불가! 반드시 **감정·희망(~たくて)·생리 현상**과 씁니다. (⭕ 食べたくてたまらない 먹고 싶어 죽겠다)', [
+            ['정중체', '試験[しけん]に合格[ごうかく]して、嬉[うれ]しくてたまりません！', '시험에 합격해서 너무 기뻐 견딜 수 없습니다!'],
+            ['보통체', '昨日[きのう]あまり寝[ね]なかったから、今[いま]眠[ねむ]くてたまらないよ。', '어제 별로 못 자서 지금 너무 졸려 죽겠어.']
+          ]],
+          ['2. ~てしょうがない / ~てしかたがない (어쩔 수 없을 만큼 ~하다)', '[て형 / い→くて / な+で] + しょうがない (격식: しかたがない)', '~てたまらない와 거의 같은 뜻으로, 감정이 저절로 솟구쳐 어쩔 수 없음을 나타냅니다. 특히 **気になってしょうがない(신경 쓰여 죽겠다)**는 회화 최빈출 표현입니다!', '「~てならない」는 문어체로 같은 뜻의 N3~N2 문형입니다.', [
+            ['정중체', '試験[しけん]の結果[けっか]が気[き]になってしかたがありません。', '시험 결과가 신경 쓰여서 어쩔 수가 없습니다.'],
+            ['보통체', '一人で旅行[りょこう]している友達[ともだち]が心配[しんぱい]でしょうがないよ。', '혼자 여행 중인 친구가 걱정돼서 어쩔 수가 없어.']
+          ]]
+        ],
+        [
+          ['早[はや]く故郷[こきょう]の家族[かぞく]に会[あ]いたくてたまりません。', '빨리 고향의 가족을 만나고 싶어 견딜 수 없습니다.', '~たくてたまらない'],
+          ['夏[なつ]の暑[あつ]い日[ひ]に歩[ある]きすぎて、喉[のど]が渇[かわ]いてたまらなかったです。', '더운 여름날 너무 많이 걸어서 목이 말라 죽을 뻔했습니다.', '喉が渇く'],
+          ['休[やす]みの日[ひ]に何[なに]も予定[よてい]がないと、退屈[たいくつ]でしょうがないです。', '쉬는 날에 아무 예정이 없으면 지루해서 어쩔 수가 없습니다.', 'な형용사 で+しょうがない'],
+          ['あんなチャンスを逃[のが]してしまって、今[いま]でも悔[くや]しくてたまりません。', '그런 기회를 놓쳐 버려서 지금도 분해 견딜 수 없습니다.', '悔しくてたまらない']
+        ],
+        ['유학 첫 달의 일기', '日本[にほん]へ来[き]て1か月[げつ]が経[た]ちました。最初[さいしょ]は言葉[ことば]もよく通[つう]じず、不安[ふあん]でたまりませんでした。夜[よる]になると家族[かぞく]に会[あ]いたくて、寂[さび]しくてしょうがなかったです。でも、最近[さいきん]は優[やさ]しい友達[ともだち]もできて、毎日[まいにち]の学校[がっこう]が楽[たの]しくてたまりません。', '일본에 온 지 한 달이 지났습니다. 처음에는 말도 잘 안 통해서 불안해 견딜 수 없었습니다. 밤이 되면 가족이 보고 싶고 외로워서 어쩔 수가 없었습니다. 하지만 최근에는 다정한 친구도 생겨서 매일 학교가 즐거워 견딜 수 없습니다.'],
+        [
+          ['문형 접속', '「너무 외로워 견딜 수 없다(寂しい)」 올바른 접속은?', '寂しいたまらない|寂しくてたまらない|寂しでたまらない|寂しくたまらない', 1, 'い형용사는 い→くて + たまらない입니다.'],
+          ['문형 접속', '「걱정돼서 어쩔 수가 없다(心配)」 올바른 접속은?', '心配くてしょうがない|心配でしょうがない|心配なしょうがない|心配にしょうがない', 1, 'な형용사는 で + しょうがない입니다.'],
+          ['유사 구별', '~てたまらない 앞에 올 수 **없는** 어색한 표현은?', '嬉しくてたまらない|食べたくてたまらない|歩いてたまらない|眠くてたまらない', 2, '단순 의지 동작(歩く)은 불가! 감정·희망·생리 현상만 가능합니다.'],
+          ['한자 읽기', '「羨ましい」의 올바른 읽기와 뜻은?', 'うらやましい(부럽다)|さびしい(외롭다)|うれしい(기쁘다)|くやしい(분하다)', 0, '羨ましい(うらやましい)가 부럽다입니다.'],
+          ['한자 읽기', '「退屈」의 올바른 읽기와 뜻은?', 'たいくつ(지루함)|ふあん(불안)|こうかい(후회)|がまん(인내)', 0, '退屈(たいくつ)는 지루함입니다.'],
+          ['한자 읽기', '「喉が渇く(목이 마르다)」에서 「渇く」의 읽기는?', 'かわく|すく|かゆい|おさえる', 0, '渇く(かわく)가 목이 마르다입니다.'],
+          ['문맥 어휘', '「신경 쓰여 죽겠다」: 試験の結果が( )しょうがない。', '気になって|気に入って|気をつけて|気がして', 0, '気(き)になる(신경 쓰이다/궁금하다)입니다.'],
+          ['한자 읽기', '「後悔」의 올바른 읽기는?', 'こうかい|かんどう|きんちょう|きたい', 0, '後悔(こうかい)는 후회입니다.'],
+          ['문맥 어휘', '「감정을 억누르다」에 알맞은 동사는?', '抑える|渇く|空く|喜ぶ', 0, '抑える(おさえる)가 억누르다입니다.'],
+          ['한자 읽기', '「寂しい」의 올바른 읽기는?', 'さびしい|うれしい|かゆい|ねむい', 0, '寂しい(さびしい)가 외롭다/쓸쓸하다입니다.']
+        ]
+      ),
+
+      P(34, 4, 'N3 필수 문형 4: 치우침·추가 (~ばかりか)', '~ばかりか~も / ~てばかりいる',
+        [
+          '명사|ゲーム|게임|ゲームばかりしている', '명사|漫画[まんが]|만화|漫画ばかり読む', '명사|文句[もんく]|불평/불만|文句ばかり言う', '명사|お菓子[かし]|과자|お菓子ばかり食べる',
+          '명사|勉強[べんきょう]|공부|勉強ばかり', '명사|英語[えいご]|영어|英語ばかりか中国語も', '명사|中国語[ちゅうごくご]|중국어|3개 국어', '명사|読書[どくしょ]|독서|読書だけじゃなく',
+          '명사|性格[せいかく]|성격|性格もいい', '명사|頭[あたま]|머리/두뇌|頭がいい', '명사|運動[うんどう]|운동|運動もできる', '명사|給料[きゅうりょう]|급여|給料も安い',
+          '명사|休み[やすみ]|휴일|休みも少ない', '명사|野菜[やさい]|채소|野菜も食べる', '명사|肉[にく]|고기|肉ばかり食べる', '명사|失敗[しっぱい]|실패|失敗ばかりする',
+          '명사|言い訳[いいわけ]|변명|言い訳ばかりする', '명사|遅刻[ちこく]|지각|遅刻ばかりしている', '1그룹 동사|遊[あそ]ぶ|놀다|遊んでばかりいる', '2그룹 동사|寝[ね]る|자다|寝てばかりいる',
+          '1그룹 동사|買[か]う|사다|買ってばかりいる', '1그룹 동사|泣[な]く|울다|泣いてばかりいる', '부사|さらに|게다가/더욱|~ばかりか 호응', '문형|〜ばかりか〜も|~뿐만 아니라 ~도|N3 추가 강조', '문형|〜てばかりいる|맨날 ~만 하고 있다|불만·비판 뉘앙스'
+        ],
+        [
+          ['1. ~ばかりか ~も (~뿐만 아니라 ~도 역시)', '[보통체 / 명사 그대로 / な+な] + ばかりか、〜も', '앞의 사실만으로도 대단하거나 심각한데, 거기에 **더 큰 사실(~も / さえ)**이 덧붙을 때 씁니다. (긍정·부정 모두 가능!)', '「~だけでなく~も」의 한 단계 높은 N3 강조 표현입니다! (例: 英語ばかりか日本語も話せる 영어뿐만 아니라 일본어도 말한다)', [
+            ['긍정 추가', '田中[たなか]さんは頭[あたま]がいいばかりか、性格[せいかく]もとても優[やさ]しいです。', '다나카 씨는 머리가 좋을 뿐만 아니라 성격도 아주 다정합니다.'],
+            ['부정 추가', 'この仕事[しごと]は給料[きゅうりょう]が安[やす]いばかりか、休[やす]みも少[すく]ない。', '이 일은 월급이 적을 뿐만 아니라 휴일도 적다.']
+          ]],
+          ['2. ~てばかりいる (맨날 ~만 하고 있다 — 부정·비판)', '[동사 て형] + ばかりいる', '다른 해야 할 일은 안 하고 **한 가지 행동만 계속 반복하는 모습**에 대해 불만이나 한숨을 표현할 때 씁니다.', '명사 뒤에 붙으면 「명사 + ばかり」(肉ばかり食べる 고기만 먹다), 동사는 「て형 + ばかりいる」(遊んでばかりいる 놀기만 한다)!', [
+            ['정중체', '弟[おとうと]は勉強[べんきょう]もしないで、毎日[まいにち]ゲームをしてばかりいます。', '남동생은 공부도 안 하고 매일 게임만 하고 있습니다.'],
+            ['보통체', '文句[もんく]ばかり言[い]ってないで、自分[じぶん]でやってみなよ！', '불평만 하지 말고 직접 해 봐!']
+          ]]
+        ],
+        [
+          ['彼女[かのじょ]は英語[えいご]ばかりか、日本語[にほんご]も中国語[ちゅうごくご]もペラペラです。', '그녀는 영어뿐만 아니라 일본어도 중국어도 유창합니다.', '명사+ばかりか'],
+          ['テストの前[まえ]なのに、漫画[まんが]を読[よ]んでばかりいて心配[しんぱい]です。', '시험 전인데도 만화만 읽고 있어서 걱정입니다.', '~てばかりいる'],
+          ['失敗[しっぱい]しても言[い]い訳[わけ]ばかりしていては、成長[せいちょう]できません。', '실패해도 변명만 하고 있어서는 성장할 수 없습니다.', '言い訳ばかり'],
+          ['雨[あめ]が降[ふ]ってきたばかりか、強[つよ]い風[かぜ]まで吹[ふ]き始[はじ]めました。', '비가 내리기 시작했을 뿐만 아니라 강한 바람까지 불기 시작했습니다.', '~ばかりか~まで']
+        ],
+        ['건강하지 못한 식습관 반성', '最近[さいきん]、忙[いそが]しいのを理由[りゆう]にコンビニのお菓子[かし]や肉[にく]ばかり食[た]べていました。野菜[やさい]をほとんど食[た]べないばかりか、週末[しゅうまつ]も家[いえ]で寝[ね]てばかりいました。そのせいで体重[たいじゅう]が増[ふ]えたばかりか、すぐ疲[つか]れるようになってしまいました。', '최근 바쁘다는 핑계로 편의점 과자나 고기만 먹었습니다. 채소를 거의 안 먹을 뿐만 아니라 주말에도 집에서 잠만 자고 있었습니다. 그 탓에 체중이 늘었을 뿐만 아니라 금방 피곤해지게 되어 버렸습니다.'],
+        [
+          ['문형 빈칸', '彼は歌が上手な( )、ダンスもプロのように上手いです。(~뿐만 아니라)', 'ばかりか|てばかり|ものか|ことか', 0, '「~뿐만 아니라 ~도」는 ~ばかりか~も입니다.'],
+          ['문형 접속', '「매일 놀기만 하고 있다(遊ぶ)」의 올바른 표현은?', '遊ぶばかりいる|遊んでばかりいる|遊んだばかりいる|遊びばかりいる', 1, '동사 반복 치우침은 [て형 + ばかりいる]입니다.'],
+          ['문형 구별', '~てばかりいる에 담긴 화자의 기본 뉘앙스는?', '불만·한숨·비판|깊은 감사|객관적 뉴스 보도|미래의 희망', 0, '한 가지 행동만 반복하는 데 대한 불만·비판 뉘앙스입니다.'],
+          ['한자 읽기', '「文句」의 올바른 읽기와 뜻은?', 'もんく(불평/불만)|いいわけ(변명)|ちこく(지각)|せいかく(성격)', 0, '文句(もんく)는 불평/트집입니다.'],
+          ['한자 읽기', '「言い訳」의 올바른 읽기와 뜻은?', 'いいわけ(변명)|もんく(불평)|おかし(과자)|どくしょ(독서)', 0, '言い訳(いいわけ)가 변명입니다.'],
+          ['문형 접속', '「~뿐만 아니라」 명사 연결: 英語( )、中国語も話せます。', 'ばかりか|のばかりか|なばかりか|だばかりか', 0, '명사 뒤에는 바로 ばかりか를 붙입니다.'],
+          ['문형 구별', '「어제 막 일본에 도착했다(방금 완료)」는 ~たばかり, 「불평만 하고 있다」는?', '文句を言ってばかりいる|文句を言ったばかりいる|文句を言うばかりか|文句を言わずにいる', 0, 'てばかりいる(치우침) vs たばかり(방금 ~함)를 구분하세요!'],
+          ['문맥 어휘', '「게다가 / 더욱」을 뜻하는 부사는?', 'さらに|まさに|わずか|たった', 0, 'さらに가 "게다가/더욱"입니다.'],
+          ['한자 읽기', '「お菓子」의 올바른 읽기는?', 'おかし|やさい|にく|あたま', 0, 'お菓子(おかし)가 과자입니다.'],
+          ['문맥 어휘', '「고기만 먹는다」: 肉( )食べないで、野菜も食べなさい。', 'ばかり|しか|ほど|より', 0, '한 가지에만 치우쳐 먹음은 肉ばかり입니다.']
+        ]
+      ),
+
+      P(35, 4, 'N3 필수 문형 5: 주제·자격 (~に関して / ~として)', '~に関して / ~について / ~として',
+        [
+          '명사|資格[しかく]|자격|留学生として', '명사|立場[たちば]|입장|親の立場として', '명사|代表[だいひょう]|대표|学校の代表として', '명사|専門[せんもん]|전공/전문|専門家として',
+          '명사|観光客[かんこうきゃく]|관광객|観光客として訪れる', '명사|留学生[りゅうがくせい]|유학생|留学生として学ぶ', '명사|ボランティア|자원봉사|ボランティアとして参加', '명사|お土産[みやげ]|선물/기념품|お土産として買う',
+          '명사|記念[きねん]|기념|記念として残す', '명사|環境問題[かんきょうもんだい]|환경 문제|環境問題に関して', '명사|歴史[れきし]|역사|日本の歴史について', '명사|法律[ほうりつ]|법률|法律に関する本',
+          '명사|政策[せいさく]|정책|新しい政策', '명사|調査[ちょうさ]|조사|意識調査', '명사|研究[けんきゅう]|연구|文化の研究', '명사|情報[じょうほう]|정보|旅行に関する情報',
+          '명사|問い合わせ[といあわせ]|문의|商品に関する問い合わせ', '명사|意見[いけん]|의견|意見交換', '3그룹 동사|調査[ちょうさ]する|조사하다|詳しく調査する', '3그룹 동사|研究[けんきゅう]する|연구하다|大学で研究',
+          '3그룹 동사|活動[かつどう]する|활동하다|ボランティア活動', '3그룹 동사|評価[ひょうか]する|평가하다|高く評価される', '문형|〜に関[かん]して|~에 관해서(격식·폭넓음)|명사+に関して/に関する', '문형|〜について|~에 대해서(직접 주제)|명사+について/についての', '문형|〜として|~로서(자격·입장·명목)|명사+として/としての'
+        ],
+        [
+          ['1. ~に関して (~에 관하여) vs ~について (~에 대하여)', '[명사] + に関して / に関する+명사  |  [명사] + について / についての+명사', '둘 다 주제를 나타내지만, **~に関して**는 훨씬 격식 있는 문어체이며 해당 주제와 **관련된 주변 사항까지 폭넓게** 포함합니다.', '명사 수식 형태 시험 단골! ~について**の**本 vs ~に関す**る**本 (の vs る 차이!)', [
+            ['격식 に関して', 'この商品[しょうひん]に関[かん]するお問[と]い合[あ]わせは、受付[うけつけ]までお願[ねが]いします。', '이 상품에 관한 문의는 접수처로 부탁드립니다.'],
+            ['일반 について', '大学[だいがく]で日本[にほん]の歴史[れきし]と文化[ぶんか]について研究[けんきゅう]しています。', '대학에서 일본의 역사와 문화에 대해 연구하고 있습니다.']
+          ]],
+          ['2. ~として (~로서 — 자격·입장·신분·명목)', '[명사] + として / としての + 명사', '「유학생으로서 일본에 왔다(신분)」, 「기념품으로 샀다(명목)」, 「관광지로 유명하다(역할)」처럼 자격·입장·명목을 나타냅니다.', '「~にとって(~에게 있어서)」와 혼동 주의! (⭕ 留学生**として**参加する 유학생으로서 참가하다)', [
+            ['신분·자격', '来年[らいねん]、大学[だいがく]の代表[だいひょう]として国際[こくさい]会議[かいぎ]に出席[しゅっせき]します。', '내년 대학 대표로서 국제 회의에 출석합니다.'],
+            ['명목·역할', '京都[きょうと]は世界中[せかいじゅう]から人気[にんき]の観光地[かんこうち]として有名[ゆうめい]です。', '교토는 전 세계에서 인기 있는 관광지로서 유명합니다.']
+          ]]
+        ],
+        [
+          ['環境[かんきょう]問題[もんだい]に関[かん]して、いろいろと調査[ちょうさ]を行[おこな]っています。', '환경 문제에 관하여 여러 가지 조사를 진행하고 있습니다.', 'に関して'],
+          ['家族[かぞく]へのお土産[みやげ]として、京都[きょうと]の抹茶[まっちゃ]を買[か]いました。', '가족에게 줄 선물로 교토 말차를 샀습니다.', '명목 として'],
+          ['留学生[りゅうがくせい]としての経験[けいけん]が、今[いま]の仕事[しごと]にとても役立[やくだ]っています。', '유학생으로서의 경험이 지금 일에 아주 도움이 되고 있습니다.', 'としての + 명사'],
+          ['日本[にほん]の法律[ほうりつ]に関[かん]する本[ほん]を図書館[としょかん]で借[か]りました。', '일본 법률에 관한 책을 도서관에서 빌렸습니다.', 'に関する + 명사']
+        ],
+        ['국제 교류 자원봉사 안내', '当[とう]団体[だんたい]では、地域[ちいき]の国際[こくさい]交流[こうりゅう]イベントのスタッフを募集[ぼしゅう]しています。留学生[りゅうがくせい]として日本[にほん]に住[す]んでいる方[かた]も、ボランティアとして自由[じゆう]に参加[さんか]できます。活動[かつどう]内容[ないよう]に関[かん]する詳[くわ]しい情報[じょうほう]やお問い合わせは、ホームページをご確認[かくにん]ください。', '본 단체에서는 지역 국제 교류 이벤트 스태프를 모집하고 있습니다. 유학생으로서 일본에 살고 계신 분도 자원봉사자로서 자유롭게 참가할 수 있습니다. 활동 내용에 관한 자세한 정보나 문의는 홈페이지를 확인해 주십시오.'],
+        [
+          ['문형 접속', '「여행에 관한 정보」 명사를 꾸밀 때 올바른 형태는? 旅行に( )情報', '関して|関する|関しての|関したの', 1, '명사를 꾸밀 때는 [~に関する + 명사]입니다.'],
+          ['문형 빈칸', '私は学校の代表( )この大会に参加しました。(대표로서)', 'として|にとって|によって|に関して', 0, '자격·입장(~로서)은 ~として입니다.'],
+          ['문형 접속', '「유학생으로서의 책임」 명사 수식 형태는? 留学生( )責任', 'として|としての|としてな|とした', 1, '명사를 꾸밀 때는 ~としての + 명사입니다.'],
+          ['유사 구별', '「환경 문제에 대해 조사하다」 빈칸에 들어갈 수 **없는** 것은? 環境問題( )調査する。', 'について|に関して|として|のことを', 2, 'として는 자격/입장이므로 주제 조사 자리에 어색합니다.'],
+          ['한자 읽기', '「問い合わせ」의 올바른 읽기와 뜻은?', 'といあわせ(문의)|ほうりつ(법률)|せいさく(정책)|ちょうさ(조사)', 0, '問い合わせ(といあわせ)가 문의입니다.'],
+          ['한자 읽기', '「法律」과 「情報」의 올바른 읽기는?', 'ほうりつ / じょうほう|けんきゅう / ちょうさ|だいひょう / せんもん|ひょうか / かつどう', 0, '法律(ほうりつ), 情報(じょうほう)입니다.'],
+          ['한자 읽기', '「立場」의 올바른 읽기와 뜻은?', 'たちば(입장)|きねん(기념)|しかく(자격)|せいさく(정책)', 0, '立場(たちば)가 입장입니다.'],
+          ['문맥 어휘', '「높이 평가받다」의 한자어 동사는?', '評価する|調査する|活動する|研究する', 0, '評価(ひょうか)する입니다.'],
+          ['문맥 어휘', '「이 공원은 벚꽃 명소로서 유명합니다」: 桜の名所( )有名です。', 'として|に関して|について|にとって', 0, '역할·자격은 ~として입니다.'],
+          ['한자 읽기', '「専門」의 올바른 읽기는?', 'せんもん|だいひょう|きねん|かつどう', 0, '専門(せんもん)이 전공/전문입니다.']
+        ]
+      )
+    ]);
+        registerPlusLessons([
+      P(36, 4, 'N3 필수 문형 6: 상태 지속 (~まま / ~きり)', '~たまま / ~たきり(~한 채 소식 없음)',
+        [
+          '명사|最後[さいご]|마지막|それを最後に', '명사|音信[おんしん]|소식/연락|音信不通', '명사|連絡[れんらく]|연락|連絡が途絶える', '명사|再会[さいかい]|재회|久しぶりの再会',
+          '명사|別[わか]れ|이별|別れの挨拶', '명사|卒業式[そつぎょうしき]|졸업식|卒業式以来', '명사|留学[りゅうがく]|유학|留学に行ったきり', '명사|出張[しゅっちょう]|출장|出張に出たきり',
+          '명사|入院[にゅういん]|입원|入院したまま', '명사|寝込[ねこ]む|병으로 눕다|寝込んだきり', '명사|放置[ほうち]|방치|そのまま放置', '명사|未開封[みかいふう]|미개봉|未開封のまま',
+          '명사|未使用[みしよう]|미사용|未使用のまま', '명사|現在[げんざい]|현재|現在に至るまで', '명사|記憶[きおく]|기억|昔の記憶', '명사|姿[すがた]|모습|変わらない姿',
+          '1그룹 동사|戻[もど]らない|돌아오지 않다|行ったきり戻らない', '2그룹 동사|起[お]きない|일어나지 않다|寝たきり', '1그룹 동사|貸[か]す|빌려주다|貸したきり', '1그룹 동사|借[か]りる|빌리다|借りたまま',
+          '1그룹 동사|開[あ]けっ放[ぱな]し|열어 둔 채 방치|窓を開けっ放し', '1그룹 동사|別[わか]れる|헤어지다|別れたきり', '부사|ずっと|계속/줄곧|ずっとそのまま', '문형|〜たきり|~한 채로(그 뒤 변화/소식 없음)|동사 た형 + きり', '문형|〜っぱなし|~한 채로 방치(부정 뉘앙스)|ます어간 + っぱなし'
+        ],
+        [
+          ['1. ~たきり (~한 채로 그 뒤로 소식·변화가 없다)', '[동사 た형] + きり(だ)  |  [수량(1·2)] + きり(뿐)', '어떤 동작을 마지막으로 **기대되는 다음 행동(돌아옴·연락·반납 등)이 전혀 일어나지 않고 상태가 멈춰 있음**을 나타냅니다.', '「~たまま」는 일반 상태 유지, 「~たきり」는 **그 일을 끝으로 두 번 다시 ~하지 않음**이라는 아쉬움·단절 뉘앙스입니다!', [
+            ['정중체', '友達[ともだち]は3年前[ねんまえ]にアメリカへ行[い]ったきり、一度[いちど]も戻[もど]ってきません。', '친구는 3년 전에 미국으로 간 채로 한 번도 돌아오지 않습니다.'],
+            ['보통체', '去年[きょねん]本[ほん]を貸[か]したきり、まだ返[かえ]してもらってないんだ。', '작년에 책을 빌려준 채로 아직 못 돌려받았어.']
+          ]],
+          ['2. ~っぱなし (~한 채로 방치하다 — 부주의·비판)', '[동사 ます어간] + っぱなし(だ/にする)', '원래 끄거나 닫거나 치워야 할 것을 **부주의하게 그대로 내버려 둠**을 나타냅니다. (예: つけっぱなし 켜 둔 채 방치, 開けっぱなし 열어 둔 채 방치)', '「~たまま」는 중립적 표현, 「~っぱなし」는 「치우지 않고 방치했다」는 부정적·구어적 뉘앙스가 강합니다!', [
+            ['정중체', '電気[でんき]をつけっぱなしにして出[で]かけてしまいました。', '불을 켜 둔 채 방치하고 외출해 버렸습니다.'],
+            ['보통체', '水[みず]を出[だ]しっぱなしにしないでよ！', '물 틀어 놓은 채로 두지 마!']
+          ]]
+        ],
+        [
+          ['大学[だいがく]の卒業式[そつぎょうしき]で会[あ]ったきり、彼[かれ]とは連絡[れんらく]を取[と]っていません。', '대학 졸업식에서 만난 것을 끝으로 그와는 연락하지 않고 있습니다.', '~たきり'],
+          ['買[か]った服[ふく]を未開封[みかいふう]のままクローゼットに放置[ほうち]していました。', '산 옷을 미개봉 상태로 옷장에 방치하고 있었습니다.', '명사+のまま'],
+          ['1時間[じかん]も満員[まんいん]電車[でんしゃ]で立[た]ちっぱなしだったので、足[あし]が痛[いた]いです。', '1시간이나 만원 전철에서 계속 서 있기만 해서 다리가 아픕니다.', '立ちっぱなし'],
+          ['あの部屋[へや]は2人[ふたり]きりなので、ゆっくり話[はな]せますよ。', '저 방은 단둘뿐이라서 편하게 이야기할 수 있어요.', '수량+きり(뿐)']
+        ],
+        ['오래된 친구와의 재회', '高校[こうこう]を卒業[そつぎょう]して別[わか]れたきり、10年間[ねんかん]も会[あ]っていなかった友達[ともだち]から急[きゅう]に連絡[れんらく]が来[き]ました。昨日[きのう]カフェで再会[さいかい]すると、彼[かれ]は昔[むかし]のままの優[やさ]しい姿[すがた]でした。嬉[うれ]しくて時間[じかん]を忘[わす]れ、コーヒーが冷[さ]めたまま2時間[じかん]も話[はな]し続[つづ]けました。', '고등학교를 졸업하고 헤어진 채로 10년간이나 만나지 못했던 친구에게서 갑자기 연락이 왔습니다. 어제 카페에서 재회하니 그는 옛날 그대로의 다정한 모습이었습니다. 기뻐서 시간 가는 줄 모르고 커피가 식은 채로 2시간이나 계속 이야기했습니다.'],
+        [
+          ['문형 빈칸', '彼は外国へ行った( )、一度も帰ってこない。(간 채로 소식 없음)', 'きり|まま|っぱなし|ばかり', 0, '그 일을 끝으로 돌아오지 않음은 [た형 + きり]입니다.'],
+          ['문형 접속', '「에어컨을 켜 둔 채 방치하다(つける)」: エアコンを( )にする。', 'つけっぱなし|つけたっぱなし|つけるっぱなし|つけてっぱなし', 0, 'ます어간(つけ) + っぱなし입니다.'],
+          ['유사 구별', '「창문을 열어 둔 채 방치해서 혼났다」 부주의·방치 뉘앙스에 가장 알맞은 것은?', '開けっぱなし|開けたきり|開けがち|開けっぽい', 0, '부주의한 방치는 ~っぱなし입니다.'],
+          ['한자 읽기', '「再会」와 「別れ」의 올바른 읽기는?', 'さいかい / わかれ|にゅういん / ほうち|げんざい / すがた|おんしん / きおく', 0, '再会(さいかい), 別れ(わかれ)입니다.'],
+          ['한자 읽기', '「放置」의 올바른 읽기와 뜻은?', 'ほうち(방치)|にゅういん(입원)|みかいふう(미개봉)|すがた(모습)', 0, '放置(ほうち)가 방치입니다.'],
+          ['문형 구별', '「단둘뿐(2人きり)」처럼 수량 뒤에 붙는 きり의 뜻은?', '~뿐(한정)|~마다|~정도|~부터', 0, '수량 + きり는 "오직 ~뿐"이라는 한정입니다.'],
+          ['한자 읽기', '「姿」의 올바른 읽기와 뜻은?', 'すがた(모습)|きおく(기억)|げんざい(현재)|わかれ(이별)', 0, '姿(すがた)는 모습/자태입니다.'],
+          ['문맥 어휘', '「병으로 누워 일어나지 못함」을 뜻하는 표현은?', '寝たきり|立ちっぱなし|座ったまま|歩いたきり', 0, '寝たきり(ねたきり)는 병상에서 못 일어남입니다.'],
+          ['한자 읽기', '「未開封」의 올바른 읽기는?', 'みかいふう|みしよう|おんしん|そつぎょうしき', 0, '未開封(みかいふう)는 미개봉입니다.'],
+          ['문맥 어휘', '「빌려준 채로 못 받았다」: 本を( )返してもらっていない。', '貸したきり|借りたきり|貸すっぱなし|借りるまま', 0, '빌려주다는 貸す → 貸したきり입니다.']
+        ]
+      ),
+
+      P(37, 4, 'N3 필수 문형 7: 경향·느낌 (~がち / ~っぽい)', '~がち(부정 경향) / ~っぽい(~티가 나다)',
+        [
+          '명사|病気[びょうき]|병/질병|病気がち(병치레 잦음)', '명사|曇[くも]り|흐림|曇りがち(흐린 날 많음)', '명사|留守[るす]|부재중(집 비움)|留守がち', '명사|遠慮[えんりょ]|사양/주저함|遠慮がち',
+          '명사|不足[ふそく]|부족|睡眠不足になりがち', '명사|栄養[えいよう]|영양|栄養が偏りがち', '명사|遅刻[ちこく]|지각|遅刻しがち', '명사|欠席[けっせき]|결석|欠席がち',
+          '명사|油[あぶら]|기름|油っぽい(기름지다)', '명사|水[みず]|물|水っぽい(물기가 많다/싱겁다)', '명사|子供[こども]|어린이|子供っぽい(유치하다)', '명사|大人[おとな]|어른|大人っぽい(성숙하다)',
+          '명사|男[おとこ]|남자|男っぽい', '명사|白[しろ]|하양|白っぽい(희끄무레하다)', '명사|黒[くろ]|검정|黒っぽい(거무스름하다)', '명사|安[やす]|쌈|安っぽい(싸구려 티)',
+          '1그룹 동사|忘[わす]れる|잊다|忘れっぽい(건망증)', '1그룹 동사|怒[おこ]る|화내다|怒りっぽい(욱하는 성격)', '1그룹 동사|飽[あ]きる|질리다|飽きっぽい(금방 질림)', '1그룹 동사|偏[かたよ]る|치우치다|栄養が偏る',
+          '1그룹 동사|休[やす]む|쉬다|休みがち', '1그룹 동사|遅[おく]れる|늦다|遅れがち', '1그룹 동사|見落[みお]とす|놓치다/간과하다|見落としがち', '문형|〜がち|~하기 쉽다/자주 ~하다(부정 경향)|명사/ます어간 + がち', '문형|〜っぽい|~스럽다/~티가 나다(い형용사화)|명사/ます어간 + っぽい'
+        ],
+        [
+          ['1. ~がち (~하기 쉽다 / 자주 ~하는 경향이 있다)', '[명사 / 동사 ます어간] + がちだ / がちな+명사 / がちに', '건강이 안 좋거나, 잊어버리거나, 흐린 날이 많은 등 **바람직하지 않은 부정적 경향이 자주 나타남**을 말합니다!', '× 最近は晴れがちです(긍정 ❌) → ⭕ 最近は曇りがちです(부정·우중충 ⭕). 명사 앞은 **がちな**!', [
+            ['정중체', '一人[ひとり]暮[ぐ]らしを始[はじ]めると、栄養[えいよう]が偏[かたよ]りがちになります。', '자취를 시작하면 영양이 치우치기 쉬워집니다.'],
+            ['보통체', '最近[さいきん]忙[いそが]しくて、約束[やくそく]を忘[わす]れがちなんだ。', '최근 바빠서 약속을 자꾸 잊어버리곤 해.']
+          ]],
+          ['2. ~っぽい (~티가 나다 / ~스럽다 / 쉽게 ~하는 성질)', '[명사 / 동사 ます어간 / い형용사 어간] + っぽい (전체가 い형용사!)', '① 색·맛·분위기(油っぽい 기름지다, 子供っぽい 유치하다, 大人っぽい 성숙하다, 安っぽい 싸구려 티), ② 성격적 습성(忘れっぽい 건망증이 심하다, 怒りっぽい 잘 화낸다, 飽きっぽい 금방 질린다).', '전체가 **い형용사**로 활용됩니다! (子供っぽくない, 大人っぽくなった)', [
+            ['정중체', 'この料理[りょうり]は少[すこ]し油[あぶら]っぽいので、お茶[ちゃ]が飲[の]みたいです。', '이 요리는 조금 기름져서 차를 마시고 싶습니다.'],
+            ['보통체', '彼[かれ]はすぐ怒[おこ]るから、ちょっと怒[おこ]りっぽい性格[せいかく]だね。', '그는 금방 화를 내니까 좀 욱하는 성격이네.']
+          ]]
+        ],
+        [
+          ['梅雨[つゆ]の季節[きせつ]は雨[あめ]や曇[くも]りがちの天気[てんき]が続[つづ]きます。', '장마철에는 비가 오거나 흐리기 쉬운 날씨가 계속됩니다.', '曇りがち'],
+          ['あの人[ひと]はまだ中学生[ちゅうがくせい]なのに、話し方[はなしかた]がとても大人[おとな]っぽいです。', '저 사람은 아직 중학생인데도 말투가 아주 어른스럽습니다.', '大人っぽい'],
+          ['私[わたし]は飽[あ]きっぽい性格[せいかく]なので、長[なが]く続[つづ]けるのが苦手[にがて]です。', '저는 금방 질리는 성격이라 오래 계속하는 데 약합니다.', '飽きっぽい'],
+          ['忙[いそが]しいときほど、小[ちい]さなミスを見落[みお]としがちですから気[き]をつけてください。', '바쁠 때일수록 작은 실수를 놓치기 쉬우니 조심하세요.', '見落としがち']
+        ],
+        ['건강과 성격 이야기', '冬[ふゆ]になると寒[さむ]くて外[そと]に出[で]なくなり、運動[うんどう]不足[ぶそく]になりがちです。また、最近[さいきん]は油[あぶら]っぽい食べ物[たべもの]ばかり食[た]べていたので、体調[たいちょう]を崩[くず]して休[やす]みがちでした。飽[あ]きっぽい私[わたし]ですが、今年[ことし]はしっかり健康[けんこう]管理[かんり]を続[つづ]けたいです。', '겨울이 되면 추워서 밖에 안 나가게 되어 운동 부족이 되기 쉽습니다. 또 최근에는 기름진 음식만 먹어서 컨디션이 무너져 자주 쉬곤 했습니다. 금방 질리는 저이지만 올해는 제대로 건강 관리를 계속하고 싶습니다.'],
+        [
+          ['문형 접속', '「최근 지각을 자주 한다(遅刻する)」 올바른 형태는?', '遅刻しがちだ|遅刻するがちだ|遅刻したがちだ|遅刻っぽい', 0, '명사 또는 ます어간 + がち → 遅刻しがちだ입니다.'],
+          ['유사 구별', '「이 수프는 물이 너무 많아서 싱겁다(물기가 많다)」에 알맞은 것은?', '水っぽい|水がち|水向け|水向き', 0, '맛·성질의 느낌은 水っぽい(물기가 많다)입니다.'],
+          ['문형 구별', '「금방 질리는 성격」을 뜻하는 자연스러운 일본어 표현은?', '飽きっぽい|飽きがち|飽きやすい|飽き向き', 0, '성격적 습성(잘 질림·잘 화냄·건망증)은 飽きっぽい·怒りっぽい·忘れっぽい입니다.'],
+          ['유사 구별', '~がち를 쓰기에 **어색한(긍정적)** 문장은?', '最近は病気がちだ|最近は曇りがちだ|最近は合格しがちだ|最近は留守がちだ', 2, '~がち는 부정적·바람직하지 않은 경향에 주로 씁니다.'],
+          ['한자 읽기', '「留守」의 올바른 읽기와 뜻은?', 'るす(부재중)|えんりょ(사양)|えいよう(영양)|びょうき(병)', 0, '留守(るす)는 집을 비움/부재중입니다.'],
+          ['한자 읽기', '「偏る(치우치다)」의 올바른 읽기는?', 'かたよる|みおとす|あきる|おこる', 0, '偏る(かたよる)가 치우치다입니다.'],
+          ['한자 읽기', '「遠慮」의 올바른 읽기와 뜻은?', 'えんりょ(사양/주저)|えいよう(영양)|ふそく(부족)|ちこく(지각)', 0, '遠慮(えんりょ)가 사양/주저입니다.'],
+          ['문맥 어휘', '「싸구려 티가 난다」의 올바른 표현은?', '安っぽい|安がち|安向け|安きり', 0, 'い형용사 어간(安) + っぽい = 安っぽい입니다.'],
+          ['문맥 어휘', '「작은 실수를 간과하다/놓치다」를 뜻하는 동사는?', '見落とす|偏る|飽きる|怒る', 0, '見落とす(みおとす)입니다.'],
+          ['문형 활용', '「유치하지 않다(子供っぽい 부정)」의 올바른 활용은?', '子供っぽくない|子供っぽいじゃない|子供っぽくなかった|子供っぽいない', 0, '~っぽい는 い형용사이므로 ~っぽくない입니다.']
+        ]
+      ),
+
+      P(38, 4, 'N3 필수 문형 8: 적합·대상 (~向き / ~向け)', '~向き(적합) vs ~向け(타깃 대상)',
+        [
+          '명사|初心者[しょしんしゃ]|초보자|初心者向け教材', '명사|上級者[じょうきゅうしゃ]|상급자|上級者向け', '명사|一人暮[ひとりぐ]らし|자취/1인 가구|一人暮らし向き', '명사|家族連[かぞくづ]れ|가족 동반|家族連れ向き',
+          '명사|女性[じょせい]|여성|女性向け雑誌', '명사|男性[だんせい]|남성|男性向け', '명사|高齢者[こうれいしゃ]|고령자/노년층|高齢者向け住宅', '명사|子供[こども]|어린이|子供向けの番組',
+          '명사|外国人[がいこくじん]|외국인|外国人向け案内', '명사|若者[わかもの]|젊은이/청년|若者向けカフェ', '명사|夏[なつ]|여름|夏向きの服', '명사|冬[ふゆ]|겨울|冬向きの料理',
+          '명사|教材[きょうざい]|교재|N3向け教材', '명사|商品[しょうひん]|상품|観光客向け商品', '명사|設計[せっけい]|설계|バリアフリー設計', '명사|開発[かいはつ]|개발|新商品開発',
+          '명사|対象[たいしょう]|대상/타깃|対象年齢', '명사|特徴[とくちょう]|특징|商品の特徴', '명사|性能[せいのう]|성능|性能がいい', '명사|価格帯[かかくたい]|가격대|手頃な価格帯',
+          '1그룹 동사|向[む]く|적합하다/어울리다|私に向いている', '2그룹 동사|向[む]ける|향하게 하다/겨냥하다|若者に向けて作る', '3그룹 동사|販売[はんばい]する|판매하다|全国で販売', '문형|〜向[む]き|~에 적합함(성질·어울림)|명사 + 向きだ / 向きの', '문형|〜向[む]け|~을 겨냥해 만든(제작 의도)|명사 + 向けだ / 向けの'
+        ],
+        [
+          ['1. ~向け (~을 대상으로 만든 / ~용)', '[명사] + 向けだ / 向けの + 명사 / 向けに + 동사', '처음부터 특정 타깃(초보자·외국인·어린이 등)을 **의도적으로 겨냥해서 기획·제작**했음을 나타냅니다.', '예: 初心者**向け**の教材(초보자를 위해 만든 교재), 外国人**向け**に作られたアプリ(외국인용으로 개발된 앱)', [
+            ['정중체', 'このアプリは日本語[にほんご]の初心者[しょしんしゃ]向[む]けに開発[かいはつ]されました。', '이 앱은 일본어 초보자를 대상으로 개발되었습니다.'],
+            ['보통체', 'これは子供[こども]向[む]けの映画[えいが]だけど、大人[おとな]も楽[たの]しめるよ。', '이건 어린이용 영화지만 어른도 즐길 수 있어.']
+          ]],
+          ['2. ~向き (~에 적합하다 / ~에 잘 어울린다)', '[명사] + 向きだ / 向きの + 명사', '누가 의도해서 만든 게 아니라, 그 물건이나 장소의 **성질상 자연스럽게 ~에 잘 맞고 적합함**을 나타냅니다.', 'JLPT N3 초단골 대결! 「의도적 타깃 제작 = 向け(向ける)」 vs 「성질상 잘 어울림 = 向き(向く)」! (例: 夏向きの涼しい服 여름에 입기 딱 좋은 시원한 옷, 一人暮らし向きの部屋 자취하기 딱 맞는 방)', [
+            ['정중체', 'このアパートは駅[えき]に近[ちか]くて、一人[ひとり]暮[ぐ]らし向[む]きです。', '이 아파트는 역에 가까워서 자취하기에 적합합니다.'],
+            ['보통체', '甘[あま]くて軽[かる]いから、夏[なつ]向[む]きのデザートだね。', '달콤하고 가벼우니까 여름에 딱 어울리는 디저트네.']
+          ]]
+        ],
+        [
+          ['最近[さいきん]、高齢者[こうれいしゃ]向[む]けに文字[もじ]が大[おお]きいスマホが販売[はんばい]されています。', '최근 고령자용으로 글자가 큰 스마트폰이 판매되고 있습니다.', '제작 타깃 向け'],
+          ['この公園[こうえん]は広[ひろ]くて安全[あんぜん]なので、家族[かぞく]連[づ]れ向[む]きです。', '이 공원은 넓고 안전해서 가족 동반 나들이에 적합합니다.', '성질 적합 向き'],
+          ['外国人[がいこくじん]観光客[かんこうきゃく]向[む]けの無料[むりょう]ガイドブックをもらいました。', '외국인 관광객용 무료 가이드북을 받았습니다.', '向けの+명사'],
+          ['あの仕事[しごと]は静[しず]かにコツコツやるので、私[わたし]には向[む]いていないと思[おも]います。', '저 일은 조용히 꾸준히 해야 해서 저에게는 맞지 않는다고 생각합니다.', '동사 向いている']
+        ],
+        ['새로 출시된 일본어 교재', '来月[らいげつ]、JLPT N3合格[ごうかく]を目指す学習者[がくしゅうしゃ]向[む]けの新[あたら]しい教材[きょうざい]が販売[はんばい]されます。仕事[しごと]で忙[いそが]しい社会人[しゃかいじん]向[む]きに、1回[かい]10分[ぷん]で終[お]わるように設計[せっけい]されています。漢字[かんじ]が苦手[にがて]な初心者[しょしんしゃ]向[む]けにふりがなも付[つ]いていて、とても使[つか]いやすい特徴[とくちょう]があります。', '다음 달 JLPT N3 합격을 목표로 하는 학습자용 새 교재가 판매됩니다. 일로 바쁜 직장인에게 적합하도록 1회 10분 만에 끝나게 설계되어 있습니다. 한자에 약한 초보자를 대상으로 후리가나도 붙어 있어서 아주 쓰기 편한 특징이 있습니다.'],
+        [
+          ['유사 구별', '「어린이를 대상으로 만든(제작 의도) 그림책」: 子供( )に作られた絵本。', '向け|向き|がち|っぽい', 0, '특정 대상을 겨냥해 제작·개발함은 ~向け입니다.'],
+          ['유사 구별', '「이 산은 길이 완만해서 초보자도 오르기 적합하다(성질)」: 初心者( )の山だ。', '向き|向け|きり|っぱなし', 0, '자연적 성질이 잘 맞고 적합함은 ~向き입니다.'],
+          ['문형 빈칸', '「여름에 어울리는 시원한 음료」: 夏( )の涼しい飲み物。', '向き|向け|がち|ばかり', 0, '계절에 어울리는 성질은 夏向き입니다.'],
+          ['한자 읽기', '「初心者」의 올바른 읽기는?', 'しょしんしゃ|じょうきゅうしゃ|こうれいしゃ|わかもの', 0, '初心者(しょしんしゃ)는 초보자입니다.'],
+          ['한자 읽기', '「高齢者」의 올바른 읽기와 뜻은?', 'こうれいしゃ(고령자)|わかもの(젊은이)|かぞくづれ(가족 동반)|ひとりぐらし(자취)', 0, '高齢者(こうれいしゃ)입니다.'],
+          ['한자 읽기', '「販売する」의 올바른 읽기는?', 'はんばいする|かいはつする|せっけいする|たいしょう', 0, '販売(はんばい)する가 판매하다입니다.'],
+          ['문맥 어휘', '「저에게 적성이 잘 맞습니다」: この仕事は私に( )います。', '向いて|向けて|偏って|飽きて', 0, '적성·성질이 맞다는 向いている입니다.'],
+          ['한자 읽기', '「教材」와 「設計」의 올바른 읽기는?', 'きょうざい / せっけい|せいのう / とくちょう|しょうひん / たいしょう|じょせい / だんせい', 0, '教材(きょうざい), 設計(せっけい)입니다.'],
+          ['한자 읽기', '「若者」의 올바른 읽기와 뜻은?', 'わかもの(젊은이)|おとな(어른)|こども(어린이)|がいこくじん(외국인)', 0, '若者(わかもの)가 젊은이입니다.'],
+          ['문맥 어휘', '「가족 동반」을 뜻하는 단어는?', '家族連れ|一人暮らし|高齢者|初心者', 0, '家族連れ(かぞくづれ)입니다.']
+        ]
+      ),
+
+      P(39, 4, 'N3 필수 문형 9: 감탄·불가피 (~ことか / ~ざるを得ない)', 'どんなに~ことか / ~ざるを得ない',
+        [
+          '명사|感謝[かんしゃ]|감사|どれだけ感謝したことか', '명사|感激[かんげき]|감격|どんなに感激したことか', '명사|心配[しんぱい]|걱정|どれほど心配したことか', '명사|苦労[くろう]|고생|どんなに苦労したことか',
+          '명사|決断[けつだん]|결단|苦しい決断', '명사|事情[じじょう]|사정|やむを得ない事情', '명사|規則[きそく]|규칙|規則に従わざるを得ない', '명사|中止[ちゅうし]|중지|中止せざるを得ない',
+          '명사|延期[えんき]|연기|延期せざるを得ない', '명사|撤回[てっかい]|철회|計画を撤回', '명사|変更[へんこう]|변경|予定を変更', '명사|退職[たいしょく]|퇴직|退職せざるを得ない',
+          '명사|閉店[へいてん]|폐점|店を閉店する', '명사|事実[じじつ]|사실|事実を認める', '2그룹 동사|認[みと]める|인정하다|失敗を認めざるを得ない', '1그룹 동사|従[したが]う|따르다(규칙·지시)|指示に従う',
+          '1그룹 동사|断[ことわ]る|거절하다|断らざるを得ない', '2그룹 동사|諦[あきら]める|포기하다|諦めざるを得ない', '1그룹 동사|頼[たよ]る|의지하다|他人に頼る', '1그룹 동사|支払[しはら]う|지불하다|支払わざるを得ない',
+          '부사|どんなに|얼마나|~ことか 짝꿍', '부사|どれほど|얼마만큼|~ことか 짝꿍', '부사|何度[なんど]|몇 번이나|何度助かったことか', '문형|どんなに〜ことか|얼마나 ~한지 모른다(깊은 감탄)|의문사 + 보통체 + ことか', '문형|〜ざるを得[え]ない|~하지 않을 수 없다(불가피)|ない어간 + ざるを得ない'
+        ],
+        [
+          ['1. どんなに / どれほど ~ことか (얼마나 ~한지 모른다 — 깊은 감탄)', '[どんなに / どれほど / 何回] + [보통체(な형용사는 な)] + ことか', '말로 다 표현할 수 없을 만큼 깊은 감동·감사·고생·걱정을 회상하거나 감탄할 때 쓰는 격식 문어체 표현입니다.', '문장 앞에 반드시 **どんなに / どれほど / どれだけ / 何度** 같은 정도 부사가 호응합니다!', [
+            ['정중체', '合格[ごうかく]の知らせを聞[き]いたとき、どんなに嬉[うれ]しかったことでしょう。', '합격 소식을 들었을 때 얼마나 기뻤을까요.'],
+            ['문어체', 'この1年間[ねんかん]、先生[せんせい]の優[やさ]しい言葉[ことば]に何度[なんど]助[たす]けられたことか。', '이 1년간 선생님의 다정한 말씀에 몇 번이나 힘을 얻었는지 모른다.']
+          ]],
+          ['2. ~ざるを得ない (~하지 않을 수 없다 — 불가피한 선택)', '[동사 ない어간] + ざるを得ない  ※예외: する → せざるを得ない!', '본인은 원하지 않지만, **상황·규칙·현실 때문에 어쩔 수 없이 그렇게 해야만 할 때** 쓰는 N3~N2 핵심 문어체입니다.', '시험 초빈출 예외! **する → せざるを得ない** (中止せざるを得ない 중지하지 않을 수 없다, 変更せざるを得ない)!', [
+            ['정중체', '大雨[おおあめ]で危険[きけん]なので、今日[きょう]のイベントは中止[ちゅうし]せざるを得[え]ません。', '폭우로 위험하므로 오늘 행사는 중지하지 않을 수 없습니다.'],
+            ['문어체', 'ここまで証拠[しょうこ]が出[で]ては、自分[じぶん]の失敗[しっぱい]を認[みと]めざるを得[え]ない。', '이 정도로 증거가 나와서는 자신의 실패를 인정하지 않을 수 없다.']
+          ]]
+        ],
+        [
+          ['夜遅[よるおそ]くまで帰[かえ]ってこないので、両親[りょうしん]はどれほど心配[しんぱい]したことか。', '밤늦게까지 돌아오지 않아서 부모님은 얼마나 걱정하셨는지 모른다.', 'どれほど~ことか'],
+          ['急[きゅう]な事情[じじょう]ができてしまい、せっかくの招待[しょうたい]を断[ことわ]らざるを得[え]ませんでした。', '갑작스러운 사정이 생겨 버려 모처럼의 초대를 거절하지 않을 수 없었습니다.', '断る→断らざるを得ない'],
+          ['経営[けいえい]が厳[きび]しく、30年[ねん]続[つづ]いた店[みせ]を閉店[へいてん]せざるを得[え]なくなった。', '경영이 어려워 30년 이어 온 가게를 폐점하지 않을 수 없게 되었다.', 'する→せざるを得ない'],
+          ['プロを目指[めざ]すまで、彼女[かのじょ]がどんなに苦労[くろう]したことか想像[そうぞう]もできません。', '프로를 목표로 하기까지 그녀가 얼마나 고생했는지 상상도 할 수 없습니다.', 'どんなに~ことか']
+        ],
+        ['어려운 결단', '来年[らいねん]の夏[なつ]に予定[よてい]していた海外[かいがい]旅行[りょこう]ですが、会社[かいしゃ]の急[きゅう]な出張[しゅっちょう]と重[かさ]なってしまい、延期[えんき]せざるを得[え]なくなりました。ずっと楽[たの]しみにしていただけに、どれほど残念[ざんねん]だったことか。でも、ルールに従[したが]わざるを得[え]ないので、秋[あき]にまた計画[けいかく]を立[た]て直[なお]します。', '내년 여름으로 예정했던 해외여행이지만 회사의 급한 출장과 겹쳐 버려 연기하지 않을 수 없게 되었습니다. 계속 기대하고 있었기에 얼마나 아쉬웠는지 모릅니다. 하지만 규칙에 따르지 않을 수 없으므로 가을에 다시 계획을 세우겠습니다.'],
+        [
+          ['문형 접속', '3그룹 「中止する」 + ざるを得ない의 올바른 예외 형태는?', '中止しざるを得ない|中止せざるを得ない|中止すざるを得ない|中止さざるを得ない', 1, 'する는 반드시 せざるを得ない로 바뀝니다.'],
+          ['문형 접속', '1그룹 「断る(거절하다)」 + ざるを得ない의 올바른 형태는?', '断りざるを得ない|断らざるを得ない|断るざるを得ない|断れざるを得ない', 1, 'ない어간(断ら) + ざるを得ない입니다.'],
+          ['문형 빈칸', '合格したとき、どんなに嬉しかった( )！(얼마나 기뻤는지 모른다)', 'ことか|ものか|わけか|はずか', 0, 'どんなに/どれほど와 호응하는 깊은 감탄은 ~ことか입니다.'],
+          ['문형 구별', '~ざるを得ない의 핵심 뜻은?', '어쩔 수 없이 ~하지 않을 수 없다|~하지 않아도 된다|~할 리가 없다|~한 채로 소식이 없다', 0, '원치 않지만 불가피하게 해야 함을 뜻합니다.'],
+          ['한자 읽기', '「認める(인정하다)」의 올바른 읽기는?', 'みとめる|したがう|ことわる|たよる', 0, '認める(みとめる)가 인정하다입니다.'],
+          ['한자 읽기', '「従う(따르다)」의 올바른 읽기는?', 'したがう|ことわる|あきらめる|しはらう', 0, '規則に従う(したがう)입니다.'],
+          ['한자 읽기', '「退職」과 「閉店」의 올바른 읽기는?', 'たいしょく / へいてん|けつだん / てっかい|じじょう / へんこう|かんしゃ / かんげき', 0, '退職(たいしょく), 閉店(へいてん)입니다.'],
+          ['문맥 어휘', '「남에게 의지하다」를 뜻하는 동사는?', '頼る|断る|従う|認める', 0, '頼る(たよる)가 의지하다입니다.'],
+          ['문맥 어휘', '「어떤 어려움이 있어도 규칙에 따르지 않을 수 없다」: 規則に( )を得ない。', '従わざる|従いざる|従うざる|従えざる', 0, '従う(う→わ): 従わざるを得ない입니다.'],
+          ['한자 읽기', '「決断」의 올바른 읽기는?', 'けつだん|てっかい|じじょう|きそく', 0, '決断(けつだん)이 결단입니다.']
+        ]
+      ),
+
+      P(40, 4, 'N3 필수 문형 10: 종합 실전 마무리', '~わけではない / ~どころではない / ~わけがない',
+        [
+          '명사|余裕[よゆう]|여유|遊ぶ余裕がない', '명사|状況[じょうきょう]|상황|旅行どころじゃない状況', '명사|状態[じょうたい]|상태|歩ける状態じゃない', '명사|緊急[きんきゅう]|긴급|緊急事態',
+          '명사|締切[しめきり]|마감|締切直前', '명사|風邪[かぜ]|감기|高熱で出かけられない', '명사|熱[ねつ]|열(고열)|39度の熱', '명사|徹夜[てつや]|밤샘/철야|徹夜で準備',
+          '명사|無理[むり]|무리|できるわけがない', '명사|常識[じょうしき]|상식|常識的にあり得ない', '명사|当然[とうぜん]|당연|当然の結果', '명사|達成[たっせい]|달성|目標達成！',
+          '명사|完走[かんそう]|완주|40課完走！', '명사|自信[じしん]|자신감|自信がつく', '명사|成長[せいちょう]|성장|自分の成長', '명사|継続[けいぞく]|계속/지속|継続は力なり',
+          '명사|基礎[きそ]|기초|しっかりした基礎', '명사|応用[おうよう]|응용|基礎と応用', '명사|本番[ほんばん]|실전/본시험|JLPT本番', '명사|合格証[ごうかくしょう]|합격증|N3合格証',
+          '3그룹 동사|達成[たっせい]する|달성하다|1000単語を達成', '3그룹 동사|突破[とっぱ]する|돌파하다|N3を突破する', '부사|決[けっ]して|결코|~わけがない 짝꿍', '문형|〜どころではない|~할 상황이/처지가 아니다|명사/사전형 + どころではない', '문형|〜わけがない|~할 리가 없다(강한 부정 확신)|보통체 + わけがない'
+        ],
+        [
+          ['1. ~どころではない (~할 처지/여유가 전혀 아니다)', '[명사 / 동사 사전형] + どころではない (회화: どころじゃない)', '다른 심각하거나 급한 일 때문에 **앞의 일은 생각할 여유조차 없음**을 강하게 말할 때 씁니다. (예: 열이 39도라 여행 갈 상황이 아니다 = 旅行どころではない)', '「AどころかB(A는커녕 오히려 B다)」로도 확장됩니다! (例: 漢字どころかひらがなも読めない)', [
+            ['정중체', '39度[ど]も熱[ねつ]があって、旅行[りょこう]どころではありません。', '39도나 열이 나서 여행 갈 상황이 아닙니다.'],
+            ['보통체', '明日[あした]が締切[しめきり]で、今[いま]はテレビを見[み]るどころじゃないよ！', '내일이 마감이라 지금 TV 볼 처지가 아니야!']
+          ]],
+          ['2. ~わけではない (부분 부정) vs ~わけがない (전면 부정: ~할 리가 없다)', '~わけではない: 꼭 ~인 것은 아니다  |  ~わけがない: 절대 ~할 리가 없다 (강한 부정 단정)', 'JLPT N3 시험에서 가장 마지막까지 헷갈리는 **わけ 시리즈 2대장**입니다! わけではない는 부드러운 부분 부정, わけがない는 「절대 그럴 리 없어!」라는 100% 부정 확신입니다.', '「そんな簡単な問題、間違えるわけがない(틀릴 리가 없다)」 vs 「全部わかるわけではない(다 아는 건 아니다)」', [
+            ['전면 부정', '1日[にち]で1000個[こ]の単語[たんご]を覚[おぼ]えられるわけがありません。', '하루 만에 1000개의 단어를 외울 수 있을 리가 없습니다.'],
+            ['부분 부정', 'N3の試験[しけん]は難[むずか]しいですが、決[けっ]して合格[ごうかく]できないわけではありません。', 'N3 시험은 어렵지만 결코 합격할 수 없는 것은 아닙니다.']
+          ]]
+        ],
+        [
+          ['徹夜[てつや]で仕事[しごと]をしていて、昼[ひる]ごはんを食[た]べるどころではありませんでした。', '밤샘으로 일하고 있어서 점심 먹을 여유조차 없었습니다.', '동사+どころではない'],
+          ['毎日[まいにち]こんなに続[つづ]けたんだから、実力[じつりょく]がつかないわけがない！', '매일 이렇게 계속했으니 실력이 안 늘 리가 없다!', '~わけがない'],
+          ['基礎[きそ]と応用[おうよう]をしっかり学[まな]べば、本番[ほんばん]でも自信[じしん]を持[も]って突破[とっぱ]できます。', '기초와 응용을 탄탄히 배우면 실전에서도 자신감을 갖고 돌파할 수 있습니다.', '基礎·応用·本番'],
+          ['40課[か]と1000単語[たんご]を完走[かんそう]すれば、必[かなら]ず目標[もくひょう]を達成[たっせい]できるはずです。', '40과와 1000단어를 완주하면 반드시 목표를 달성할 수 있을 것입니다.', '完走·達成']
+        ],
+        ['40과 완주를 축하하며 (N3 실전으로!)', 'ここまで40課[か]・1000単語[たんご]を完走[かんそう]したみなさん、本当[ほんとう]におめでとうございます！最初[さいしょ]は忙[いそが]しくて勉強[べんきょう]どころではない日[ひ]もあったかもしれません。すべてを一度[いちど]に覚[おぼ]えられるわけではありませんが、ここまで継続[けいぞく]した努力[どりょく]が無駄[むだ]になるわけがありません。自信[じしん]を持[も]ってJLPT N3本番[ほんばん]を突破[とっぱ]しましょう！', '여기까지 40과·1000단어를 완주한 여러분, 진심으로 축하드립니다! 처음에는 바빠서 공부할 처지가 아닌 날도 있었을지 모릅니다. 모든 것을 한 번에 외울 수 있는 것은 아니지만 여기까지 지속한 노력이 헛될 리가 없습니다. 자신감을 갖고 JLPT N3 본시험을 돌파합시다!'],
+        [
+          ['문형 빈칸', '仕事が忙しすぎて、今月は旅行( )ありません。(여행 갈 처지가 아니다)', 'どころでは|わけでは|ばかりか|だけでは', 0, '「~할 상황/여유가 아니다」는 ~どころではない입니다.'],
+          ['유사 구별', '「그가 그런 거짓말을 할 리가 없다(100% 부정 확신)」: 彼が嘘をつく( )。', 'わけがない|わけではない|どころではない|ものだ', 0, '강한 부정 확신(~할 리가 없다)은 ~わけがない입니다.'],
+          ['유사 구별', '「일본 요리를 전부 좋아하는 것은 아니다(부분 부정)」: 全部好きな( )。', 'わけではない|わけがない|どころではない|に違いない', 0, '부분 부정은 ~わけではない입니다.'],
+          ['한자 읽기', '「徹夜」의 올바른 읽기와 뜻은?', 'てつや(밤샘/철야)|よゆう(여유)|ほんばん(실전)|かんそう(완주)', 0, '徹夜(てつや)가 밤샘/철야입니다.'],
+          ['한자 읽기', '「余裕」의 올바른 읽기는?', 'よゆう|じょうきょう|きんきゅう|とうぜん', 0, '余裕(よゆう)가 여유입니다.'],
+          ['한자 읽기', '「継続」과 「達成」의 올바른 읽기는?', 'けいぞく / たっせい|きそ / おうよう|とっぱ / かんそう|じしん / せいちょう', 0, '継続(けいぞく), 達成(たっせい)입니다.'],
+          ['문맥 어휘', '「실전 / 본시험」을 뜻하는 단어는?', '本番|基礎|応用|締切', 0, '本番(ほんばん)이 본시험/실전입니다.'],
+          ['한자 읽기', '「突破する」의 올바른 읽기는?', 'とっぱする|たっせいする|かんそうする|けいぞくする', 0, '突破(とっぱ)する가 돌파하다입니다.'],
+          ['문맥 어휘', '「자신감이 생기다」의 올바른 표현은?', '自信がつく|自信が止まる|自信が消える|自信が落ちる', 0, '自信(じしん)がつく입니다.'],
+          ['유사 구별', '「1시간 만에 N3를 끝낼 리가 없다」의 자연스러운 문장 끝은?', '終わるわけがない|終わるわけではない|終わるはずだ|終わるに違いない', 0, '강한 불가능·부정 확신은 ~わけがない입니다.']
+        ]
+      )
+    ]);
+
+    renderAll();
+  </script>
+</body>
+</html>
